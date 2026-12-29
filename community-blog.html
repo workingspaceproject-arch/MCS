@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Community Blog | Share & Learn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .card, body.dark .post-card, body.dark .comment-item, body.dark .modal-content {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Navigation (consistent) */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 48px;
+            width: auto;
+            border-radius: 12px;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0A192F, #F5B042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--mcs-navy);
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: var(--mcs-gold); }
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--mcs-navy);
+        }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 75px);
+                background: var(--mcs-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: 0.3s;
+                z-index: 999;
+                gap: 1.5rem;
+            }
+            .nav-links.open { left: 0; }
+            .menu-icon { display: block; }
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            padding: 3rem 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: var(--mcs-white);
+            padding: 1rem;
+            border-radius: 60px;
+            box-shadow: var(--shadow-sm);
+        }
+        .filter-group {
+            flex: 1;
+            min-width: 140px;
+        }
+        select, input, textarea {
+            width: 100%;
+            padding: 8px 16px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+        }
+        .btn-primary {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .post-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+        .post-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .post-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-bottom: 0.8rem;
+            background: var(--mcs-light-bg);
+        }
+        .category-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--mcs-gold);
+            color: #0A192F;
+            padding: 4px 10px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+        .post-meta {
+            font-size: 0.7rem;
+            color: var(--mcs-gray);
+            margin: 8px 0;
+        }
+        .comment-section {
+            margin-top: 1rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 0.8rem;
+        }
+        .like-btn {
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            padding: 1.5rem;
+            max-width: 700px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal-img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 0.5rem 0;
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="photo/Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">MCS COMMUNITY BLOG</span>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="calendar.html">EVENTS</a>
+        <a href="resultsx.html">RESULTS</a>
+        <a href="news.html">NEWS</a>
+        <a href="consultation.html">GUIDANCE</a>
+        <a href="conduct.html">RULES</a>
+        <a href="Principal.html">PRINCIPAL</a>
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h1><i class="fas fa-blog"></i> Community Blog</h1>
+        <p>Stories, tips, and news from the MCS family</p>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Filter & Search -->
+    <div class="filter-bar">
+        <div class="filter-group">
+            <label>🔍 Search</label>
+            <input type="text" id="searchInput" placeholder="Search posts...">
+        </div>
+        <div class="filter-group">
+            <label>📌 Category</label>
+            <select id="categoryFilter">
+                <option value="all">All</option>
+                <option value="News">📰 News</option>
+                <option value="Study Tips">📖 Study Tips</option>
+                <option value="Success Stories">🏆 Success Stories</option>
+                <option value="Advice">💬 Advice</option>
+            </select>
+        </div>
+        <button id="resetFiltersBtn" class="btn-primary">Reset Filters</button>
+        <button id="newPostBtn" class="btn-primary"><i class="fas fa-plus"></i> Write Post</button>
+    </div>
+
+    <!-- Posts Grid -->
+    <div class="posts-grid" id="postsGrid"></div>
+</div>
+
+<!-- New Post Modal -->
+<div id="postModal" class="modal">
+    <div class="modal-content">
+        <span id="closePostModal" style="float: right; font-size: 1.8rem; cursor: pointer;">&times;</span>
+        <h3>Share Your Story</h3>
+        <input type="text" id="postTitle" placeholder="Title" style="margin: 10px 0;">
+        <select id="postCategory">
+            <option value="News">📰 News</option>
+            <option value="Study Tips">📖 Study Tips</option>
+            <option value="Success Stories">🏆 Success Stories</option>
+            <option value="Advice">💬 Advice</option>
+        </select>
+        <input type="text" id="postAuthor" placeholder="Your name (optional)" style="margin: 10px 0;">
+        <input type="text" id="postImageUrl" placeholder="Image URL (optional)" style="margin: 10px 0;">
+        <textarea id="postContent" rows="5" placeholder="Write your post here..."></textarea>
+        <button id="publishPostBtn" class="btn-primary" style="margin-top: 1rem;">Publish</button>
+    </div>
+</div>
+
+<!-- Full Story Modal -->
+<div id="storyModal" class="modal">
+    <div class="modal-content">
+        <span id="closeStoryModal" style="float: right; font-size: 1.8rem; cursor: pointer;">&times;</span>
+        <div id="storyContent"></div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Meki Catholic School – Community Blog | <i class="fas fa-comments"></i> Your voice matters</p>
+    </div>
+</footer>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+</div>
+
+<script>
+    // ---------- INITIAL POSTS (with images) ----------
+    let posts = JSON.parse(localStorage.getItem('mcs_blog_posts')) || [
+        { id: 1, title: "Ministry Announces New Curriculum Changes", category: "News", author: "MCS Admin", content: "The Ministry of Education has released the new curriculum framework for secondary schools. Key changes include a revised grading system and new STEM modules. Students are encouraged to consult their teachers.", imageUrl: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600", date: "2026-04-01", likes: 12, comments: [] },
+        { id: 2, title: "How I Improved My Physics Score by 30%", category: "Study Tips", author: "Samuel T.", content: "I used active recall, solved past papers daily, and formed a study group. Here's my exact 8‑week plan: week 1‑2 concept mapping, week 3‑5 problem sets, week 6‑8 mock exams. It works!", imageUrl: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600", date: "2026-04-05", likes: 8, comments: [] },
+        { id: 3, title: "From Meki to MIT: My Journey", category: "Success Stories", author: "Dr. Abebech D.", content: "Growing up in a small town, I never imagined I'd study at MIT. With determination, scholarships, and support from my teachers, I made it. Never give up on your dreams.", imageUrl: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600", date: "2026-04-10", likes: 24, comments: [] },
+        { id: 4, title: "Top 5 Ethiopian Books Every Student Should Read", category: "Advice", author: "Librarian", content: "1. 'Fikir Eske Mekabir' – classic Ethiopian novel. 2. 'The Shadow King' – award winner. 3. 'Beneath the Lion's Gaze' – historical fiction. 4. 'The Wife’s Tale' – memoir. 5. 'The Emperor' – political insight.", imageUrl: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600", date: "2026-04-12", likes: 18, comments: [] },
+        { id: 5, title: "Using the Pomodoro Technique for National Exams", category: "Study Tips", author: "Tigist A.", content: "25 min study + 5 min break. Repeat 4x, then take a 20 min break. This boosted my concentration by 60%. Try it with past papers.", imageUrl: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=600", date: "2026-04-15", likes: 32, comments: [] },
+        { id: 6, title: "MOE Launches Free e‑Library for Students", category: "News", author: "MCS Admin", content: "The Ministry has announced a free digital library with textbooks, past exams, and video lessons. Visit elearn.moe.gov.et to register.", imageUrl: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=600", date: "2026-04-18", likes: 45, comments: [] }
+    ];
+
+    function savePosts() {
+        localStorage.setItem('mcs_blog_posts', JSON.stringify(posts));
+    }
+
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    // Render posts grid (with image, truncated content)
+    function renderPosts() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const category = document.getElementById('categoryFilter').value;
+        let filtered = posts.filter(p => {
+            const matchSearch = p.title.toLowerCase().includes(searchTerm) || p.content.toLowerCase().includes(searchTerm);
+            const matchCategory = category === 'all' || p.category === category;
+            return matchSearch && matchCategory;
+        });
+        filtered.sort((a,b) => new Date(b.date) - new Date(a.date));
+
+        const container = document.getElementById('postsGrid');
+        if (filtered.length === 0) {
+            container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:3rem;">No posts match. Be the first to share!</div>';
+            return;
+        }
+        container.innerHTML = filtered.map(post => `
+            <div class="post-card" data-id="${post.id}" onclick="openStory(${post.id})">
+                <img src="${post.imageUrl || 'https://placehold.co/600x400/0A192F/F5B042?text=MCS'}" class="post-img" alt="Post image" onerror="this.src='https://placehold.co/600x400/0A192F/F5B042?text=MCS'">
+                <div class="category-badge">${post.category}</div>
+                <h3>${escapeHtml(post.title)}</h3>
+                <div class="post-meta">
+                    <span>✍️ ${escapeHtml(post.author || 'Anonymous')}</span> • 
+                    <span>📅 ${post.date}</span>
+                </div>
+                <p>${escapeHtml(post.content.substring(0, 100))}${post.content.length > 100 ? '...' : ''}</p>
+                <div style="display: flex; align-items: center; gap: 16px; margin: 10px 0;">
+                    <span class="like-btn" data-id="${post.id}" onclick="event.stopPropagation(); likePost(${post.id})"><i class="fas fa-heart"></i> ${post.likes || 0}</span>
+                    <span><i class="fas fa-comment"></i> ${(post.comments || []).length}</span>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Open full story modal with all details, image, comments, and like button
+    function openStory(postId) {
+        const post = posts.find(p => p.id === postId);
+        if (!post) return;
+        const modalBody = document.getElementById('storyContent');
+        modalBody.innerHTML = `
+            <h2>${escapeHtml(post.title)}</h2>
+            <div class="post-meta">✍️ ${escapeHtml(post.author || 'Anonymous')} • 📅 ${post.date}</div>
+            <img src="${post.imageUrl || 'https://placehold.co/600x400/0A192F/F5B042?text=MCS'}" class="modal-img" alt="Post image" onerror="this.src='https://placehold.co/600x400/0A192F/F5B042?text=MCS'">
+            <div style="white-space: pre-wrap; margin: 1rem 0;">${escapeHtml(post.content)}</div>
+            <div style="display: flex; align-items: center; gap: 16px; margin: 10px 0;">
+                <span class="like-btn" id="modalLikeBtn" data-id="${post.id}" style="cursor:pointer;"><i class="fas fa-heart"></i> ${post.likes || 0}</span>
+                <span><i class="fas fa-comment"></i> ${(post.comments || []).length} comments</span>
+            </div>
+            <div id="modalCommentsList" style="margin: 1rem 0; max-height: 200px; overflow-y: auto;"></div>
+            <div class="comment-input" style="display: flex; gap: 8px; margin-top: 1rem;">
+                <input type="text" id="modalCommentInput" placeholder="Add a comment...">
+                <button class="btn-primary" style="padding: 4px 12px;" onclick="addCommentFromModal(${post.id})">Post</button>
+            </div>
+        `;
+        renderModalComments(post.id);
+        document.getElementById('modalLikeBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            likePost(post.id);
+            openStory(post.id); // refresh modal to update like count
+        });
+        document.getElementById('storyModal').style.display = 'flex';
+    }
+
+    function renderModalComments(postId) {
+        const post = posts.find(p => p.id === postId);
+        const container = document.getElementById('modalCommentsList');
+        if (!post) return;
+        const comments = post.comments || [];
+        container.innerHTML = comments.map(c => `
+            <div class="comment-item" style="margin-bottom: 8px; padding: 6px; background: var(--mcs-light-bg); border-radius: 20px;">
+                <strong>${escapeHtml(c.author || 'Anonymous')}</strong>: ${escapeHtml(c.text)}
+                <small style="display:block; font-size:0.65rem;">${new Date(c.date).toLocaleString()}</small>
+            </div>
+        `).join('');
+        if (comments.length === 0) container.innerHTML = '<div>No comments yet. Be the first!</div>';
+    }
+
+    function addCommentFromModal(postId) {
+        const input = document.getElementById('modalCommentInput');
+        const text = input.value.trim();
+        if (!text) return;
+        const post = posts.find(p => p.id === postId);
+        if (post) {
+            if (!post.comments) post.comments = [];
+            post.comments.push({ author: "Student", text: text, date: new Date().toISOString() });
+            savePosts();
+            renderModalComments(postId);
+            input.value = '';
+            showToast("Comment added!");
+            // Also refresh the main grid to update comment count
+            renderPosts();
+        }
+    }
+
+    function likePost(postId) {
+        const post = posts.find(p => p.id === postId);
+        if (post) {
+            post.likes = (post.likes || 0) + 1;
+            savePosts();
+            renderPosts();
+            showToast("Liked!");
+        }
+    }
+
+    // New post creation with image URL
+    function publishPost() {
+        const title = document.getElementById('postTitle').value.trim();
+        const category = document.getElementById('postCategory').value;
+        const author = document.getElementById('postAuthor').value.trim();
+        const imageUrl = document.getElementById('postImageUrl').value.trim();
+        const content = document.getElementById('postContent').value.trim();
+        if (!title || !content) {
+            alert("Please add a title and content.");
+            return;
+        }
+        const newPost = {
+            id: Date.now(),
+            title: title,
+            category: category,
+            author: author || "Anonymous Student",
+            content: content,
+            imageUrl: imageUrl || null,
+            date: new Date().toISOString().split('T')[0],
+            likes: 0,
+            comments: []
+        };
+        posts.unshift(newPost);
+        savePosts();
+        renderPosts();
+        document.getElementById('postModal').style.display = 'none';
+        document.getElementById('postTitle').value = '';
+        document.getElementById('postContent').value = '';
+        document.getElementById('postAuthor').value = '';
+        document.getElementById('postImageUrl').value = '';
+        showToast("Post published!");
+    }
+
+    // Filters and helpers
+    function resetFilters() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('categoryFilter').value = 'all';
+        renderPosts();
+    }
+    function escapeHtml(str) { return str.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;'); }
+
+    // Event listeners
+    document.getElementById('resetFiltersBtn').addEventListener('click', resetFilters);
+    document.getElementById('searchInput').addEventListener('input', renderPosts);
+    document.getElementById('categoryFilter').addEventListener('change', renderPosts);
+    document.getElementById('newPostBtn').addEventListener('click', () => document.getElementById('postModal').style.display = 'flex');
+    document.getElementById('closePostModal').addEventListener('click', () => document.getElementById('postModal').style.display = 'none');
+    document.getElementById('publishPostBtn').addEventListener('click', publishPost);
+    document.getElementById('closeStoryModal').addEventListener('click', () => document.getElementById('storyModal').style.display = 'none');
+    window.onclick = (e) => { if (e.target.classList.contains('modal')) e.target.style.display = 'none'; };
+    window.openStory = openStory;
+    window.likePost = likePost;
+    window.addCommentFromModal = addCommentFromModal;
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    renderPosts();
+</script>
+</body>
+</html>

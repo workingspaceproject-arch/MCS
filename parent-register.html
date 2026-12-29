@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Parent Registration | Meki Catholic School</title>
+
+    <meta name="description" content="Create a parent account for the Meki Catholic School parent portal. Link your child and monitor academic progress.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0A192F">
+    <link rel="canonical" href="https://mcsmeki.edu.et/parent-register.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230A192F'/%3E%3Ctext x='50' y='68' font-size='52' font-family='serif' font-weight='900' text-anchor='middle' fill='%23F5B042'%3EM%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-border: rgba(0,0,0,0.08);
+            --mcs-red: #e05a5a;
+            --mcs-amber: #f59e0b;
+            --mcs-green: #10b981;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-lg: 0 25px 50px -12px rgba(10,25,47,0.18);
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            line-height: 1.5;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            --mcs-border: rgba(255,255,255,0.08);
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.high-contrast {
+            --mcs-navy: #FFFFFF;
+            --mcs-white: #000000;
+            --mcs-light-bg: #0A0A0A;
+            --mcs-gray: #E2E8F0;
+            --mcs-gold: #FFD700;
+            --mcs-emerald: #00E676;
+            --mcs-border: rgba(255,215,0,0.4);
+            --mcs-red: #FF5252;
+            background: #000;
+            color: #fff;
+        }
+
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+        .skip-link {
+            position: absolute; left: -9999px; top: 0; z-index: 9999;
+            background: var(--mcs-gold); color: #0A192F;
+            padding: 12px 24px; font-weight: 700; border-radius: 0 0 12px 0;
+        }
+        .skip-link:focus { left: 0; }
+        :focus-visible { outline: 3px solid var(--mcs-gold); outline-offset: 3px; border-radius: 4px; }
+
+        .reg-view {
+            min-height: 100vh;
+            padding: 2.5rem 1.5rem;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(245,176,66,0.08), transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(44,122,77,0.08), transparent 45%),
+                var(--mcs-light-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reg-card {
+            max-width: 560px;
+            width: 100%;
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 28px;
+            padding: 2.5rem 2.2rem 2rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        .reg-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--mcs-gold), var(--mcs-emerald));
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: var(--mcs-gray);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .back-link:hover { color: var(--mcs-gold); }
+
+        .reg-logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .reg-logo img {
+            height: 60px; width: 60px;
+            border-radius: 16px;
+            object-fit: cover;
+            background: rgba(245,176,66,0.12);
+            padding: 6px;
+        }
+
+        .reg-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 0.3rem;
+        }
+        .reg-sub {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--mcs-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 1.5rem 0 1rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--mcs-gold);
+        }
+        .section-divider::before,
+        .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--mcs-border);
+        }
+
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+        @media (max-width: 480px) { .row-2 { grid-template-columns: 1fr; } }
+
+        .field { margin-bottom: 0.9rem; }
+        .field label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--mcs-gray);
+            margin-bottom: 6px;
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+        }
+        .field label .req { color: var(--mcs-red); }
+        .field input {
+            width: 100%;
+            padding: 11px 15px;
+            border: 1px solid var(--mcs-border);
+            border-radius: 40px;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            font-family: inherit;
+            font-size: 0.88rem;
+            transition: var(--transition);
+        }
+        .field input:focus {
+            outline: none;
+            border-color: var(--mcs-gold);
+            box-shadow: 0 0 0 3px rgba(245,176,66,0.18);
+            background: var(--mcs-white);
+        }
+        .field input.error { border-color: var(--mcs-red); }
+        .field-error {
+            color: var(--mcs-red);
+            font-size: 0.72rem;
+            margin-top: 5px;
+            display: none;
+            font-weight: 600;
+        }
+        .field-error.show { display: block; }
+        .field-hint {
+            font-size: 0.72rem;
+            color: var(--mcs-gray);
+            margin-top: 5px;
+            opacity: 0.85;
+        }
+
+        /* Password strength meter */
+        .strength-meter {
+            display: flex;
+            gap: 3px;
+            margin-top: 6px;
+            height: 4px;
+        }
+        .strength-bar {
+            flex: 1;
+            background: var(--mcs-border);
+            border-radius: 2px;
+            transition: background 0.2s;
+        }
+        .strength-bar.active.weak { background: var(--mcs-red); }
+        .strength-bar.active.medium { background: var(--mcs-amber); }
+        .strength-bar.active.strong { background: var(--mcs-green); }
+        .strength-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            margin-top: 4px;
+            color: var(--mcs-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        /* Alert */
+        .form-alert {
+            background: rgba(224,90,90,0.1);
+            border: 1px solid rgba(224,90,90,0.3);
+            border-left: 3px solid var(--mcs-red);
+            color: var(--mcs-red);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        .form-alert.show { display: block; }
+
+        .btn-register {
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 40px;
+            border: none;
+            background: linear-gradient(135deg, var(--mcs-emerald), #1e5a3a);
+            color: #fff;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(44,122,77,0.28);
+            margin-top: 0.8rem;
+        }
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(44,122,77,0.35);
+        }
+        .btn-register:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .reg-help {
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--mcs-gray);
+            margin-top: 1.4rem;
+        }
+        .reg-help a {
+            color: var(--mcs-emerald);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .reg-help a:hover { text-decoration: underline; }
+
+        .info-box {
+            background: rgba(59,130,246,0.08);
+            border: 1px solid rgba(59,130,246,0.25);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.75rem;
+            color: var(--mcs-gray);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        .info-box i { color: var(--mcs-blue); margin-right: 4px; }
+
+        /* Success state */
+        .success-view {
+            display: none;
+            text-align: center;
+            padding: 1rem 0;
+        }
+        .success-view.show { display: block; }
+        .success-icon {
+            width: 70px; height: 70px;
+            border-radius: 50%;
+            background: var(--mcs-emerald);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+        .success-view h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .success-view p {
+            font-size: 0.88rem;
+            color: var(--mcs-gray);
+            margin-bottom: 1.5rem;
+        }
+        .success-view .btn-register { max-width: 280px; margin-left: auto; margin-right: auto; }
+
+        @media (max-width: 480px) {
+            .reg-card { padding: 2rem 1.4rem 1.5rem; }
+            .reg-title { font-size: 1.35rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+<main id="main">
+    <section class="reg-view">
+        <div class="reg-card">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                <span>Back to website</span>
+            </a>
+
+            <div class="reg-logo">
+                <img src="photo/Logo.jpg" alt="Meki Catholic School crest"
+                     onerror="this.onerror=null;this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+            </div>
+
+            <h1 class="reg-title">Parent Registration</h1>
+            <p class="reg-sub">Create an account to monitor your child's progress</p>
+
+            <!-- Registration form -->
+            <form id="registerForm" novalidate>
+
+                <div class="form-alert" id="formAlert" role="alert"></div>
+
+                <div class="section-divider">Your details</div>
+
+                <div class="field">
+                    <label for="parentFullName">Full Name <span class="req">*</span></label>
+                    <input type="text" id="parentFullName" name="parentFullName"
+                           maxlength="80" required autocomplete="name"
+                           placeholder="e.g., Abebech Tesfaye">
+                    <div class="field-error" id="err-parentFullName"></div>
+                </div>
+
+                <div class="row-2">
+                    <div class="field">
+                        <label for="parentEmail">Email <span class="req">*</span></label>
+                        <input type="email" id="parentEmail" name="parentEmail"
+                               required autocomplete="email"
+                               autocapitalize="none" spellcheck="false"
+                               placeholder="you@example.com">
+                        <div class="field-error" id="err-parentEmail"></div>
+                    </div>
+                    <div class="field">
+                        <label for="parentPhone">Phone <span class="req">*</span></label>
+                        <input type="tel" id="parentPhone" name="parentPhone"
+                               required autocomplete="tel"
+                               placeholder="+2519xxxxxxxx">
+                        <div class="field-error" id="err-parentPhone"></div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="parentPassword">Password <span class="req">*</span></label>
+                    <input type="password" id="parentPassword" name="parentPassword"
+                           required autocomplete="new-password"
+                           minlength="6">
+                    <div class="strength-meter" id="strengthMeter" aria-hidden="true">
+                        <div class="strength-bar" data-bar="1"></div>
+                        <div class="strength-bar" data-bar="2"></div>
+                        <div class="strength-bar" data-bar="3"></div>
+                        <div class="strength-bar" data-bar="4"></div>
+                    </div>
+                    <div class="strength-label" id="strengthLabel">At least 6 characters</div>
+                    <div class="field-error" id="err-parentPassword"></div>
+                </div>
+
+                <div class="field">
+                    <label for="parentConfirmPassword">Confirm Password <span class="req">*</span></label>
+                    <input type="password" id="parentConfirmPassword" name="parentConfirmPassword"
+                           required autocomplete="new-password">
+                    <div class="field-error" id="err-parentConfirmPassword"></div>
+                </div>
+
+                <div class="section-divider">Link your child</div>
+
+                <div class="info-box">
+                    <i class="fas fa-info-circle" aria-hidden="true"></i>
+                    Find the Student ID on the admission letter. Date of birth is used to verify your relationship.
+                </div>
+
+                <div class="row-2">
+                    <div class="field">
+                        <label for="studentId">Student ID <span class="req">*</span></label>
+                        <input type="text" id="studentId" name="studentId"
+                               required autocapitalize="characters"
+                               spellcheck="false" placeholder="e.g., MCS-G9-0001">
+                        <div class="field-error" id="err-studentId"></div>
+                    </div>
+                    <div class="field">
+                        <label for="studentDob">Student Date of Birth <span class="req">*</span></label>
+                        <input type="date" id="studentDob" name="studentDob" required>
+                        <div class="field-error" id="err-studentDob"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-register" id="registerBtn">
+                    <i class="fas fa-user-plus" aria-hidden="true"></i>
+                    <span>Create Account &amp; Link Child</span>
+                </button>
+            </form>
+
+            <!-- Success view -->
+            <div class="success-view" id="successView">
+                <div class="success-icon">
+                    <i class="fas fa-check" aria-hidden="true"></i>
+                </div>
+                <h2>Account Created</h2>
+                <p>Your parent account is ready. You can now sign in and monitor your child's academic progress.</p>
+                <button type="button" class="btn-register" id="goToLoginBtn">
+                    <i class="fas fa-sign-in-alt" aria-hidden="true"></i>
+                    <span>Sign In Now</span>
+                </button>
+            </div>
+
+            <p class="reg-help" id="loginLink">
+                Already have an account? <a href="parent-login.html">Sign in here</a>
+            </p>
+        </div>
+    </section>
+</main>
+
+<script src="app.js"></script>
+<script>
+/* ============================================================
+   MCS PARENT REGISTRATION — parent-register.html
+   Depends on: app.js (MCS namespace)
+   Reads:  mcs:students (fallback mcs_master_students) — to validate child
+   Writes: mcs:parents (fallback mcs_parent_accounts)
+           mcs:admin:audit
+   ============================================================ */
+(function () {
+    'use strict';
+
+    if (typeof MCS === 'undefined') {
+        document.body.innerHTML =
+            '<div style="padding:3rem; text-align:center; font-family:sans-serif;">' +
+            '<h2>Configuration error</h2>' +
+            '<p>This page requires <code>app.js</code> in the same folder.</p></div>';
+        return;
+    }
+
+    const $ = MCS.$;
+    const toast = MCS.toast;
+
+    /* ---------- CONSTANTS ---------- */
+    const KEYS = {
+        accounts: ['mcs:parents', 'mcs_parent_accounts'],
+        students: ['mcs:students', 'mcs_master_students'],
+        audit: 'mcs:admin:audit'
+    };
+
+    /* ---------- HELPERS ---------- */
+    function readFirst(keys, fallback) {
+        for (const k of keys) {
+            try {
+                const raw = localStorage.getItem(k);
+                if (raw !== null) return JSON.parse(raw);
+            } catch { /* try next */ }
+        }
+        return fallback;
+    }
+
+    function writeBoth(keys, value) {
+        keys.forEach(k => {
+            try { localStorage.setItem(k, JSON.stringify(value)); } catch {}
+        });
+    }
+
+    function pushAudit(action, detail) {
+        try {
+            const audit = JSON.parse(localStorage.getItem(KEYS.audit) || '[]');
+            audit.push({ action, detail, at: Date.now(), by: 'parent' });
+            localStorage.setItem(KEYS.audit, JSON.stringify(audit.slice(-500)));
+        } catch {}
+    }
+
+    function validateEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function validatePhone(phone) {
+        // Ethiopian phone: +251xxxxxxxxx (12-13 digits) or 09xxxxxxxx (10 digits)
+        const cleaned = phone.replace(/[\s\-()]/g, '');
+        return /^(\+?251|0)?[79]\d{8}$/.test(cleaned.replace(/^\+/, ''))
+            || /^\+?\d{10,15}$/.test(cleaned);
+    }
+
+    /* ---------- ERROR DISPLAY ---------- */
+    function showError(fieldId, msg) {
+        const field = document.getElementById(fieldId);
+        const err = document.getElementById('err-' + fieldId);
+        if (field) field.classList.add('error');
+        if (err) { err.textContent = msg; err.classList.add('show'); }
+    }
+
+    function clearError(fieldId) {
+        const field = document.getElementById(fieldId);
+        const err = document.getElementById('err-' + fieldId);
+        if (field) field.classList.remove('error');
+        if (err) err.classList.remove('show');
+    }
+
+    function clearAllErrors() {
+        document.querySelectorAll('.field-error').forEach(el => el.classList.remove('show'));
+        document.querySelectorAll('.field input.error').forEach(el => el.classList.remove('error'));
+        $('#formAlert').classList.remove('show');
+    }
+
+    /* ---------- PASSWORD STRENGTH ---------- */
+    function scorePassword(pw) {
+        let score = 0;
+        if (pw.length >= 6) score++;
+        if (pw.length >= 8) score++;
+        if (/[0-9]/.test(pw) && /[a-zA-Z]/.test(pw)) score++;
+        if (/[!@#$%^&*(),.?":{}|<>]/.test(pw) && pw.length >= 10) score++;
+        return Math.min(score, 4);
+    }
+
+    function updateStrength() {
+        const pw = $('#parentPassword').value;
+        const score = scorePassword(pw);
+        const bars = document.querySelectorAll('#strengthMeter .strength-bar');
+        const label = $('#strengthLabel');
+
+        let cls = '';
+        let text = 'At least 6 characters';
+        if (score === 0) { text = 'At least 6 characters'; }
+        else if (score <= 1) { cls = 'weak'; text = 'Weak'; }
+        else if (score === 2) { cls = 'medium'; text = 'Medium'; }
+        else if (score === 3) { cls = 'medium'; text = 'Good'; }
+        else { cls = 'strong'; text = 'Strong'; }
+
+        bars.forEach((bar, i) => {
+            bar.classList.remove('active', 'weak', 'medium', 'strong');
+            if (i < score) {
+                bar.classList.add('active', cls);
+            }
+        });
+        label.textContent = text;
+        label.style.color = cls === 'weak' ? 'var(--mcs-red)'
+                           : cls === 'medium' ? 'var(--mcs-amber)'
+                           : cls === 'strong' ? 'var(--mcs-green)'
+                           : 'var(--mcs-gray)';
+    }
+
+    /* ---------- VALIDATION ---------- */
+    function validateForm() {
+        clearAllErrors();
+        let ok = true;
+        let firstErrorField = null;
+
+        const fullName = $('#parentFullName').value.trim();
+        const email = $('#parentEmail').value.trim();
+        const phone = $('#parentPhone').value.trim();
+        const password = $('#parentPassword').value;
+        const confirm = $('#parentConfirmPassword').value;
+        const studentId = $('#studentId').value.trim().toUpperCase();
+        const studentDob = $('#studentDob').value;
+
+        // Required
+        if (fullName.length < 2) { showError('parentFullName', 'Please enter your full name.'); ok = false; if (!firstErrorField) firstErrorField = 'parentFullName'; }
+        if (!email) { showError('parentEmail', 'Email is required.'); ok = false; if (!firstErrorField) firstErrorField = 'parentEmail'; }
+        else if (!validateEmail(email)) { showError('parentEmail', 'Please enter a valid email address.'); ok = false; if (!firstErrorField) firstErrorField = 'parentEmail'; }
+
+        if (!phone) { showError('parentPhone', 'Phone is required.'); ok = false; if (!firstErrorField) firstErrorField = 'parentPhone'; }
+        else if (!validatePhone(phone)) { showError('parentPhone', 'Please enter a valid phone number (e.g., +251911223344).'); ok = false; if (!firstErrorField) firstErrorField = 'parentPhone'; }
+
+        if (!password) { showError('parentPassword', 'Password is required.'); ok = false; if (!firstErrorField) firstErrorField = 'parentPassword'; }
+        else if (password.length < 6) { showError('parentPassword', 'Password must be at least 6 characters.'); ok = false; if (!firstErrorField) firstErrorField = 'parentPassword'; }
+
+        if (password !== confirm) { showError('parentConfirmPassword', 'Passwords do not match.'); ok = false; if (!firstErrorField) firstErrorField = 'parentConfirmPassword'; }
+
+        if (!studentId) { showError('studentId', 'Student ID is required.'); ok = false; if (!firstErrorField) firstErrorField = 'studentId'; }
+        if (!studentDob) { showError('studentDob', 'Date of birth is required.'); ok = false; if (!firstErrorField) firstErrorField = 'studentDob'; }
+
+        if (!ok) {
+            if (firstErrorField) document.getElementById(firstErrorField)?.focus();
+            return null;
+        }
+
+        // Email uniqueness
+        const accounts = readFirst(KEYS.accounts, []) || [];
+        if (accounts.some(p => p.email.toLowerCase() === email.toLowerCase())) {
+            showError('parentEmail', 'This email is already registered. Try signing in instead.');
+            return null;
+        }
+
+        // Student lookup + DOB match
+        const students = readFirst(KEYS.students, []) || [];
+        const student = students.find(s => String(s.id).toUpperCase() === studentId);
+        if (!student) {
+            showError('studentId', 'No student found with that ID. Check the admission letter.');
+            return null;
+        }
+        if (student.dob && student.dob !== studentDob) {
+            showError('studentDob', 'Date of birth does not match our records.');
+            return null;
+        }
+
+        return {
+            fullName, email, phone, password,
+            studentId: student.id  // use the canonical case from data
+        };
+    }
+
+    /* ---------- SUBMIT ---------- */
+    function handleRegister(e) {
+        e.preventDefault();
+        const data = validateForm();
+        if (!data) return;
+
+        const accounts = readFirst(KEYS.accounts, []) || [];
+        const newParent = {
+            id: 'parent_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+            name: data.fullName,
+            email: data.email,
+            phone: data.phone,
+            password: data.password,
+            linkedStudents: [data.studentId],
+            createdAt: Date.now(),
+            source: 'parent-register'
+        };
+        accounts.push(newParent);
+        writeBoth(KEYS.accounts, accounts);
+        pushAudit('parent:register', {
+            parentId: newParent.id,
+            email: newParent.email,
+            linkedStudent: data.studentId
+        });
+
+        // Switch to success view
+        $('#registerForm').style.display = 'none';
+        $('#loginLink').style.display = 'none';
+        $('#successView').classList.add('show');
+
+        toast('Account created — you can now sign in.');
+    }
+
+    /* ---------- INIT ---------- */
+    function init() {
+        MCS.bootCommon('parent-register.html');
+        MCS.applyLang(MCS.currentLang);
+
+        // Live validation clears errors on input
+        $('#registerForm').addEventListener('input', (e) => {
+            if (e.target.id && document.getElementById('err-' + e.target.id)) {
+                clearError(e.target.id);
+            }
+        });
+
+        // Password strength
+        $('#parentPassword').addEventListener('input', updateStrength);
+
+        // Submit
+        $('#registerForm').addEventListener('submit', handleRegister);
+
+        // Go to login after success
+        $('#goToLoginBtn').addEventListener('click', () => {
+            window.location.href = 'parent-login.html';
+        });
+
+        setTimeout(() => $('#parentFullName')?.focus(), 100);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+})();
+</script>
+</body>
+</html>

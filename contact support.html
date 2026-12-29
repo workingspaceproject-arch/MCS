@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Global Support | Elite Help Desk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-white);
+            color: var(--mcs-navy);
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .card, body.dark .ticket-card, body.dark .chat-container {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* navigation – consistent with other pages */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo-img { height: 48px; width: auto; border-radius: 12px; }
+        .logo-text { font-weight: 900; font-size: 1.3rem; background: linear-gradient(135deg, #0A192F, #F5B042); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .nav-links { display: flex; gap: 1.8rem; align-items: center; flex-wrap: wrap; }
+        .nav-links a { text-decoration: none; font-weight: 600; font-size: 0.9rem; color: var(--mcs-navy); transition: 0.2s; }
+        .nav-links a:hover { color: var(--mcs-gold); }
+        .dark-toggle { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--mcs-navy); }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links { position: fixed; top: 75px; left: -100%; width: 80%; height: calc(100vh - 75px); background: var(--mcs-white); flex-direction: column; align-items: flex-start; padding: 2rem; transition: 0.3s; z-index: 999; gap: 1.5rem; }
+            .nav-links.open { left: 0; }
+            .menu-icon { display: block; }
+        }
+
+        /* Hero */
+        .hero-support {
+            background: linear-gradient(135deg, var(--mcs-navy), #1A2F4F);
+            padding: 2rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        /* Main Layout */
+        .support-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        @media (max-width: 1000px) {
+            .support-layout { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Ticket Form */
+        .form-group { margin-bottom: 1.2rem; }
+        label { font-weight: 700; font-size: 0.8rem; display: block; margin-bottom: 6px; color: var(--mcs-gray); }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        textarea { border-radius: 24px; resize: vertical; }
+        .upload-area {
+            border: 2px dashed var(--mcs-gray);
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .upload-area.active { border-color: var(--mcs-gold); background: rgba(245,176,66,0.05); }
+        .btn-submit {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+        }
+        /* Ticket List */
+        .ticket-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .ticket-card {
+            background: var(--mcs-light-bg);
+            border-radius: 20px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--mcs-gold);
+        }
+        .ticket-status {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        .status-open { background: #f59e0b20; color: #f59e0b; }
+        .status-resolved { background: #10b98120; color: #10b981; }
+        /* Live Chat Simulator */
+        .chat-container {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1rem;
+            margin-top: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .chat-messages {
+            height: 200px;
+            overflow-y: auto;
+            background: var(--mcs-light-bg);
+            border-radius: 20px;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .chat-message {
+            margin-bottom: 0.8rem;
+            display: flex;
+            gap: 8px;
+        }
+        .chat-message.user { justify-content: flex-end; }
+        .chat-bubble {
+            max-width: 80%;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .chat-bubble.bot { background: var(--mcs-light-bg); color: var(--mcs-navy); }
+        .chat-bubble.user { background: var(--mcs-gold); color: #0A192F; }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .reveal { opacity: 0; transform: translateY(20px); transition: 0.6s; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .toast-msg {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="photo/Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">MCS GLOBAL SUPPORT</span>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="calendar.html">EVENTS</a>
+        <a href="hub.html">HUB</a>
+        <a href="campus.html">CAMPUS</a>
+        <a href="5.html">LIBRARY</a>
+        <a href="stats.html">STATS</a>
+        <a href="faculty.html">FACULTY</a>
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<section class="hero-support reveal">
+    <div class="container">
+        <h1 style="font-family: 'Playfair Display';"><i class="fas fa-headset"></i> Elite Support Desk</h1>
+        <p>24/7 ticketing system • Real‑time AI assistant • Instant responses</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="support-layout">
+        <!-- Left: Ticket Submission Form -->
+        <div class="card reveal">
+            <h2><i class="fas fa-ticket-alt"></i> Submit a Support Ticket</h2>
+            <form id="ticketForm">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="fullName" placeholder="e.g., Samuel Tesfaye" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address (for updates) *</label>
+                    <input type="email" id="email" placeholder="student@mcsmeki.edu.et" required>
+                </div>
+                <div class="form-group">
+                    <label>Issue Category *</label>
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option value="Grade Discrepancy">📊 Grade Discrepancy</option>
+                        <option value="Login/Portal Issue">🔐 Login/Portal Issue</option>
+                        <option value="Tuition & Fees">💰 Tuition & Fees</option>
+                        <option value="Technical Support">💻 Technical Support</option>
+                        <option value="General Inquiry">📞 General Inquiry</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Subject / Course (if applicable)</label>
+                    <input type="text" id="subject" placeholder="e.g., Mathematics, Physics">
+                </div>
+                <div class="form-group">
+                    <label>Detailed Message *</label>
+                    <textarea id="message" rows="4" placeholder="Describe your issue in detail..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Attach Screenshot (optional)</label>
+                    <div class="upload-area" id="fileZone" onclick="document.getElementById('fileInput').click()">
+                        <i class="fas fa-paperclip"></i> Click to upload file (max 5MB)
+                        <input type="file" id="fileInput" style="display:none;" accept="image/*,.pdf">
+                        <div id="fileNamePreview" style="font-size:0.7rem; margin-top:5px;"></div>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Create Ticket</button>
+            </form>
+        </div>
+
+        <!-- Right: Live Tickets + AI Chat Assistant -->
+        <div class="reveal">
+            <div class="card">
+                <h3><i class="fas fa-history"></i> Your Active Tickets</h3>
+                <div id="ticketList" class="ticket-list">
+                    <p style="color: var(--mcs-gray);">No tickets yet. Submit a request above.</p>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <h4><i class="fas fa-robot"></i> AI Support Assistant (Beta)</h4>
+                <div id="chatMessages" class="chat-messages">
+                    <div class="chat-message bot">
+                        <div class="chat-bubble bot">👋 Hello! I'm the MCS Support AI. Ask me about common issues, ticket status, or how to resolve portal problems.</div>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="chatInput" class="search-input" placeholder="Ask anything..." style="flex:1; border-radius: 60px; padding: 10px;">
+                    <button id="sendChatBtn" style="background: var(--mcs-gold); border: none; border-radius: 60px; padding: 0 20px; font-weight: 800;">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Meki Catholic School – International Support Hub | <i class="fas fa-globe"></i> Response within 2 hours (business days)</p>
+    </div>
+</footer>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+</div>
+
+<script>
+    // ---------- TICKET SYSTEM (localStorage) ----------
+    let tickets = JSON.parse(localStorage.getItem('mcs_support_tickets')) || [];
+
+    function generateTicketId() {
+        return 'MCS-' + Math.floor(Math.random() * 90000 + 10000) + '-' + new Date().getFullYear();
+    }
+
+    function addTicket(name, email, category, subject, message, fileName) {
+        const newTicket = {
+            id: generateTicketId(),
+            name: name,
+            email: email,
+            category: category,
+            subject: subject || "N/A",
+            message: message,
+            fileName: fileName || null,
+            status: 'open',
+            createdAt: new Date().toLocaleString(),
+            updatedAt: new Date().toLocaleString()
+        };
+        tickets.unshift(newTicket);
+        localStorage.setItem('mcs_support_tickets', JSON.stringify(tickets));
+        renderTicketList();
+        showToast(`✅ Ticket ${newTicket.id} created! Support will respond within 24h.`);
+        return newTicket.id;
+    }
+
+    function renderTicketList() {
+        const container = document.getElementById('ticketList');
+        if (tickets.length === 0) {
+            container.innerHTML = '<p style="color: var(--mcs-gray);">No tickets yet. Submit a request above.</p>';
+            return;
+        }
+        container.innerHTML = tickets.map(t => `
+            <div class="ticket-card">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <strong>#${t.id}</strong>
+                    <span class="ticket-status ${t.status === 'open' ? 'status-open' : 'status-resolved'}">${t.status.toUpperCase()}</span>
+                </div>
+                <div style="font-size:0.8rem; margin-top: 5px;"><strong>${t.category}</strong> - ${t.subject}</div>
+                <div style="font-size:0.75rem; opacity:0.7;">${t.createdAt}</div>
+                <div style="font-size:0.8rem; margin-top: 5px;">${t.message.substring(0, 80)}${t.message.length > 80 ? '...' : ''}</div>
+                ${t.fileName ? `<div><i class="fas fa-paperclip"></i> ${t.fileName}</div>` : ''}
+            </div>
+        `).join('');
+    }
+
+    // File upload handler
+    let uploadedFileName = null;
+    const fileInput = document.getElementById('fileInput');
+    const fileNamePreview = document.getElementById('fileNamePreview');
+    const fileZone = document.getElementById('fileZone');
+    fileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            uploadedFileName = file.name;
+            fileNamePreview.innerText = `📎 ${file.name}`;
+            fileZone.classList.add('active');
+        } else {
+            uploadedFileName = null;
+            fileNamePreview.innerText = '';
+            fileZone.classList.remove('active');
+        }
+    });
+
+    // Ticket form submission
+    const ticketForm = document.getElementById('ticketForm');
+    ticketForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const category = document.getElementById('category').value;
+        const subject = document.getElementById('subject').value.trim();
+        const message = document.getElementById('message').value.trim();
+        if (!name || !email || !category || !message) {
+            showToast("Please fill all required fields.");
+            return;
+        }
+        if (!email.includes('@')) {
+            showToast("Please enter a valid email address.");
+            return;
+        }
+        addTicket(name, email, category, subject, message, uploadedFileName);
+        // Reset form
+        ticketForm.reset();
+        uploadedFileName = null;
+        fileNamePreview.innerText = '';
+        fileZone.classList.remove('active');
+        document.getElementById('fileInput').value = '';
+    });
+
+    // AI Chat Assistant (smart responses)
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendChatBtn');
+
+    function addChatMessage(text, isUser = false) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `chat-message ${isUser ? 'user' : 'bot'}`;
+        msgDiv.innerHTML = `<div class="chat-bubble ${isUser ? 'user' : 'bot'}">${text}</div>`;
+        chatMessages.appendChild(msgDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getAIResponse(query) {
+        const q = query.toLowerCase();
+        if (q.includes('ticket') || q.includes('how to create')) {
+            return "📌 To create a support ticket, fill out the form on the left with your name, email, category, and a detailed message. You'll receive a ticket ID for tracking.";
+        } else if (q.includes('grade') || q.includes('result')) {
+            return "📊 For grade discrepancies, please select 'Grade Discrepancy' category and include your student ID, subject, and expected marks. Our academic team will review within 48 hours.";
+        } else if (q.includes('login') || q.includes('password')) {
+            return "🔐 If you're unable to login, use the 'Forgot Password' link on the portal. If the issue persists, submit a ticket under 'Login/Portal Issue' with your registered email.";
+        } else if (q.includes('tuition') || q.includes('fee')) {
+            return "💰 Tuition inquiries can be directed to the finance office via ticket. Please include your student ID and current status for faster resolution.";
+        } else if (q.includes('status')) {
+            return "📋 Your active tickets are displayed in the 'Your Active Tickets' section. Each ticket includes its ID, creation date, and current status (open/resolved).";
+        } else {
+            return "🤖 I'm here to help! You can ask about ticket creation, grade issues, login problems, tuition, or check ticket status. Try 'How to create a ticket?' or 'Grade discrepancy'.";
+        }
+    }
+
+    sendBtn.addEventListener('click', () => {
+        const userMsg = chatInput.value.trim();
+        if (!userMsg) return;
+        addChatMessage(userMsg, true);
+        chatInput.value = '';
+        setTimeout(() => {
+            const reply = getAIResponse(userMsg);
+            addChatMessage(reply, false);
+        }, 500);
+    });
+    chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendBtn.click(); });
+
+    // Helper toasts
+    function showToast(msg) {
+        const toast = document.createElement('div');
+        toast.className = 'toast-msg';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Dark mode & accessibility (consistent)
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont')?.addEventListener('click', () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } });
+    document.getElementById('decreaseFont')?.addEventListener('click', () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } });
+    document.getElementById('highContrast')?.addEventListener('click', () => {
+        document.body.style.filter = document.body.style.filter === 'contrast(1.5)' ? 'none' : 'contrast(1.5)';
+    });
+
+    // Mobile menu
+    document.getElementById('menuToggle')?.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.15 });
+    reveals.forEach(r => observer.observe(r));
+
+    renderTicketList();
+</script>
+</body>
+</html>

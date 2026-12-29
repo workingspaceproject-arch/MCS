@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Help Team | Scholarship & Career Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .card, body.dark .step-card, body.dark .resource-card {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 48px;
+            width: auto;
+            border-radius: 12px;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0A192F, #F5B042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--mcs-navy);
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: var(--mcs-gold); }
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--mcs-navy);
+        }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 75px);
+                background: var(--mcs-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: 0.3s;
+                z-index: 999;
+                gap: 1.5rem;
+            }
+            .nav-links.open { left: 0; }
+            .menu-icon { display: block; }
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            padding: 3rem 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            border-left: 5px solid var(--mcs-gold);
+            padding-left: 1rem;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .step-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+        .step-check {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .progress-bar {
+            height: 8px;
+            background: var(--mcs-light-bg);
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--mcs-gold);
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .resource-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-primary {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+        @media (max-width: 800px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="photo/Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">MCS HELP TEAM</span>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="calendar.html">EVENTS</a>
+        <a href="resultsx.html">RESULTS</a>
+        <a href="news.html">NEWS</a>
+        <a href="consultation.html">GUIDANCE</a>
+        <a href="conduct.html">RULES</a>
+        <a href="Principal.html">PRINCIPAL</a>
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h1><i class="fas fa-hands-helping"></i> Help Team – Scholarship & Career Center</h1>
+        <p>Your step‑by‑step companion for scholarships, applications, and career planning</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="grid-2">
+        <!-- Left: Step‑by‑Step Application Checklist (Common App style) -->
+        <div class="card">
+            <h2><i class="fas fa-check-circle"></i> Scholarship Application Roadmap</h2>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <div id="stepsList"></div>
+        </div>
+
+        <!-- Right: Personal Statement Tips & Common App Resources -->
+        <div class="card">
+            <h2><i class="fas fa-pen-fancy"></i> Common App‑Style Guidance</h2>
+            <div style="background: var(--mcs-light-bg); border-radius: 24px; padding: 1rem; margin-top: 1rem;">
+                <h3>Essay Writing Formula</h3>
+                <p>1️⃣ Hook – start with a compelling story or reflection.<br>
+                2️⃣ Challenge – describe a meaningful obstacle or growth moment.<br>
+                3️⃣ Insight – what you learned and how it shaped you.<br>
+                4️⃣ Future – connect to your goals and why you deserve the scholarship.</p>
+                <button class="btn-primary" id="showEssayTipsBtn" style="margin-top: 8px;">Get Detailed Tips</button>
+            </div>
+            <div style="margin-top: 1rem;">
+                <h3>📋 Application Checklist (PDF style)</h3>
+                <ul style="margin-left: 1rem;">
+                    <li>✅ Transcripts (official)</li>
+                    <li>✅ Recommendation letters (2-3)</li>
+                    <li>✅ Personal statement (draft + final)</li>
+                    <li>✅ CV / Resume (academic + extracurricular)</li>
+                    <li>✅ Financial documents (if need‑based)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- External Application‑Help Platforms (10+) -->
+    <h2 class="section-title"><i class="fas fa-globe"></i> 10+ Platforms to Help You Apply</h2>
+    <div class="resources-grid" id="resourcesGrid"></div>
+
+    <!-- Career Planning & Mentorship -->
+    <h2 class="section-title"><i class="fas fa-briefcase"></i> Career Planning & Mentorship</h2>
+    <div class="grid-2">
+        <div class="card">
+            <h3><i class="fas fa-file-alt"></i> Resume Builder</h3>
+            <p>Use this template to build a professional CV. <button id="resumeTemplateBtn" class="btn-primary">Download Template</button></p>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-users"></i> Find a Mentor</h3>
+            <p>Connect with Ethiopian professionals via our mentorship network. <button id="mentorBtn" class="btn-primary">Request Mentor</button></p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Meki Catholic School – Help Team | <i class="fas fa-rocket"></i> Your future, our mission</p>
+    </div>
+</footer>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+</div>
+
+<script>
+    // ---------- STEP‑BY‑STEP CHECKLIST (localStorage) ----------
+    const steps = [
+        "Research scholarships (using filters above)",
+        "Check eligibility criteria",
+        "Prepare required documents (transcripts, IDs)",
+        "Write a compelling personal statement",
+        "Request recommendation letters (2 weeks before deadline)",
+        "Complete the online application form",
+        "Proofread everything",
+        "Submit before deadline",
+        "Follow up (confirm receipt)",
+        "Prepare for interviews (if shortlisted)"
+    ];
+
+    let completedSteps = JSON.parse(localStorage.getItem('mcs_help_steps')) || [];
+
+    function renderSteps() {
+        const container = document.getElementById('stepsList');
+        container.innerHTML = steps.map((step, idx) => `
+            <div class="step-card">
+                <div class="step-check">
+                    <i class="fas ${completedSteps.includes(idx) ? 'fa-check-square' : 'fa-square'}" style="color: var(--mcs-gold); cursor: pointer;" onclick="toggleStep(${idx})"></i>
+                    <span style="${completedSteps.includes(idx) ? 'text-decoration: line-through; opacity: 0.7;' : ''}">${step}</span>
+                </div>
+            </div>
+        `).join('');
+        const progress = (completedSteps.length / steps.length) * 100;
+        document.getElementById('progressFill').style.width = `${progress}%`;
+    }
+
+    function toggleStep(idx) {
+        if (completedSteps.includes(idx)) {
+            completedSteps = completedSteps.filter(i => i !== idx);
+        } else {
+            completedSteps.push(idx);
+        }
+        localStorage.setItem('mcs_help_steps', JSON.stringify(completedSteps));
+        renderSteps();
+        showToast("Progress updated!");
+    }
+
+    window.toggleStep = toggleStep;
+
+    // ---------- EXTERNAL PLATFORMS (10+) ----------
+    const platforms = [
+        { name: "Common App", desc: "The standard application used by 900+ colleges in the US. Create one application for many universities.", url: "https://www.commonapp.org/", icon: "fas fa-file-alt" },
+        { name: "Scholly", desc: "Matches you with scholarships based on your profile; helps with essay editing.", url: "https://myscholly.com/", icon: "fas fa-search" },
+        { name: "Fastweb", desc: "One of the largest scholarship search databases; free to sign up.", url: "https://www.fastweb.com/", icon: "fas fa-bolt" },
+        { name: "Going Merry (Scholarship)" , desc: "Apply to thousands of scholarships with one profile.", url: "https://www.goingmerry.com/", icon: "fas fa-gift" },
+        { name: "ScholarshipOwl", desc: "Streamlined scholarship application service.", url: "https://scholarshipowl.com/", icon: "fas fa-owl" },
+        { name: "College Board Scholarship Search", desc: "Official SAT partner; large database.", url: "https://bigfuture.collegeboard.org/scholarship-search", icon: "fas fa-chalkboard" },
+        { name: "Niche Scholarships", desc: "No‑essay scholarships and college match tools.", url: "https://www.niche.com/colleges/scholarships/", icon: "fas fa-building" },
+        { name: "Unigo", desc: "Scholarships + college reviews and advice.", url: "https://www.unigo.com/scholarships", icon: "fas fa-users" },
+        { name: "Chegg Scholarships", desc: "Personalised scholarship recommendations.", url: "https://www.chegg.com/scholarships", icon: "fab fa-codiepie" },
+        { name: "Bold.org", desc: "No‑essay and niche scholarships; transparent process.", url: "https://bold.org/", icon: "fas fa-star" },
+        { name: "Ethiopian Scholars Network", desc: "Scholarships and academic resources for Ethiopians.", url: "https://ethiopianscholars.org/", icon: "fas fa-globe-africa" },
+        { name: "DAAD Scholarship Database", desc: "German academic exchange service – many opportunities for Africans.", url: "https://www.daad.et/en/find-funding/", icon: "fas fa-graduation-cap" }
+    ];
+
+    function renderPlatforms() {
+        const container = document.getElementById('resourcesGrid');
+        container.innerHTML = platforms.map(p => `
+            <div class="resource-card">
+                <i class="${p.icon}" style="font-size: 2rem; color: var(--mcs-gold);"></i>
+                <h3 style="margin: 8px 0;">${p.name}</h3>
+                <p style="font-size:0.85rem;">${p.desc}</p>
+                <a href="${p.url}" target="_blank" class="btn-primary" style="display: inline-block; margin-top: 10px;">Visit →</a>
+            </div>
+        `).join('');
+    }
+
+    // Essay tips modal simulation
+    document.getElementById('showEssayTipsBtn').addEventListener('click', () => {
+        alert("📝 ESSAY TIPS:\n\n1. Use a personal anecdote to start – show, don't tell.\n2. Focus on ONE key experience or value.\n3. Be authentic – don't write what you think they want.\n4. Revise at least 3 times.\n5. Ask a teacher or counselor for feedback.");
+    });
+
+    // Resume template download (simulated)
+    document.getElementById('resumeTemplateBtn').addEventListener('click', () => {
+        const resumeContent = `[Your Name]\n[Email] | [Phone]\n\nEDUCATION\n[School Name], Grade [X]\n\nACHIEVEMENTS\n- [Award/Recognition]\n\nEXTRACURRICULARS\n- [Club/Activity], [Role]\n\nSKILLS\n- [List]`;
+        const blob = new Blob([resumeContent], { type: 'text/plain' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = "resume_template.txt";
+        link.click();
+        showToast("Resume template downloaded!");
+    });
+
+    document.getElementById('mentorBtn').addEventListener('click', () => {
+        const email = prompt("Enter your email address to receive mentorship info:");
+        if (email && email.includes('@')) {
+            alert(`Thank you! We will connect you with a mentor within 3 days. Check your inbox (${email}).`);
+            showToast("Mentorship request sent!");
+        } else if (email) alert("Please enter a valid email address.");
+    });
+
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    renderSteps();
+    renderPlatforms();
+</script>
+</body>
+</html>

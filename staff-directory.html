@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Staff Directory | MCS Elite HR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-red: #e05a5a;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            transition: background 0.3s, color 0.3s;
+            padding: 30px;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .card, body.dark .modal-content, body.dark .filter-bar {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+        }
+        .filter-bar {
+            background: var(--mcs-white);
+            border-radius: 60px;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .search-input {
+            flex: 1;
+            padding: 10px 20px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+            min-width: 200px;
+        }
+        select {
+            padding: 10px 16px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+        }
+        .btn-primary {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+        .staff-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            border-left: 5px solid var(--mcs-gold);
+        }
+        .staff-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .dept-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--mcs-navy);
+            color: var(--mcs-gold);
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+        .avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--mcs-light-bg);
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+        .staff-name {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin: 0.5rem 0 0.2rem;
+        }
+        .staff-role {
+            font-size: 0.8rem;
+            color: var(--mcs-gold);
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: var(--mcs-gray);
+            margin-bottom: 8px;
+        }
+        .load-text {
+            font-weight: 800;
+        }
+        .load-warning {
+            color: var(--mcs-red);
+        }
+        .warning-pill {
+            background: #e05a5a20;
+            color: #e05a5a;
+            padding: 2px 8px;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            margin-left: 8px;
+        }
+        .action-icons {
+            display: flex;
+            gap: 12px;
+            margin-top: 1rem;
+            justify-content: flex-end;
+        }
+        .action-icons i {
+            cursor: pointer;
+            opacity: 0.7;
+            transition: 0.2s;
+        }
+        .action-icons i:hover {
+            opacity: 1;
+            color: var(--mcs-gold);
+        }
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            padding: 1.8rem;
+            max-width: 500px;
+            width: 90%;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            font-weight: 700;
+            font-size: 0.75rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div>
+        <h1><i class="fas fa-users"></i> Staff Directory</h1>
+        <p id="staffCount">0 active personnel</p>
+    </div>
+    <button class="btn-primary" id="openAddModalBtn"><i class="fas fa-plus"></i> Register Staff</button>
+</div>
+
+<div class="filter-bar">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search by name, role, email...">
+    <select id="deptFilter">
+        <option value="all">All Departments</option>
+        <option value="Natural Science">Natural Science</option>
+        <option value="Social Science">Social Science</option>
+        <option value="Language">Languages</option>
+        <option value="Admin">Administration</option>
+        <option value="Sports">Sports</option>
+    </select>
+    <button id="refreshBtn" class="btn-primary" style="background: var(--mcs-gray);"><i class="fas fa-sync-alt"></i> Refresh</button>
+</div>
+
+<div id="staffGrid" class="staff-grid"></div>
+
+<!-- Add/Edit Modal -->
+<div id="staffModal" class="modal">
+    <div class="modal-content">
+        <span id="closeModal" style="float: right; font-size: 1.8rem; cursor: pointer;">&times;</span>
+        <h3 id="modalTitle">Add Staff Member</h3>
+        <input type="hidden" id="editId">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="staffName" placeholder="e.g., Dr. Kassahun Tadesse" required></div>
+        <div class="form-group"><label>Role / Position *</label><input type="text" id="staffRole" placeholder="e.g., Head of Natural Science" required></div>
+        <div class="form-group"><label>Department</label><select id="staffDept"><option>Natural Science</option><option>Social Science</option><option>Language</option><option>Admin</option><option>Sports</option></select></div>
+        <div class="form-group"><label>Email</label><input type="email" id="staffEmail" placeholder="staff@mcsmeki.edu"></div>
+        <div class="form-group"><label>Phone</label><input type="text" id="staffPhone" placeholder="+251 9XX XXX XXX"></div>
+        <div class="form-group"><label>Weekly Workload (periods)</label><input type="number" id="staffLoad" value="16" min="0" max="40"></div>
+        <div class="form-group"><label>Avatar Icon</label><select id="staffIcon"><option value="👨‍🏫">👨‍🏫 Teacher</option><option value="👩‍🏫">👩‍🏫 Teacher</option><option value="👨‍🔬">👨‍🔬 Scientist</option><option value="👩‍🔬">👩‍🔬 Scientist</option><option value="👨‍💼">👨‍💼 Admin</option><option value="👩‍💼">👩‍💼 Admin</option><option value="🏋️">🏋️ Coach</option></select></div>
+        <button id="saveStaffBtn" class="btn-primary" style="width:100%; margin-top:1rem;"><i class="fas fa-save"></i> Save Staff</button>
+    </div>
+</div>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+    <button id="darkModeToggle"><i class="fas fa-moon"></i></button>
+</div>
+
+<script>
+    // ---------- STAFF DATABASE (localStorage) ----------
+    let staffList = [];
+    const STORAGE_KEY = 'mcs_staff_directory';
+
+    function loadStaff() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+            staffList = JSON.parse(stored);
+        } else {
+            // Default seed data
+            staffList = [
+                { id: 1, name: "Dr. Kassahun Tadesse", role: "Head of Natural Science", dept: "Natural Science", email: "k.tadesse@mcs.edu", phone: "+251 911 223 344", workload: 12, icon: "👨‍🔬" },
+                { id: 2, name: "Ms. Bethlehem Leul", role: "Senior English Teacher", dept: "Language", email: "b.leul@mcs.edu", phone: "+251 922 334 455", workload: 22, icon: "👩‍🏫" },
+                { id: 3, name: "Mr. Yosef Gere", role: "History Department Lead", dept: "Social Science", email: "y.gere@mcs.edu", phone: "+251 944 556 677", workload: 14, icon: "👨‍🏫" },
+                { id: 4, name: "Sr. Mary Joseph", role: "School Administrator", dept: "Admin", email: "m.joseph@mcs.edu", phone: "+251 911 445 566", workload: 0, icon: "👩‍💼" },
+                { id: 5, name: "Mr. Tesfaye Balcha", role: "Physics Specialist", dept: "Natural Science", email: "t.balcha@mcs.edu", phone: "+251 933 667 788", workload: 19, icon: "👨‍🔬" },
+                { id: 6, name: "Ms. Saron Wolde", role: "Amharic & Civics", dept: "Language", email: "s.wolde@mcs.edu", phone: "+251 915 778 899", workload: 24, icon: "👩‍🏫" }
+            ];
+            saveStaff();
+        }
+        renderStaff();
+    }
+
+    function saveStaff() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(staffList));
+    }
+
+    function renderStaff() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const deptFilter = document.getElementById('deptFilter').value;
+        let filtered = staffList.filter(s => {
+            const matchSearch = s.name.toLowerCase().includes(searchTerm) || s.role.toLowerCase().includes(searchTerm) || (s.email && s.email.toLowerCase().includes(searchTerm));
+            const matchDept = deptFilter === 'all' || s.dept === deptFilter;
+            return matchSearch && matchDept;
+        });
+        const container = document.getElementById('staffGrid');
+        document.getElementById('staffCount').innerHTML = `${filtered.length} active personnel`;
+        if (filtered.length === 0) {
+            container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:3rem;">No staff members found.</div>';
+            return;
+        }
+        container.innerHTML = filtered.map(s => {
+            const isOverload = s.workload > 18;
+            return `
+                <div class="staff-card">
+                    <div class="dept-tag">${s.dept}</div>
+                    <div class="avatar">${s.icon || "👤"}</div>
+                    <div class="staff-name">${escapeHtml(s.name)}</div>
+                    <div class="staff-role">${escapeHtml(s.role)}</div>
+                    <div class="info-row"><i class="fas fa-envelope"></i> ${escapeHtml(s.email || "—")}</div>
+                    <div class="info-row"><i class="fas fa-phone-alt"></i> ${escapeHtml(s.phone || "—")}</div>
+                    <div class="info-row">
+                        <i class="fas fa-chalkboard-user"></i> 
+                        <strong class="load-text ${isOverload ? 'load-warning' : ''}">${s.workload} periods/week</strong>
+                        ${isOverload ? '<span class="warning-pill">⚠️ Overload</span>' : ''}
+                    </div>
+                    <div class="action-icons">
+                        <i class="fas fa-edit" onclick="editStaff(${s.id})" title="Edit"></i>
+                        <i class="fas fa-trash-alt" onclick="deleteStaff(${s.id})" title="Delete"></i>
+                        <i class="fas fa-envelope" onclick="contactStaff('${s.email || ''}', '${escapeHtml(s.name)}')" title="Send Email"></i>
+                        <i class="fas fa-sms" onclick="smsStaff('${s.phone || ''}', '${escapeHtml(s.name)}')" title="Send SMS"></i>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function escapeHtml(str) { if (!str) return ""; return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    // Modal handlers
+    let currentEditId = null;
+    function openModal(editId = null) {
+        currentEditId = editId;
+        const modal = document.getElementById('staffModal');
+        const title = document.getElementById('modalTitle');
+        if (editId) {
+            const staff = staffList.find(s => s.id === editId);
+            if (staff) {
+                title.innerText = "Edit Staff Member";
+                document.getElementById('staffName').value = staff.name;
+                document.getElementById('staffRole').value = staff.role;
+                document.getElementById('staffDept').value = staff.dept;
+                document.getElementById('staffEmail').value = staff.email || "";
+                document.getElementById('staffPhone').value = staff.phone || "";
+                document.getElementById('staffLoad').value = staff.workload;
+                document.getElementById('staffIcon').value = staff.icon || "👨‍🏫";
+            }
+        } else {
+            title.innerText = "Add Staff Member";
+            document.getElementById('staffName').value = "";
+            document.getElementById('staffRole').value = "";
+            document.getElementById('staffDept').value = "Natural Science";
+            document.getElementById('staffEmail').value = "";
+            document.getElementById('staffPhone').value = "";
+            document.getElementById('staffLoad').value = "16";
+            document.getElementById('staffIcon').value = "👨‍🏫";
+        }
+        modal.style.display = 'flex';
+    }
+    function closeModal() { document.getElementById('staffModal').style.display = 'none'; currentEditId = null; }
+
+    function saveStaff() {
+        const name = document.getElementById('staffName').value.trim();
+        const role = document.getElementById('staffRole').value.trim();
+        const dept = document.getElementById('staffDept').value;
+        const email = document.getElementById('staffEmail').value.trim();
+        const phone = document.getElementById('staffPhone').value.trim();
+        const workload = parseInt(document.getElementById('staffLoad').value) || 0;
+        const icon = document.getElementById('staffIcon').value;
+        if (!name || !role) { alert("Name and Role are required"); return; }
+        if (currentEditId) {
+            const index = staffList.findIndex(s => s.id === currentEditId);
+            if (index !== -1) {
+                staffList[index] = { ...staffList[index], name, role, dept, email, phone, workload, icon };
+            }
+        } else {
+            const newId = Date.now();
+            staffList.push({ id: newId, name, role, dept, email, phone, workload, icon });
+        }
+        saveStaff();
+        renderStaff();
+        closeModal();
+        showToast(currentEditId ? "Staff updated" : "Staff added");
+    }
+
+    function deleteStaff(id) {
+        if (confirm("Permanently remove this staff member?")) {
+            staffList = staffList.filter(s => s.id !== id);
+            saveStaff();
+            renderStaff();
+            showToast("Staff removed");
+        }
+    }
+
+    function contactStaff(email, name) {
+        if (!email) { alert("No email address on file."); return; }
+        window.location.href = `mailto:${email}?subject=Message from MCS Admin`;
+        showToast(`Opening email to ${name}`);
+    }
+
+    function smsStaff(phone, name) {
+        if (!phone) { alert("No phone number on file."); return; }
+        alert(`📱 Simulated SMS sent to ${phone} for ${name}. (Integration with SMS gateway would happen here.)`);
+        showToast(`SMS reminder sent to ${name}`);
+    }
+
+    // Filter & search
+    function refreshFilters() {
+        renderStaff();
+    }
+
+    // Toast
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    // Event listeners
+    document.getElementById('openAddModalBtn').addEventListener('click', () => openModal());
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('saveStaffBtn').addEventListener('click', saveStaff);
+    document.getElementById('searchInput').addEventListener('input', renderStaff);
+    document.getElementById('deptFilter').addEventListener('change', renderStaff);
+    document.getElementById('refreshBtn').addEventListener('click', refreshFilters);
+    window.onclick = (e) => { if (e.target.classList.contains('modal')) closeModal(); };
+    window.editStaff = openModal;
+    window.deleteStaff = deleteStaff;
+    window.contactStaff = contactStaff;
+    window.smsStaff = smsStaff;
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    loadStaff();
+</script>
+</body>
+</html>

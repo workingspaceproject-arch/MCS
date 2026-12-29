@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Academic Calendar | Meki Catholic School</title>
+
+    <meta name="description" content="Academic calendar for Meki Catholic School — Ethiopian and Gregorian dates, exams, holidays, events. Synced from administration in real time.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:title" content="Academic Calendar | Meki Catholic School">
+    <meta property="og:description" content="Ethiopian & Gregorian dates · exams · holidays · events.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mcsmeki.edu.et/calendar.html">
+    <meta name="theme-color" content="#0A192F">
+    <link rel="canonical" href="https://mcsmeki.edu.et/calendar.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230A192F'/%3E%3Ctext x='50' y='68' font-size='52' font-family='serif' font-weight='900' text-anchor='middle' fill='%23F5B042'%3EM%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-border: rgba(0,0,0,0.08);
+            --mcs-red: #e05a5a;
+            --mcs-blue: #3b82f6;
+            --mcs-amber: #f59e0b;
+            --mcs-green: #10b981;
+            --mcs-purple: #8b5cf6;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(10,25,47,0.18);
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-white);
+            color: var(--mcs-navy);
+            line-height: 1.5;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            --mcs-border: rgba(255,255,255,0.08);
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.high-contrast {
+            --mcs-navy: #FFFFFF;
+            --mcs-white: #000000;
+            --mcs-light-bg: #0A0A0A;
+            --mcs-gray: #E2E8F0;
+            --mcs-gold: #FFD700;
+            --mcs-emerald: #00E676;
+            --mcs-border: rgba(255,215,0,0.4);
+            --mcs-red: #FF5252;
+            background: #000;
+            color: #fff;
+        }
+
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+        .skip-link {
+            position: absolute; left: -9999px; top: 0; z-index: 9999;
+            background: var(--mcs-gold); color: #0A192F;
+            padding: 12px 24px; font-weight: 700; border-radius: 0 0 12px 0;
+        }
+        .skip-link:focus { left: 0; }
+        :focus-visible { outline: 3px solid var(--mcs-gold); outline-offset: 3px; border-radius: 4px; }
+
+        /* ===================== HERO ===================== */
+        .cal-hero {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            color: #fff;
+            padding: 3.5rem 0 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cal-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(245,176,66,0.15), transparent 55%);
+            pointer-events: none;
+        }
+        .cal-hero > .container { position: relative; }
+        .cal-hero .eyebrow {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.72rem; font-weight: 800;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .cal-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .cal-hero .lead {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            max-width: 640px;
+            margin: 0 auto 1.5rem;
+            opacity: 0.95;
+        }
+        .hero-stats {
+            display: inline-flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 1rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 40px;
+            backdrop-filter: blur(8px);
+        }
+        .hero-stat { text-align: center; min-width: 80px; }
+        .hero-stat .num {
+            font-size: 1.4rem; font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            color: var(--mcs-gold);
+        }
+        .hero-stat .lbl {
+            font-size: 0.68rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            opacity: 0.85;
+        }
+
+        /* ===================== SECTIONS ===================== */
+        .section { padding: 2.5rem 0; }
+
+        /* ===================== CONTROLS ===================== */
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .view-toggle {
+            display: inline-flex;
+            background: var(--mcs-light-bg);
+            border: 1px solid var(--mcs-border);
+            border-radius: 40px;
+            padding: 4px;
+            gap: 2px;
+        }
+        .view-toggle button {
+            background: transparent;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--mcs-gray);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .view-toggle button:hover { color: var(--mcs-gold); }
+        .view-toggle button.active {
+            background: var(--mcs-white);
+            color: var(--mcs-navy);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        body.dark .view-toggle button.active {
+            background: #334155;
+            color: #F1F5F9;
+        }
+
+        .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-pill {
+            background: var(--mcs-light-bg);
+            border: 1px solid var(--mcs-border);
+            padding: 7px 15px;
+            border-radius: 40px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.76rem;
+            color: var(--mcs-navy);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .filter-pill:hover { border-color: var(--mcs-gold); color: var(--mcs-gold); }
+        .filter-pill.active {
+            background: var(--mcs-gold);
+            color: #0A192F;
+            border-color: var(--mcs-gold);
+            box-shadow: 0 4px 12px rgba(245,176,66,0.3);
+        }
+        .filter-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .filter-count { opacity: 0.6; font-weight: 600; }
+
+        /* ===================== MONTH NAV ===================== */
+        .month-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .month-label {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+        .month-actions { display: flex; gap: 6px; }
+        .month-btn {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--mcs-navy);
+            font-size: 0.9rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .month-btn:hover { border-color: var(--mcs-gold); color: var(--mcs-gold); }
+        .month-btn.today-btn {
+            width: auto;
+            padding: 0 18px;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 0.78rem;
+            gap: 6px;
+        }
+
+        /* ===================== CALENDAR GRID ===================== */
+        .cal-shell {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+        .cal-day-name {
+            text-align: center;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--mcs-gold);
+            padding: 10px 0;
+        }
+        .cal-cell {
+            aspect-ratio: 1 / 1;
+            background: var(--mcs-light-bg);
+            border: 1px solid transparent;
+            border-radius: 12px;
+            padding: 6px;
+            font-family: inherit;
+            color: var(--mcs-navy);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            position: relative;
+            transition: var(--transition);
+            min-height: 78px;
+            overflow: hidden;
+            text-align: left;
+        }
+        .cal-cell.other-month {
+            background: transparent;
+            color: var(--mcs-gray);
+            opacity: 0.35;
+            cursor: default;
+            pointer-events: none;
+        }
+        .cal-cell:not(.other-month):hover {
+            border-color: var(--mcs-gold);
+            background: rgba(245,176,66,0.08);
+            transform: translateY(-2px);
+        }
+        .cal-cell.today {
+            background: rgba(245,176,66,0.14);
+            border-color: var(--mcs-gold);
+        }
+        .cal-cell.today .cal-day-num {
+            color: var(--mcs-gold);
+            font-weight: 900;
+        }
+        .cal-cell.selected {
+            background: var(--mcs-navy);
+            color: #fff;
+            border-color: var(--mcs-navy);
+        }
+        .cal-cell.selected .cal-day-num { color: #fff; }
+        .cal-cell.selected .cal-eth { color: rgba(255,255,255,0.7); }
+
+        .cal-day-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+            margin-bottom: 4px;
+        }
+        .cal-day-num {
+            font-size: 0.94rem;
+            font-weight: 800;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+        .cal-eth {
+            font-size: 0.58rem;
+            color: var(--mcs-gray);
+            font-weight: 600;
+            line-height: 1;
+            text-align: right;
+            max-width: 60%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .cal-badges {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            width: 100%;
+            overflow: hidden;
+        }
+        .cal-badge {
+            font-size: 0.58rem;
+            font-weight: 700;
+            padding: 1px 5px;
+            border-radius: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.4;
+        }
+        .cal-badge.type-Holiday { background: rgba(245,176,66,0.25); color: #92400e; }
+        .cal-badge.type-Event { background: rgba(16,185,129,0.22); color: #065f46; }
+        .cal-badge.type-Urgent { background: rgba(224,90,90,0.22); color: #991b1b; }
+        .cal-badge.type-KeyDate { background: rgba(10,25,47,0.15); color: var(--mcs-navy); }
+        body.dark .cal-badge.type-Holiday { color: #fbbf24; }
+        body.dark .cal-badge.type-Event { color: #34d399; }
+        body.dark .cal-badge.type-Urgent { color: #f87171; }
+        body.dark .cal-badge.type-KeyDate { background: rgba(255,255,255,0.12); color: #e2e8f0; }
+        .cal-cell.selected .cal-badge {
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+        }
+        .cal-more {
+            font-size: 0.55rem;
+            font-weight: 800;
+            color: var(--mcs-gray);
+            padding-left: 2px;
+        }
+        .cal-cell.selected .cal-more { color: rgba(255,255,255,0.75); }
+
+        @media (max-width: 700px) {
+            .cal-shell { padding: 1rem; }
+            .cal-grid { gap: 3px; }
+            .cal-cell { min-height: 60px; padding: 4px; border-radius: 8px; }
+            .cal-day-num { font-size: 0.78rem; }
+            .cal-eth { display: none; }
+            .cal-day-name { font-size: 0.58rem; padding: 6px 0; }
+            .cal-badge { font-size: 0.5rem; padding: 0 3px; }
+        }
+
+        /* ===================== LIST VIEW ===================== */
+        .list-view { display: grid; gap: 1rem; }
+        .list-month-group {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .list-month-header {
+            padding: 1rem 1.3rem;
+            background: var(--mcs-light-bg);
+            border-bottom: 1px solid var(--mcs-border);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .list-month-count {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--mcs-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .list-event {
+            display: flex;
+            gap: 1rem;
+            padding: 1.1rem 1.3rem;
+            border-bottom: 1px solid var(--mcs-border);
+            align-items: flex-start;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .list-event:last-child { border-bottom: none; }
+        .list-event:hover { background: var(--mcs-light-bg); }
+        .list-event:focus-visible { outline: 3px solid var(--mcs-gold); outline-offset: -3px; }
+        .list-date {
+            flex-shrink: 0;
+            width: 64px;
+            text-align: center;
+            background: var(--mcs-light-bg);
+            border-radius: 12px;
+            padding: 8px 4px;
+        }
+        .list-date .d {
+            font-size: 1.15rem;
+            font-weight: 900;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+        .list-date .m {
+            font-size: 0.64rem;
+            font-weight: 700;
+            color: var(--mcs-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-top: 2px;
+        }
+        .list-event-body { flex: 1; min-width: 0; }
+        .list-event-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        .list-event-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        .type-Holiday { background: rgba(245,176,66,0.18); color: #92400e; }
+        .type-Event { background: rgba(16,185,129,0.15); color: #059669; }
+        .type-Urgent { background: rgba(224,90,90,0.15); color: var(--mcs-red); }
+        .type-KeyDate { background: rgba(10,25,47,0.1); color: var(--mcs-navy); }
+        body.dark .type-Holiday { color: #fbbf24; }
+        body.dark .type-KeyDate { color: #e2e8f0; background: rgba(255,255,255,0.1); }
+
+        /* ===================== LAYOUT ===================== */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 2rem;
+            align-items: start;
+        }
+        @media (max-width: 1000px) {
+            .main-layout { grid-template-columns: 1fr; }
+        }
+
+        /* ===================== SIDEBAR ===================== */
+        .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+        .sidebar-card {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 22px;
+            padding: 1.4rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .sidebar-card h3 {
+            font-size: 0.92rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sidebar-card h3 i { color: var(--mcs-gold); }
+        .sidebar-lead {
+            font-size: 0.78rem;
+            color: var(--mcs-gray);
+            margin-bottom: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .upcoming-list { display: flex; flex-direction: column; gap: 0.4rem; }
+        .upcoming-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 8px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+        }
+        .upcoming-item:hover { background: var(--mcs-light-bg); }
+        .upcoming-item.type-Holiday { border-left-color: var(--mcs-gold); }
+        .upcoming-item.type-Event { border-left-color: var(--mcs-green); }
+        .upcoming-item.type-Urgent { border-left-color: var(--mcs-red); }
+        .upcoming-item.type-KeyDate { border-left-color: var(--mcs-navy); }
+        body.dark .upcoming-item.type-KeyDate { border-left-color: #94a3b8; }
+
+        .upcoming-date {
+            flex-shrink: 0;
+            width: 42px;
+            text-align: center;
+            background: var(--mcs-light-bg);
+            border-radius: 8px;
+            padding: 4px 2px;
+        }
+        .upcoming-date .d {
+            font-size: 0.92rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+        .upcoming-date .m {
+            font-size: 0.56rem;
+            font-weight: 700;
+            color: var(--mcs-gray);
+            text-transform: uppercase;
+        }
+        .upcoming-body { flex: 1; min-width: 0; }
+        .upcoming-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            line-height: 1.3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        .upcoming-meta {
+            font-size: 0.68rem;
+            color: var(--mcs-gray);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .upcoming-empty {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+            color: var(--mcs-gray);
+        }
+
+        .legend-list { display: flex; flex-direction: column; gap: 8px; }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--mcs-gray);
+        }
+        .legend-dot {
+            width: 12px; height: 12px;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .btn-pdf {
+            width: 100%;
+            padding: 11px 18px;
+            border-radius: 40px;
+            border: none;
+            background: linear-gradient(135deg, var(--mcs-gold), #E6A017);
+            color: #0A192F;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 6px 16px rgba(245,176,66,0.3);
+        }
+        .btn-pdf:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(245,176,66,0.4);
+        }
+        .btn-pdf:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .quick-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--mcs-navy);
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .quick-link:hover { background: var(--mcs-light-bg); color: var(--mcs-gold); }
+        .quick-link i { font-size: 0.7rem; opacity: 0.5; }
+
+        /* ===================== EMPTY STATE ===================== */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 1.5rem;
+            background: var(--mcs-light-bg);
+            border: 2px dashed var(--mcs-border);
+            border-radius: 24px;
+        }
+        .empty-state i {
+            font-size: 2.5rem;
+            color: var(--mcs-gold);
+            opacity: 0.5;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .empty-state h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .empty-state p {
+            font-size: 0.85rem;
+            color: var(--mcs-gray);
+            max-width: 420px;
+            margin: 0 auto 0.5rem;
+            line-height: 1.6;
+        }
+
+        /* ===================== MODAL ===================== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal.open { display: flex; }
+        .modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(10,25,47,0.75);
+            backdrop-filter: blur(6px);
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .modal-content {
+            position: relative;
+            background: var(--mcs-white);
+            border-radius: 24px;
+            max-width: 640px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.25s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        body.high-contrast .modal-content { border: 2px solid var(--mcs-gold); }
+
+        .modal-close {
+            position: absolute;
+            top: 14px; right: 14px;
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.95);
+            color: var(--mcs-navy);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: var(--transition);
+        }
+        .modal-close:hover {
+            background: var(--mcs-gold);
+            color: #0A192F;
+            transform: rotate(90deg);
+        }
+
+        .day-modal-body { padding: 2rem; }
+        .day-modal-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 0.3rem;
+            line-height: 1.2;
+        }
+        .day-modal-eth {
+            font-size: 0.82rem;
+            color: var(--mcs-gold);
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+        .day-modal-count {
+            font-size: 0.72rem;
+            color: var(--mcs-gray);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.2rem;
+        }
+        .day-event {
+            padding: 1rem 1.2rem;
+            background: var(--mcs-light-bg);
+            border-radius: 14px;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid var(--mcs-gold);
+        }
+        .day-event:last-child { margin-bottom: 0; }
+        .day-event.type-Holiday { border-left-color: var(--mcs-gold); }
+        .day-event.type-Event { border-left-color: var(--mcs-green); }
+        .day-event.type-Urgent { border-left-color: var(--mcs-red); }
+        .day-event.type-KeyDate { border-left-color: var(--mcs-navy); }
+        body.dark .day-event.type-KeyDate { border-left-color: #94a3b8; }
+
+        .day-event-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .day-event-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+        .day-event-desc {
+            font-size: 0.82rem;
+            color: var(--mcs-gray);
+            line-height: 1.55;
+            white-space: pre-line;
+        }
+        .day-event-source {
+            font-size: 0.62rem;
+            color: var(--mcs-gray);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            opacity: 0.7;
+            margin-top: 6px;
+        }
+
+        /* Print */
+        @media print {
+            #mcs-header, #mcs-footer, #mcs-a11y-toolbar, #mcs-toast,
+            .cal-hero, .controls-bar, .sidebar, .month-actions,
+            .modal-close {
+                display: none !important;
+            }
+            body { background: #fff !important; color: #000 !important; }
+            .cal-shell, .list-month-group { box-shadow: none !important; border: 1px solid #ccc !important; }
+            .cal-cell { border-color: #ddd; }
+            .cal-cell.other-month { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+<header id="mcs-header"></header>
+
+<main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="cal-hero">
+        <div class="container">
+            <span class="eyebrow" id="academicYearLabel">Academic Year 2026/27</span>
+            <h1>Academic Calendar</h1>
+            <p class="lead">Ethiopian &amp; Gregorian dates · exams · holidays · events — synced from the administration in real time.</p>
+            <div class="hero-stats" id="heroStats">
+                <div class="hero-stat">
+                    <div class="num" id="statTotal">—</div>
+                    <div class="lbl">Total Events</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num" id="statUpcoming">—</div>
+                    <div class="lbl">Upcoming</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num" id="statHolidays">—</div>
+                    <div class="lbl">Holidays</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTROLS ===================== -->
+    <section class="section" style="padding-bottom: 1rem;">
+        <div class="container">
+            <div class="controls-bar">
+                <div class="view-toggle" role="tablist" aria-label="View mode">
+                    <button type="button" class="view-btn active" id="viewCalendarBtn"
+                            role="tab" aria-selected="true" data-view="calendar">
+                        <i class="fas fa-calendar-days" aria-hidden="true"></i> Calendar
+                    </button>
+                    <button type="button" class="view-btn" id="viewListBtn"
+                            role="tab" aria-selected="false" data-view="list">
+                        <i class="fas fa-list" aria-hidden="true"></i> List
+                    </button>
+                </div>
+                <div class="filters" id="filterContainer" role="tablist" aria-label="Filter by type"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== MAIN LAYOUT ===================== -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container main-layout">
+
+            <div>
+                <!-- Calendar View -->
+                <div id="calendarView">
+                    <div class="month-nav">
+                        <div class="month-label" id="monthLabel">—</div>
+                        <div class="month-actions">
+                            <button type="button" class="month-btn" id="prevMonthBtn" aria-label="Previous month">
+                                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" class="month-btn today-btn" id="todayBtn">
+                                <i class="fas fa-calendar-day" aria-hidden="true"></i> Today
+                            </button>
+                            <button type="button" class="month-btn" id="nextMonthBtn" aria-label="Next month">
+                                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="cal-shell">
+                        <div class="cal-grid" id="calGrid" role="grid" aria-labelledby="monthLabel"></div>
+                    </div>
+                </div>
+
+                <!-- List View -->
+                <div id="listView" class="list-view" hidden></div>
+
+                <!-- Empty state -->
+                <div id="emptyState" class="empty-state" hidden>
+                    <i class="fas fa-calendar-xmark" aria-hidden="true"></i>
+                    <h3>No events for this filter</h3>
+                    <p>Try a different type — or check back soon. The administration posts events, holidays and urgent notices in real time.</p>
+                </div>
+            </div>
+
+            <aside class="sidebar">
+
+                <!-- Upcoming events -->
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-bell" aria-hidden="true"></i> Upcoming</h3>
+                    <p class="sidebar-lead" id="upcomingCount">—</p>
+                    <div class="upcoming-list" id="upcomingList"></div>
+                </div>
+
+                <!-- Legend -->
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-circle-info" aria-hidden="true"></i> Legend</h3>
+                    <div class="legend-list">
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: var(--mcs-gold)"></span>
+                            Holiday
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: var(--mcs-green)"></span>
+                            School Event
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: var(--mcs-red)"></span>
+                            Urgent Notice
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot" style="background: var(--mcs-navy)"></span>
+                            Key Date
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PDF -->
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-file-pdf" aria-hidden="true"></i> Download</h3>
+                    <p class="sidebar-lead">Full calendar as PDF — month by month, all event details.</p>
+                    <button type="button" class="btn-pdf" id="downloadPdfBtn">
+                        <i class="fas fa-download" aria-hidden="true"></i>
+                        <span>Download PDF</span>
+                    </button>
+                </div>
+
+                <!-- Quick links -->
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-link" aria-hidden="true"></i> Quick Links</h3>
+                    <a href="news.html" class="quick-link">
+                        <span>News &amp; Announcements</span>
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a href="admissions.html" class="quick-link">
+                        <span>Admissions</span>
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a href="results.html" class="quick-link">
+                        <span>Student Portal</span>
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+            </aside>
+        </div>
+    </section>
+
+</main>
+
+<!-- ===================== DAY MODAL ===================== -->
+<div class="modal" id="dayModal" role="dialog" aria-modal="true" aria-labelledby="dayModalTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-content">
+        <button type="button" class="modal-close" data-close aria-label="Close day details">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+        <div class="day-modal-body" id="dayModalBody"></div>
+    </div>
+</div>
+
+<footer id="mcs-footer"></footer>
+
+<script src="app.js"></script>
+<script>
+/* ============================================================
+   MCS ACADEMIC CALENDAR — calendar.html
+   Depends on: app.js (MCS namespace)
+   Reads:  mcs:announcements (types Event/Holiday/Urgent)
+           mcs:data.keyDates  (fuzzy date strings)
+           Ethiopian public holidays (hardcoded reference layer)
+   Real-time: storage event + 5s poll + visibilitychange
+   ============================================================ */
+(function () {
+    'use strict';
+
+    if (typeof MCS === 'undefined') {
+        console.error('[calendar.html] app.js not loaded — cannot continue.');
+        document.body.innerHTML =
+            '<div style="padding:3rem; text-align:center; font-family:sans-serif;">' +
+            '<h2>Configuration error</h2>' +
+            '<p>This page requires <code>app.js</code> in the same folder.</p></div>';
+        return;
+    }
+
+    const $ = MCS.$;
+    const $$ = MCS.$$;
+    const esc = MCS.escapeHTML;
+    const toast = MCS.toast;
+
+    /* ---------- CONSTANTS ---------- */
+    const KEYS = {
+        announcements: ['mcs:announcements', 'mcs_announcements'],
+        data: ['mcs:data']
+    };
+    const POLL_MS = 5000;
+    const TYPES = ['Holiday', 'Event', 'Urgent', 'KeyDate'];
+    const TYPE_COLORS = {
+        Holiday: '#F5B042',
+        Event: '#10b981',
+        Urgent: '#e05a5a',
+        KeyDate: '#0A192F'
+    };
+    const TYPE_ICONS = {
+        Holiday: 'fa-gift',
+        Event: 'fa-calendar-check',
+        Urgent: 'fa-triangle-exclamation',
+        KeyDate: 'fa-star'
+    };
+    const MONTHS = {
+        jan: 0, january: 0,
+        feb: 1, february: 1,
+        mar: 2, march: 2,
+        apr: 3, april: 3,
+        may: 4,
+        jun: 5, june: 5,
+        jul: 6, july: 6,
+        aug: 7, august: 7,
+        sep: 8, sept: 8, september: 8,
+        oct: 9, october: 9,
+        nov: 10, november: 10,
+        dec: 11, december: 11
+    };
+    const MONTH_NAMES = ['January','February','March','April','May','June',
+                          'July','August','September','October','November','December'];
+    const DAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const ETH_MONTHS = ['Meskerem','Tikimt','Hidar','Tahsas','Tir','Yekatit',
+                         'Megabit','Miazia','Ginbot','Sene','Hamle','Nehase','Pagume'];
+
+    /* ============================================================
+       ETHIOPIAN PUBLIC HOLIDAYS — hardcoded reference layer
+       These are factual public holidays for 2026 (Gregorian).
+       Admin does not need to maintain these; only school-specific
+       events come from mcs:data.keyDates or mcs:announcements.
+       ============================================================ */
+    const ETHIOPIAN_PUBLIC_HOLIDAYS = [
+        { date: '2026-01-07', title: 'Genna (Ethiopian Christmas)', description: 'Celebration of Ethiopian Christmas, public holiday.' },
+        { date: '2026-01-19', title: 'Timkat (Epiphany)', description: 'Ethiopian Epiphany — colourful procession and blessing of water.' },
+        { date: '2026-03-02', title: 'Adwa Victory Day', description: 'Commemoration of the Battle of Adwa.' },
+        { date: '2026-04-10', title: 'Ethiopian Good Friday (Siklet)', description: 'Good Friday observance.' },
+        { date: '2026-04-12', title: 'Ethiopian Easter (Fasika)', description: 'Main Easter celebration.' },
+        { date: '2026-05-05', title: "Patriots' Victory Day", description: "Patriots' Victory Day." },
+        { date: '2026-09-11', title: 'Enkutatash (Ethiopian New Year)', description: 'Ethiopian New Year 2019 EC.' },
+        { date: '2026-09-27', title: 'Meskel Festival', description: 'Finding of the True Cross.' },
+        { date: '2026-11-18', title: "Prophet's Birthday (Mawlid)", description: 'Religious holiday.' }
+    ];
+
+    /* ---------- STATE ---------- */
+    let events = [];
+    let viewMode = 'calendar';
+    let currentFilter = 'all';
+    let viewYear, viewMonth;
+    let selectedDay = null;
+    let lastDataRaw = null;
+
+    /* ============================================================
+       FUZZY DATE PARSER
+       Handles:
+         "2026-03-15"             -> single day
+         "September 2, 2026"      -> single day
+         "May 10–20, 2026"        -> range
+         "May 10-20, 2026"        -> range
+         "May 10 — 20, 2026"      -> range
+         ISO + rangeEnd property  -> range
+       Returns { year, month, day, endDay, endMonth, endYear } or null
+       Month is 0-indexed.
+       ============================================================ */
+    function parseFuzzyDate(str) {
+        if (!str) return null;
+        const s = String(str).trim();
+
+        // 1) ISO — YYYY-MM-DD
+        const iso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (iso) {
+            const year = +iso[1], month = +iso[2] - 1, day = +iso[3];
+            return { year, month, day, endDay: day, endMonth: month, endYear: year };
+        }
+
+        // 2) Month Day(s), Year
+        const monthMatch = s.match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/i);
+        if (!monthMatch) return null;
+        const month = MONTHS[monthMatch[0].toLowerCase()];
+        if (month === undefined) return null;
+
+        const yearMatch = s.match(/(\d{4})/);
+        if (!yearMatch) return null;
+        const year = +yearMatch[1];
+
+        const afterMonth = s.slice(s.indexOf(monthMatch[0]) + monthMatch[0].length);
+        const afterMonthNoYear = afterMonth.replace(/\d{4}/g, '');
+        const dayMatch = afterMonthNoYear.match(/(\d{1,2})(?:\s*[–\-—]\s*(\d{1,2}))?/);
+        if (!dayMatch) return null;
+
+        const day = +dayMatch[1];
+        const endDay = dayMatch[2] ? +dayMatch[2] : day;
+        if (day < 1 || day > 31) return null;
+
+        return {
+            year, month, day,
+            endDay: endDay >= day ? endDay : day,
+            endMonth: month, endYear: year
+        };
+    }
+
+    /* ============================================================
+       ETHIOPIAN DATE CONVERSION (improved)
+       Handles the Sep 11 vs Sep 12 leap-year boundary.
+       Ethiopian leap year: Y where Y % 4 == 3 (2019, 2023, 2027…)
+       Meskerem 1 falls on Sep 12 when the Ethiopian year that
+       starts is "after a leap year" (Y_new % 4 == 0).
+       ============================================================ */
+    function gregorianToEthiopian(dateStr) {
+        try {
+            const [gy, gm, gd] = dateStr.split('-').map(Number);
+            const g = new Date(Date.UTC(gy, gm - 1, gd));
+
+            // Determine approximate Ethiopian year
+            const isAfterSep11 = (gm > 9) || (gm === 9 && gd >= 11);
+            let ethYear = isAfterSep11 ? gy - 7 : gy - 8;
+            let newYearGregYear = isAfterSep11 ? gy : gy - 1;
+
+            // Leap-year adjustment: Ethiopian year % 4 == 0 means
+            // that year started on Sep 12 (after a leap year)
+            let newYearDay = (ethYear % 4 === 0) ? 12 : 11;
+
+            // If we're on Sep 11 and New Year was Sep 12, we're in
+            // the previous Ethiopian year (Pagume)
+            if (gm === 9 && gd === 11 && newYearDay === 12) {
+                ethYear--;
+                newYearGregYear--;
+                newYearDay = (ethYear % 4 === 0) ? 12 : 11;
+            }
+
+            const newYearDate = new Date(Date.UTC(newYearGregYear, 8, newYearDay));
+            const daysDiff = Math.floor((g - newYearDate) / 86400000);
+
+            let ethMonth = Math.floor(daysDiff / 30) + 1;
+            let ethDay = (daysDiff % 30) + 1;
+            if (ethMonth > 13) { ethMonth = 13; ethDay = 1; }
+
+            return `${ETH_MONTHS[ethMonth - 1] || 'Pagume'} ${ethDay}`;
+        } catch {
+            return '';
+        }
+    }
+
+    /* ============================================================
+       HELPERS
+       ============================================================ */
+    function readFirst(keys, fallback) {
+        for (const k of keys) {
+            try {
+                const raw = localStorage.getItem(k);
+                if (raw !== null) return JSON.parse(raw);
+            } catch { /* next */ }
+        }
+        return fallback;
+    }
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function sameDay(y, m, d, ref) {
+        return ref.getFullYear() === y && ref.getMonth() === m && ref.getDate() === d;
+    }
+
+    function formatLongDate(y, m, d) {
+        return `${MONTH_NAMES[m]} ${d}, ${y}`;
+    }
+
+    function formatShortDate(y, m, d) {
+        return `${MONTH_NAMES[m].slice(0, 3)} ${d}, ${y}`;
+    }
+
+    function toISO(y, m, d) {
+        return `${y}-${pad2(m + 1)}-${pad2(d)}`;
+    }
+
+    /* ============================================================
+       DATA LOADING — merges 3 sources
+       ============================================================ */
+    function loadEvents() {
+        const list = [];
+
+        // 1) Announcements from admin (Event / Holiday / Urgent)
+        const ann = readFirst(KEYS.announcements, []) || [];
+        if (Array.isArray(ann)) {
+            ann.forEach((a, i) => {
+                if (a.status === 'draft') return;
+                if (!['Event', 'Holiday', 'Urgent'].includes(a.type)) return;
+                const parsed = parseFuzzyDate(a.date);
+                if (!parsed) return;
+                list.push({
+                    id: a.id || ('ann_' + i),
+                    title: String(a.title || 'Untitled').trim(),
+                    description: String(a.content || '').trim(),
+                    type: a.type,
+                    source: 'announcements',
+                    startDate: { y: parsed.year, m: parsed.month, d: parsed.day },
+                    endDate: { y: parsed.endYear, m: parsed.endMonth, d: parsed.endDay },
+                    rawDate: a.date || ''
+                });
+            });
+        }
+
+        // 2) Key dates from MCS_DATA (loaded from mcs:data by app.js)
+        // Read fresh from storage so admin updates are reflected without reload
+        let keyDates = [];
+        try {
+            const raw = localStorage.getItem('mcs:data');
+            if (raw) {
+                const data = JSON.parse(raw);
+                keyDates = Array.isArray(data.keyDates) ? data.keyDates : [];
+            }
+        } catch {}
+        if (!keyDates.length && MCS.MCS_DATA && Array.isArray(MCS.MCS_DATA.keyDates)) {
+            keyDates = MCS.MCS_DATA.keyDates;
+        }
+
+        keyDates.forEach((k, i) => {
+            const parsed = parseFuzzyDate(k.date);
+            if (!parsed) return;
+            list.push({
+                id: 'kd_' + i,
+                title: String(k.label || 'Key date').trim(),
+                description: String(k.date || '').trim(),
+                type: 'KeyDate',
+                source: 'keyDates',
+                icon: k.emoji || '📅',
+                startDate: { y: parsed.year, m: parsed.month, d: parsed.day },
+                endDate: { y: parsed.endYear, m: parsed.endMonth, d: parsed.endDay },
+                rawDate: k.date || ''
+            });
+        });
+
+        // 3) Ethiopian public holidays (hardcoded reference)
+        ETHIOPIAN_PUBLIC_HOLIDAYS.forEach((h, i) => {
+            const parsed = parseFuzzyDate(h.date);
+            if (!parsed) return;
+            list.push({
+                id: 'eth_' + i,
+                title: h.title,
+                description: h.description,
+                type: 'Holiday',
+                source: 'ethiopian-public',
+                startDate: { y: parsed.year, m: parsed.month, d: parsed.day },
+                endDate: { y: parsed.year, m: parsed.month, d: parsed.day },
+                rawDate: h.date
+            });
+        });
+
+        // Deduplicate by title+startDate
+        const seen = new Set();
+        events = list.filter(e => {
+            const k = e.title.toLowerCase() + '|' + toISO(e.startDate.y, e.startDate.m, e.startDate.d);
+            if (seen.has(k)) return false;
+            seen.add(k);
+            return true;
+        });
+    }
+
+    /* ============================================================
+       QUERIES
+       ============================================================ */
+    function isEventOnDay(e, y, m, d) {
+        const start = new Date(e.startDate.y, e.startDate.m, e.startDate.d);
+        const end = new Date(e.endDate.y, e.endDate.m, e.endDate.d);
+        const target = new Date(y, m, d);
+        return target >= start && target <= end;
+    }
+
+    function getEventsForDay(y, m, d) {
+        return events.filter(e => isEventOnDay(e, y, m, d));
+    }
+
+    function getFilteredEvents() {
+        if (currentFilter === 'all') return events;
+        return events.filter(e => e.type === currentFilter);
+    }
+
+    function getUpcomingEvents(limit = 8) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        return events
+            .filter(e => {
+                const end = new Date(e.endDate.y, e.endDate.m, e.endDate.d);
+                return end >= today;
+            })
+            .sort((a, b) => {
+                const ta = new Date(a.startDate.y, a.startDate.m, a.startDate.d).getTime();
+                const tb = new Date(b.startDate.y, b.startDate.m, b.startDate.d).getTime();
+                return ta - tb;
+            })
+            .slice(0, limit);
+    }
+
+    /* ============================================================
+       RENDER — HERO STATS + ACADEMIC YEAR LABEL
+       ============================================================ */
+    function renderHero() {
+        const now = new Date();
+        const academicYear = now.getMonth() >= 8
+            ? `${now.getFullYear()}/${now.getFullYear() + 1}`
+            : `${now.getFullYear() - 1}/${now.getFullYear()}`;
+        $('#academicYearLabel').textContent = `Academic Year ${academicYear}`;
+
+        const total = events.length;
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const upcoming = events.filter(e => new Date(e.endDate.y, e.endDate.m, e.endDate.d) >= today).length;
+        const holidays = events.filter(e => e.type === 'Holiday').length;
+
+        $('#statTotal').textContent = total;
+        $('#statUpcoming').textContent = upcoming;
+        $('#statHolidays').textContent = holidays;
+    }
+
+    /* ============================================================
+       RENDER — FILTERS
+       ============================================================ */
+    function renderFilters() {
+        const counts = { all: events.length };
+        TYPES.forEach(t => { counts[t] = events.filter(e => e.type === t).length; });
+
+        const pills = ['all', ...TYPES].map(t => {
+            const isActive = t === currentFilter;
+            const label = t === 'all' ? 'All' : (t === 'KeyDate' ? 'Key Dates' : t + 's');
+            const dot = t === 'all'
+                ? '<i class="fas fa-layer-group" aria-hidden="true"></i>'
+                : `<span class="filter-dot" style="background:${TYPE_COLORS[t]}"></span>`;
+            return `<button type="button" class="filter-pill${isActive ? ' active' : ''}"
+                            role="tab" aria-selected="${isActive}"
+                            data-filter="${t}">
+                        ${dot} ${label}
+                        <span class="filter-count">${counts[t]}</span>
+                    </button>`;
+        }).join('');
+
+        $('#filterContainer').innerHTML = pills;
+
+        $$('#filterContainer .filter-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.dataset.filter;
+                renderFilters();
+                renderCurrentView();
+                renderUpcoming();
+            });
+        });
+    }
+
+    /* ============================================================
+       RENDER — CALENDAR GRID
+       ============================================================ */
+    function renderCalendar() {
+        const y = viewYear, m = viewMonth;
+        const firstDay = new Date(y, m, 1).getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const today = new Date();
+
+        let html = '';
+        DAY_NAMES.forEach(d => { html += `<div class="cal-day-name" role="columnheader">${d}</div>`; });
+
+        const prevMonthDate = new Date(y, m, 0);
+        const prevMonthDays = prevMonthDate.getDate();
+        for (let i = firstDay - 1; i >= 0; i--) {
+            const d = prevMonthDays - i;
+            html += `<div class="cal-cell other-month" aria-hidden="true">
+                        <span class="cal-day-num">${d}</span>
+                     </div>`;
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+            const dayEvents = getFilteredEvents().filter(e => isEventOnDay(e, y, m, d));
+            const isToday = sameDay(y, m, d, today);
+            const isSelected = selectedDay && selectedDay.y === y && selectedDay.m === m && selectedDay.d === d;
+            const iso = toISO(y, m, d);
+            const ethDate = gregorianToEthiopian(iso);
+
+            const badges = dayEvents.slice(0, 2).map(e =>
+                `<span class="cal-badge type-${esc(e.type)}">${esc(e.title.slice(0, 14))}${e.title.length > 14 ? '…' : ''}</span>`
+            ).join('');
+            const more = dayEvents.length > 2
+                ? `<span class="cal-more">+${dayEvents.length - 2}</span>` : '';
+
+            const cls = [
+                'cal-cell',
+                isToday ? 'today' : '',
+                isSelected ? 'selected' : ''
+            ].filter(Boolean).join(' ');
+
+            const labelParts = [formatLongDate(y, m, d)];
+            if (dayEvents.length) labelParts.push(`${dayEvents.length} event${dayEvents.length === 1 ? '' : 's'}`);
+            if (ethDate) labelParts.push(ethDate);
+
+            html += `
+                <button type="button" class="${cls}"
+                        role="gridcell"
+                        data-day="${d}" data-month="${m}" data-year="${y}"
+                        aria-label="${esc(labelParts.join(' — '))}">
+                    <div class="cal-day-head">
+                        <span class="cal-day-num">${d}</span>
+                        <span class="cal-eth">${esc(ethDate)}</span>
+                    </div>
+                    <div class="cal-badges">
+                        ${badges}
+                        ${more}
+                    </div>
+                </button>
+            `;
+        }
+
+        const totalCells = firstDay + daysInMonth;
+        const remainder = totalCells % 7;
+        const trailing = remainder === 0 ? 0 : 7 - remainder;
+        for (let d = 1; d <= trailing; d++) {
+            html += `<div class="cal-cell other-month" aria-hidden="true">
+                        <span class="cal-day-num">${d}</span>
+                     </div>`;
+        }
+
+        $('#calGrid').innerHTML = html;
+        $('#monthLabel').textContent = `${MONTH_NAMES[m]} ${y}`;
+
+        $$('#calGrid .cal-cell:not(.other-month)').forEach(cell => {
+            cell.addEventListener('click', () => {
+                const cy = +cell.dataset.year;
+                const cm = +cell.dataset.month;
+                const cd = +cell.dataset.day;
+                selectedDay = { y: cy, m: cm, d: cd };
+                renderCalendar();
+                openDayModal(cy, cm, cd);
+            });
+        });
+    }
+
+    /* ============================================================
+       RENDER — LIST VIEW
+       ============================================================ */
+    function renderList() {
+        const filtered = getFilteredEvents();
+        if (!filtered.length) { $('#listView').innerHTML = ''; return; }
+
+        const groups = {};
+        filtered.forEach(e => {
+            const key = `${e.startDate.y}-${pad2(e.startDate.m)}`;
+            if (!groups[key]) groups[key] = { year: e.startDate.y, month: e.startDate.m, items: [] };
+            groups[key].items.push(e);
+        });
+
+        const sortedKeys = Object.keys(groups).sort();
+        sortedKeys.forEach(k => groups[k].items.sort((a, b) => a.startDate.d - b.startDate.d));
+
+        const html = sortedKeys.map(key => {
+            const g = groups[key];
+            const monthName = `${MONTH_NAMES[g.month]} ${g.year}`;
+            const itemsHtml = g.items.map(e => {
+                const isRange = e.startDate.d !== e.endDate.d || e.startDate.m !== e.endDate.m;
+                const startLabel = String(e.startDate.d);
+                const endLabel = isRange ? `–${e.endDate.d}` : '';
+                const monthShort = MONTH_NAMES[e.startDate.m].slice(0, 3);
+
+                return `
+                    <div class="list-event" data-event-id="${esc(e.id)}"
+                         role="button" tabindex="0"
+                         aria-label="Open event: ${esc(e.title)}">
+                        <div class="list-date" aria-hidden="true">
+                            <div class="d">${startLabel}${endLabel}</div>
+                            <div class="m">${monthShort}</div>
+                        </div>
+                        <div class="list-event-body">
+                            <div class="list-event-title">${esc(e.title)}</div>
+                            <span class="list-event-type type-${esc(e.type)}">
+                                <i class="fas ${TYPE_ICONS[e.type]}" aria-hidden="true"></i>
+                                ${e.type === 'KeyDate' ? 'Key Date' : e.type}
+                            </span>
+                            ${e.description && e.description !== e.title
+                                ? `<p style="font-size:0.78rem; color:var(--mcs-gray); margin-top:6px; line-height:1.5;">${esc(e.description)}</p>`
+                                : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <div class="list-month-group">
+                    <div class="list-month-header">
+                        <span>${esc(monthName)}</span>
+                        <span class="list-month-count">${g.items.length} event${g.items.length === 1 ? '' : 's'}</span>
+                    </div>
+                    ${itemsHtml}
+                </div>
+            `;
+        }).join('');
+
+        $('#listView').innerHTML = html;
+
+        $$('#listView .list-event').forEach(el => {
+            const activate = () => {
+                const ev = events.find(e => e.id === el.dataset.eventId);
+                if (ev) openDayModal(ev.startDate.y, ev.startDate.m, ev.startDate.d);
+            };
+            el.addEventListener('click', activate);
+            el.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+            });
+        });
+    }
+
+    /* ============================================================
+       RENDER — UPCOMING SIDEBAR
+       ============================================================ */
+    function renderUpcoming() {
+        const list = $('#upcomingList');
+        const count = $('#upcomingCount');
+
+        // Apply filter
+        let upcoming = getUpcomingEvents(20);
+        if (currentFilter !== 'all') {
+            upcoming = upcoming.filter(e => e.type === currentFilter);
+        }
+        upcoming = upcoming.slice(0, 8);
+
+        if (!upcoming.length) {
+            count.textContent = 'Nothing scheduled for this filter.';
+            list.innerHTML = `<div class="upcoming-empty">
+                <i class="fas fa-calendar-check" aria-hidden="true"></i><br>
+                All caught up.
+            </div>`;
+            return;
+        }
+
+        count.textContent = `Next ${upcoming.length} event${upcoming.length === 1 ? '' : 's'} — click any to open.`;
+
+        list.innerHTML = upcoming.map(e => {
+            const d = new Date(e.startDate.y, e.startDate.m, e.startDate.d);
+            return `
+                <div class="upcoming-item type-${esc(e.type)}"
+                     role="button" tabindex="0"
+                     data-event-id="${esc(e.id)}"
+                     aria-label="Open event: ${esc(e.title)}">
+                    <div class="upcoming-date" aria-hidden="true">
+                        <div class="d">${d.getDate()}</div>
+                        <div class="m">${MONTH_NAMES[d.getMonth()].slice(0, 3)}</div>
+                    </div>
+                    <div class="upcoming-body">
+                        <div class="upcoming-title">${esc(e.title)}</div>
+                        <div class="upcoming-meta">${e.type === 'KeyDate' ? 'Key Date' : e.type}</div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        $$('#upcomingList .upcoming-item').forEach(el => {
+            const activate = () => {
+                const ev = events.find(e => e.id === el.dataset.eventId);
+                if (!ev) return;
+                viewYear = ev.startDate.y;
+                viewMonth = ev.startDate.m;
+                selectedDay = { y: ev.startDate.y, m: ev.startDate.m, d: ev.startDate.d };
+                setView('calendar');
+                renderCurrentView();
+                openDayModal(ev.startDate.y, ev.startDate.m, ev.startDate.d);
+            };
+            el.addEventListener('click', activate);
+            el.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+            });
+        });
+    }
+
+    /* ============================================================
+       VIEW MODE SWITCH
+       ============================================================ */
+    function setView(mode) {
+        viewMode = mode === 'list' ? 'list' : 'calendar';
+        $$('.view-btn').forEach(btn => {
+            const active = btn.dataset.view === viewMode;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', String(active));
+        });
+    }
+
+    function renderCurrentView() {
+        const filtered = getFilteredEvents();
+        const isEmpty = filtered.length === 0;
+
+        $('#emptyState').hidden = !isEmpty;
+
+        if (isEmpty) {
+            $('#calendarView').hidden = true;
+            $('#listView').hidden = true;
+            return;
+        }
+
+        if (viewMode === 'calendar') {
+            $('#calendarView').hidden = false;
+            $('#listView').hidden = true;
+            renderCalendar();
+        } else {
+            $('#calendarView').hidden = true;
+            $('#listView').hidden = false;
+            renderList();
+        }
+    }
+
+    /* ============================================================
+       DAY MODAL
+       ============================================================ */
+    function openDayModal(y, m, d) {
+        const dayEvents = getEventsForDay(y, m, d);
+        const iso = toISO(y, m, d);
+        const ethDate = gregorianToEthiopian(iso);
+        const body = $('#dayModalBody');
+
+        if (!dayEvents.length) {
+            body.innerHTML = `
+                <div class="day-modal-date">${formatLongDate(y, m, d)}</div>
+                <div class="day-modal-eth">${esc(ethDate)}</div>
+                <p style="color: var(--mcs-gray); font-size: 0.85rem; margin-top: 1rem;">
+                    No events scheduled on this day.
+                </p>
+            `;
+        } else {
+            const eventsHtml = dayEvents.map(e => {
+                const isRange = e.startDate.d !== e.endDate.d
+                    || e.startDate.m !== e.endDate.m
+                    || e.startDate.y !== e.endDate.y;
+                const rangeLabel = isRange
+                    ? `${formatShortDate(e.startDate.y, e.startDate.m, e.startDate.d)} – ${formatShortDate(e.endDate.y, e.endDate.m, e.endDate.d)}`
+                    : '';
+
+                const sourceLabel = {
+                    'announcements': 'Posted by administration',
+                    'keyDates': 'School key date',
+                    'ethiopian-public': 'Ethiopian public holiday'
+                }[e.source] || e.source;
+
+                return `
+                    <div class="day-event type-${esc(e.type)}">
+                        <div class="day-event-head">
+                            <span class="list-event-type type-${esc(e.type)}">
+                                <i class="fas ${TYPE_ICONS[e.type]}" aria-hidden="true"></i>
+                                ${e.type === 'KeyDate' ? 'Key Date' : e.type}
+                            </span>
+                            ${isRange ? `<span style="font-size:0.72rem; color:var(--mcs-gray); font-weight:600;">${esc(rangeLabel)}</span>` : ''}
+                        </div>
+                        <div class="day-event-title">
+                            ${e.icon ? `<span aria-hidden="true">${esc(e.icon)}</span> ` : ''}${esc(e.title)}
+                        </div>
+                        ${e.description && e.description !== e.title
+                            ? `<p class="day-event-desc">${esc(e.description)}</p>`
+                            : ''}
+                        <div class="day-event-source">${esc(sourceLabel)}</div>
+                    </div>
+                `;
+            }).join('');
+
+            body.innerHTML = `
+                <div class="day-modal-date" id="dayModalTitle">${formatLongDate(y, m, d)}</div>
+                <div class="day-modal-eth">${esc(ethDate)}</div>
+                <div class="day-modal-count">${dayEvents.length} event${dayEvents.length === 1 ? '' : 's'}</div>
+                ${eventsHtml}
+            `;
+        }
+
+        MCS.openModal('dayModal');
+    }
+
+    document.addEventListener('click', e => {
+        if (e.target.closest('[data-close]')) MCS.closeModal('dayModal');
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && $('#dayModal').classList.contains('open')) {
+            MCS.closeModal('dayModal');
+        }
+    });
+    $('#dayModal').addEventListener('keydown', e => MCS.trapFocus(e, $('#dayModal')));
+
+    /* ============================================================
+       MONTH NAV
+       ============================================================ */
+    function initMonthNav() {
+        $('#prevMonthBtn').addEventListener('click', () => {
+            viewMonth--;
+            if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+            renderCalendar();
+        });
+        $('#nextMonthBtn').addEventListener('click', () => {
+            viewMonth++;
+            if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+            renderCalendar();
+        });
+        $('#todayBtn').addEventListener('click', () => {
+            const now = new Date();
+            viewYear = now.getFullYear();
+            viewMonth = now.getMonth();
+            selectedDay = { y: viewYear, m: viewMonth, d: now.getDate() };
+            setView('calendar');
+            renderCurrentView();
+            openDayModal(viewYear, viewMonth, now.getDate());
+        });
+    }
+
+    /* ============================================================
+       PDF GENERATION
+       ============================================================ */
+    function generatePDF() {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+            toast('PDF library not loaded — check your connection.', true);
+            return;
+        }
+
+        const btn = $('#downloadPdfBtn');
+        btn.disabled = true;
+
+        try {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+            const pageW = doc.internal.pageSize.getWidth();
+            const pageH = doc.internal.pageSize.getHeight();
+            const margin = 15;
+
+            const now = new Date();
+            const academicYear = now.getMonth() >= 8
+                ? `${now.getFullYear()}/${now.getFullYear() + 1}`
+                : `${now.getFullYear() - 1}/${now.getFullYear()}`;
+
+            // Header band
+            doc.setFillColor(10, 25, 47);
+            doc.rect(0, 0, pageW, 26, 'F');
+
+            doc.setTextColor(245, 176, 66);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(15);
+            doc.text('MEKI CATHOLIC SCHOOL', margin, 11);
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(9);
+            doc.setFont('helvetica', 'normal');
+            doc.text(`Academic Calendar ${academicYear}`, margin, 18);
+            doc.text(`Generated: ${now.toLocaleDateString()}`, pageW - margin, 18, { align: 'right' });
+
+            // Group events by month
+            const groups = {};
+            events.forEach(e => {
+                const key = `${e.startDate.y}-${pad2(e.startDate.m)}`;
+                if (!groups[key]) groups[key] = { year: e.startDate.y, month: e.startDate.m, items: [] };
+                groups[key].items.push(e);
+            });
+            const sortedKeys = Object.keys(groups).sort();
+
+            let y = 38;
+            doc.setTextColor(10, 25, 47);
+
+            sortedKeys.forEach(key => {
+                const g = groups[key];
+                g.items.sort((a, b) => a.startDate.d - b.startDate.d);
+
+                if (y > pageH - 40) { doc.addPage(); y = 20; }
+
+                // Month header bar
+                doc.setFillColor(245, 176, 66);
+                doc.rect(margin, y - 5, pageW - margin * 2, 7, 'F');
+                doc.setTextColor(10, 25, 47);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(11);
+                doc.text(`${MONTH_NAMES[g.month]} ${g.year}`, margin + 3, y);
+                y += 9;
+
+                g.items.forEach(e => {
+                    if (y > pageH - 25) { doc.addPage(); y = 20; }
+
+                    const isRange = e.startDate.d !== e.endDate.d
+                        || e.startDate.m !== e.endDate.m
+                        || e.startDate.y !== e.endDate.y;
+                    const dateLabel = isRange
+                        ? `${e.startDate.d}–${e.endDate.d}`
+                        : String(e.startDate.d);
+
+                    doc.setFont('helvetica', 'bold');
+                    doc.setFontSize(9);
+                    doc.setTextColor(10, 25, 47);
+                    doc.text(dateLabel, margin + 2, y);
+
+                    doc.setFont('helvetica', 'normal');
+                    doc.setFontSize(9);
+                    const titleStr = e.title.length > 60 ? e.title.slice(0, 58) + '…' : e.title;
+                    doc.text(titleStr, margin + 20, y);
+
+                    doc.setTextColor(120, 120, 120);
+                    doc.setFontSize(7);
+                    doc.text(e.type.toUpperCase(), pageW - margin - 2, y, { align: 'right' });
+
+                    y += 5.5;
+                });
+
+                y += 3;
+            });
+
+            // Footer
+            doc.setDrawColor(200, 200, 200);
+            doc.line(margin, pageH - 15, pageW - margin, pageH - 15);
+            doc.setFontSize(7.5);
+            doc.setTextColor(120, 120, 120);
+            doc.text('Meki Catholic School · Registrar Office · info@mcsmeki.edu.et', margin, pageH - 10);
+            doc.text('Ethiopian public holidays are for reference; verify with local authorities.', pageW - margin, pageH - 10, { align: 'right' });
+
+            doc.save(`MCS_Calendar_${academicYear.replace('/', '-')}.pdf`);
+            toast('PDF downloaded');
+        } catch (err) {
+            console.error('[calendar.html] PDF generation failed:', err);
+            toast('Could not generate PDF — try Print instead.', true);
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    /* ============================================================
+       REAL-TIME SYNC
+       ============================================================ */
+    function checkForChanges() {
+        const dataRaw = KEYS.announcements.map(k => localStorage.getItem(k) || '').join('|')
+            + '||' + KEYS.data.map(k => localStorage.getItem(k) || '').join('|');
+        if (dataRaw !== lastDataRaw) {
+            lastDataRaw = dataRaw;
+            loadEvents();
+            renderHero();
+            renderFilters();
+            renderUpcoming();
+            renderCurrentView();
+            // If modal is open and today's events changed, refresh
+            if ($('#dayModal').classList.contains('open') && selectedDay) {
+                openDayModal(selectedDay.y, selectedDay.m, selectedDay.d);
+            }
+        }
+    }
+
+    function startRealtime() {
+        window.addEventListener('storage', checkForChanges);
+        setInterval(checkForChanges, POLL_MS);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) checkForChanges();
+        });
+    }
+
+    /* ============================================================
+       SCHEMA
+       ============================================================ */
+    function injectCalendarSchema() {
+        const upcoming = getUpcomingEvents(10).map(e => {
+            const isRange = e.startDate.d !== e.endDate.d
+                || e.startDate.m !== e.endDate.m
+                || e.startDate.y !== e.endDate.y;
+            const startDate = toISO(e.startDate.y, e.startDate.m, e.startDate.d);
+            const endDate = isRange
+                ? toISO(e.endDate.y, e.endDate.m, e.endDate.d)
+                : startDate;
+
+            return {
+                '@type': 'Event',
+                name: e.title,
+                description: e.description || e.title,
+                startDate,
+                endDate,
+                eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+                location: {
+                    '@type': 'Place',
+                    name: 'Meki Catholic School',
+                    address: (MCS.MCS_DATA.school && MCS.MCS_DATA.school.address) || 'Meki, Ethiopia'
+                },
+                organizer: {
+                    '@type': 'Organization',
+                    name: (MCS.MCS_DATA.school && MCS.MCS_DATA.school.name) || 'Meki Catholic School'
+                }
+            };
+        });
+
+        if (upcoming.length) {
+            MCS.injectSchema([{
+                '@context': 'https://schema.org',
+                '@type': 'ItemList',
+                itemListElement: upcoming.map((it, i) => ({
+                    '@type': 'ListItem',
+                    position: i + 1,
+                    item: it
+                }))
+            }]);
+        }
+    }
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    function init() {
+        MCS.bootCommon('calendar.html');
+        MCS.applyLang(MCS.currentLang);
+
+        const now = new Date();
+        viewYear = now.getFullYear();
+        viewMonth = now.getMonth();
+
+        lastDataRaw = KEYS.announcements.map(k => localStorage.getItem(k) || '').join('|')
+            + '||' + KEYS.data.map(k => localStorage.getItem(k) || '').join('|');
+
+        loadEvents();
+        renderHero();
+        renderFilters();
+        renderUpcoming();
+
+        $$('.view-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setView(btn.dataset.view);
+                renderCurrentView();
+            });
+        });
+
+        initMonthNav();
+        setView('calendar');
+        renderCurrentView();
+        startRealtime();
+        injectCalendarSchema();
+
+        $('#downloadPdfBtn').addEventListener('click', generatePDF);
+
+        console.log('[calendar.html] events:', events.length,
+                    '| sources:',
+                    'announcements=' + events.filter(e => e.source === 'announcements').length,
+                    'keyDates=' + events.filter(e => e.source === 'keyDates').length,
+                    'ethiopian=' + events.filter(e => e.source === 'ethiopian-public').length);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+})();
+</script>
+</body>
+</html>

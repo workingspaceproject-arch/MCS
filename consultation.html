@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Guidance Hub | Empower Your Future</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-red: #e05a5a;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .card, body.dark .feature-card {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Navigation (consistent with other pages) */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 48px;
+            width: auto;
+            border-radius: 12px;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0A192F, #F5B042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--mcs-navy);
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: var(--mcs-gold); }
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--mcs-navy);
+        }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 75px);
+                background: var(--mcs-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: 0.3s;
+                z-index: 999;
+                gap: 1.5rem;
+            }
+            .nav-links.open { left: 0; }
+            .menu-icon { display: block; }
+        }
+        /* Hero */
+        .hero-guidance {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            padding: 3rem 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .stat-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.2rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--mcs-gold);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .feature-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--mcs-gold);
+            margin-bottom: 1rem;
+        }
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.5rem;
+        }
+        .feature-card p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+        .quote-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            border-left: 5px solid var(--mcs-gold);
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.6s;
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="photo/Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">MCS GUIDANCE HUB</span>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="calendar.html">EVENTS</a>
+        <a href="resultsx.html">RESULTS</a>
+        <a href="news.html">NEWS</a>
+        <a href="consultation.html">GUIDANCE</a>
+        <a href="conduct.html">RULES</a>
+        <a href="Principal.html">PRINCIPAL</a>
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<section class="hero-guidance reveal">
+    <div class="container">
+        <h1 style="font-family: 'Playfair Display'; font-size: 2.8rem;"><i class="fas fa-compass"></i> Guidance & Empowerment Hub</h1>
+        <p>Your roadmap to academic excellence, personal growth, and global opportunities</p>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Stats -->
+    <div class="stats-row reveal" id="statsContainer">
+        <div class="stat-card"><div class="stat-number">0</div><div>Students Guided</div></div>
+        <div class="stat-card"><div class="stat-number">0</div><div>Study Resources</div></div>
+        <div class="stat-card"><div class="stat-number">0</div><div>Scholarships Listed</div></div>
+        <div class="stat-card"><div class="stat-number">0</div><div>Counselors Online</div></div>
+    </div>
+
+    <!-- Quote / Tip of the day (real‑time) -->
+    <div class="quote-card reveal" id="quoteBox">
+        <i class="fas fa-quote-left" style="color: var(--mcs-gold); margin-right: 8px;"></i>
+        <span id="dailyTip">Loading wisdom...</span>
+    </div>
+
+    <!-- Features Grid (links to sub‑pages) -->
+    <div class="features-grid reveal">
+        <div class="feature-card" onclick="navigateTo('study-resources.html')">
+            <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+            <h3>📖 Study Resources & Techniques</h3>
+            <p>Science‑backed study methods, book/movie recommendations, external courses & links</p>
+        </div>
+        <div class="feature-card" onclick="navigateTo('counseling.html')">
+            <div class="feature-icon"><i class="fas fa-chalkboard-user"></i></div>
+            <h3>🎓 Counseling & Mentorship</h3>
+            <p>Book a session with school counselors, get personal advice, and mentorship programs</p>
+        </div>
+        <div class="feature-card" onclick="navigateTo('scholarships.html')">
+            <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+            <h3>🌍 Scholarships & Opportunities</h3>
+            <p>International high school scholarships, internships, and mentorship from top institutions</p>
+        </div>
+        <div class="feature-card" onclick="navigateTo('community-blog.html')">
+            <div class="feature-icon"><i class="fas fa-blog"></i></div>
+            <h3>📝 Community Blog</h3>
+            <p>Ethiopian curriculum news, study tips, success stories, and peer advice</p>
+        </div>
+        <div class="feature-card" onclick="navigateTo('external-resources.html')">
+            <div class="feature-icon"><i class="fas fa-external-link-alt"></i></div>
+            <h3>🔗 External Resources</h3>
+            <p>MOE Ethiopia, Ethio Coders, international online courses, and more</p>
+        </div>
+        <div class="feature-card" onclick="navigateTo('help-team.html')">
+            <div class="feature-icon"><i class="fas fa-hands-helping"></i></div>
+            <h3>🤝 Help Team</h3>
+            <p>Step‑by‑step guidance for scholarships, applications, and career planning</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Meki Catholic School – Guidance & Empowerment Hub | <i class="fas fa-globe-africa"></i> Shaping Global Citizens</p>
+    </div>
+</footer>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+</div>
+
+<script>
+    // Simulated real‑time stats (can be connected to actual data later)
+    function loadStats() {
+        const stats = {
+            studentsGuided: 1240,
+            studyResources: 85,
+            scholarshipsListed: 47,
+            counselorsOnline: 3
+        };
+        document.querySelectorAll('.stat-card .stat-number')[0].innerText = stats.studentsGuided.toLocaleString();
+        document.querySelectorAll('.stat-card .stat-number')[1].innerText = stats.studyResources;
+        document.querySelectorAll('.stat-card .stat-number')[2].innerText = stats.scholarshipsListed;
+        document.querySelectorAll('.stat-card .stat-number')[3].innerText = stats.counselorsOnline;
+    }
+
+    // Daily inspirational / study tip
+    const tips = [
+        "💡 Active recall + spaced repetition = 200% better retention – prove by cognitive science.",
+        "📚 Pomodoro Technique: 25 min focus, 5 min break – boosts productivity by 40%.",
+        "🎯 Feynman Technique: Teach it to a child – if you can't explain simply, you don't understand well enough.",
+        "🧠 Interleaving: Mix subjects during study – improves problem‑solving skills.",
+        "🌍 “The only source of knowledge is experience.” – Albert Einstein",
+        "📖 Ethiopian students: Use the 'Ministry of Education e‑Library' for free textbooks.",
+        "⏰ Sleep after learning: Naps consolidate memory – proven by neuroscience."
+    ];
+    function updateDailyTip() {
+        const randomIndex = Math.floor(Math.random() * tips.length);
+        document.getElementById('dailyTip').innerText = tips[randomIndex];
+    }
+
+    function navigateTo(page) {
+        window.location.href = page;
+    }
+
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
+    }
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    // Mobile menu
+    document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.15 });
+    reveals.forEach(r => observer.observe(r));
+
+    loadStats();
+    updateDailyTip();
+</script>
+</body>
+</html>

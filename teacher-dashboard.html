@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Teacher Dashboard | Meki Catholic School</title>
+
+    <meta name="description" content="Teacher dashboard for Meki Catholic School — grade entry, class statistics, and parent communication.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0A192F">
+    <link rel="canonical" href="https://mcsmeki.edu.et/teacher-dashboard.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230A192F'/%3E%3Ctext x='50' y='68' font-size='52' font-family='serif' font-weight='900' text-anchor='middle' fill='%23F5B042'%3EM%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-border: rgba(0,0,0,0.08);
+            --mcs-red: #e05a5a;
+            --mcs-blue: #3b82f6;
+            --mcs-amber: #f59e0b;
+            --mcs-green: #10b981;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(10,25,47,0.18);
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            line-height: 1.5;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            --mcs-border: rgba(255,255,255,0.08);
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.high-contrast {
+            --mcs-navy: #FFFFFF;
+            --mcs-white: #000000;
+            --mcs-light-bg: #0A0A0A;
+            --mcs-gray: #E2E8F0;
+            --mcs-gold: #FFD700;
+            --mcs-emerald: #00E676;
+            --mcs-border: rgba(255,215,0,0.4);
+            --mcs-red: #FF5252;
+            background: #000;
+            color: #fff;
+        }
+
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+        .skip-link {
+            position: absolute; left: -9999px; top: 0; z-index: 9999;
+            background: var(--mcs-gold); color: #0A192F;
+            padding: 12px 24px; font-weight: 700; border-radius: 0 0 12px 0;
+        }
+        .skip-link:focus { left: 0; }
+        :focus-visible { outline: 3px solid var(--mcs-gold); outline-offset: 3px; border-radius: 4px; }
+
+        /* ===================== HERO ===================== */
+        .teacher-hero {
+            background: linear-gradient(135deg, var(--mcs-navy), #1e3a5f);
+            color: #fff;
+            padding: 2.2rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .teacher-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(245,176,66,0.15), transparent 55%);
+            pointer-events: none;
+        }
+        .teacher-hero > .container { position: relative; }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .hero-welcome {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .teacher-avatar {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--mcs-gold), #E6A017);
+            color: #0A192F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(245,176,66,0.35);
+        }
+        .hero-welcome h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+            font-weight: 800;
+            margin-bottom: 0.2rem;
+            line-height: 1.2;
+        }
+        .hero-welcome .meta {
+            font-size: 0.78rem;
+            opacity: 0.85;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .hero-welcome .meta span { display: inline-flex; align-items: center; gap: 5px; }
+        .hero-welcome .meta i { color: var(--mcs-gold); font-size: 0.72rem; }
+
+        .hero-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .session-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.18);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+        .session-pill i { color: var(--mcs-gold); }
+        .btn-hero {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .btn-hero:hover { background: rgba(255,255,255,0.22); }
+        .btn-hero.logout {
+            background: rgba(224,90,90,0.15);
+            border-color: rgba(224,90,90,0.35);
+            color: #ffb4b4;
+        }
+        .btn-hero.logout:hover { background: rgba(224,90,90,0.28); color: #fff; }
+
+        /* ===================== TABS ===================== */
+        .tabs-bar {
+            background: var(--mcs-white);
+            border-bottom: 1px solid var(--mcs-border);
+            position: sticky;
+            top: 72px;
+            z-index: 50;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        body.dark .tabs-bar { background: #0F172A; }
+        .tabs-inner {
+            display: flex;
+            gap: 4px;
+            padding: 0.5rem 24px;
+            max-width: 1300px;
+            margin: 0 auto;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .tabs-inner::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.84rem;
+            color: var(--mcs-gray);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: var(--transition);
+            position: relative;
+        }
+        .tab-btn:hover { color: var(--mcs-gold); background: var(--mcs-light-bg); }
+        .tab-btn.active {
+            background: var(--mcs-gold);
+            color: #0A192F;
+            box-shadow: 0 4px 12px rgba(245,176,66,0.3);
+        }
+        .tab-btn .badge {
+            background: var(--mcs-red);
+            color: #fff;
+            padding: 1px 8px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 800;
+        }
+        .tab-btn.active .badge { background: rgba(10,25,47,0.2); color: #0A192F; }
+
+        /* ===================== MAIN ===================== */
+        .teacher-main { padding: 2rem 0 3rem; }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===================== CARD ===================== */
+        .card {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 22px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+        }
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-title i { color: var(--mcs-gold); }
+
+        /* ===================== FILTER BAR ===================== */
+        .filter-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            align-items: end;
+        }
+        .field { margin-bottom: 0.8rem; }
+        .field label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--mcs-gray);
+            margin-bottom: 5px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--mcs-border);
+            border-radius: 40px;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            font-family: inherit;
+            font-size: 0.86rem;
+            transition: var(--transition);
+        }
+        .field select { cursor: pointer; }
+        .field select:disabled,
+        .field input:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: var(--mcs-gold);
+            box-shadow: 0 0 0 3px rgba(245,176,66,0.18);
+            background: var(--mcs-white);
+        }
+        .field input.error { border-color: var(--mcs-red); }
+        .field-error {
+            color: var(--mcs-red);
+            font-size: 0.72rem;
+            margin-top: 4px;
+            display: none;
+            font-weight: 600;
+        }
+        .field-error.show { display: block; }
+        .field-hint {
+            font-size: 0.7rem;
+            color: var(--mcs-gray);
+            margin-top: 4px;
+            opacity: 0.85;
+        }
+
+        /* ===================== BUTTONS ===================== */
+        .btn {
+            padding: 9px 18px;
+            border-radius: 40px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: none;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1e5a3a);
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(44,122,77,0.28);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(44,122,77,0.35); }
+        .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--mcs-gold), #E6A017);
+            color: #0A192F;
+            box-shadow: 0 6px 16px rgba(245,176,66,0.28);
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(245,176,66,0.35); }
+        .btn-ghost {
+            background: var(--mcs-light-bg);
+            border: 1px solid var(--mcs-border);
+            color: var(--mcs-navy);
+        }
+        .btn-ghost:hover { border-color: var(--mcs-gold); color: var(--mcs-gold); }
+        .btn-danger {
+            background: rgba(224,90,90,0.1);
+            border: 1px solid rgba(224,90,90,0.3);
+            color: var(--mcs-red);
+        }
+        .btn-danger:hover { background: var(--mcs-red); color: #fff; border-color: var(--mcs-red); }
+        .btn-sm { padding: 6px 12px; font-size: 0.74rem; }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        /* ===================== STATS ===================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            background: var(--mcs-light-bg);
+            border-radius: 16px;
+            padding: 0.9rem 1rem;
+            text-align: center;
+            border: 1px solid var(--mcs-border);
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            border-color: rgba(245,176,66,0.4);
+            transform: translateY(-2px);
+        }
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--mcs-gold);
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 4px;
+        }
+        .stat-card.passing .stat-value { color: var(--mcs-green); }
+        .stat-card.failing .stat-value { color: var(--mcs-red); }
+        .stat-card.neutral .stat-value { color: var(--mcs-navy); }
+        .stat-label {
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: var(--mcs-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===================== GRADE TABLE ===================== */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 0 -8px;
+        }
+        .grade-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+        }
+        .grade-table thead th {
+            text-align: left;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--mcs-gray);
+            padding: 10px 12px;
+            border-bottom: 2px solid var(--mcs-border);
+            background: var(--mcs-light-bg);
+        }
+        .grade-table thead th:first-child { border-radius: 10px 0 0 10px; }
+        .grade-table thead th:last-child { border-radius: 0 10px 10px 0; }
+        .grade-table tbody td {
+            padding: 10px 12px;
+            font-size: 0.85rem;
+            border-bottom: 1px solid var(--mcs-border);
+            vertical-align: middle;
+        }
+        .grade-table tbody tr:hover { background: var(--mcs-light-bg); }
+        .grade-table tbody tr:last-child td { border-bottom: none; }
+
+        .student-id-cell {
+            font-family: 'Courier New', monospace;
+            font-size: 0.76rem;
+            color: var(--mcs-gray);
+            font-weight: 600;
+        }
+        .student-name-cell { font-weight: 700; }
+
+        .score-input {
+            width: 78px;
+            padding: 7px 10px;
+            border-radius: 40px;
+            border: 1px solid var(--mcs-border);
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            transition: var(--transition);
+        }
+        .score-input:focus {
+            outline: none;
+            border-color: var(--mcs-gold);
+            box-shadow: 0 0 0 3px rgba(245,176,66,0.18);
+            background: var(--mcs-white);
+        }
+        .score-input.error { border-color: var(--mcs-red); }
+        .score-input::-webkit-outer-spin-button,
+        .score-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .score-input { -moz-appearance: textfield; }
+
+        .remark-input {
+            width: 100%;
+            min-width: 150px;
+            padding: 7px 12px;
+            border-radius: 40px;
+            border: 1px solid var(--mcs-border);
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            font-family: inherit;
+            font-size: 0.82rem;
+            transition: var(--transition);
+        }
+        .remark-input:focus {
+            outline: none;
+            border-color: var(--mcs-gold);
+            box-shadow: 0 0 0 3px rgba(245,176,66,0.18);
+            background: var(--mcs-white);
+        }
+
+        .grade-pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            min-width: 42px;
+            text-align: center;
+        }
+        .grade-pill.a { background: rgba(16,185,129,0.15); color: #10b981; }
+        .grade-pill.b { background: rgba(245,158,11,0.15); color: #d97706; }
+        .grade-pill.c { background: rgba(245,176,66,0.2); color: #b45309; }
+        .grade-pill.d { background: rgba(224,90,90,0.15); color: var(--mcs-red); }
+        .grade-pill.none { background: var(--mcs-border); color: var(--mcs-gray); }
+
+        .row-save-btn {
+            background: rgba(245,176,66,0.12);
+            border: 1px solid rgba(245,176,66,0.3);
+            color: var(--mcs-gold);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            transition: var(--transition);
+        }
+        .row-save-btn:hover {
+            background: var(--mcs-gold);
+            color: #0A192F;
+            transform: scale(1.05);
+        }
+        .row-save-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .row-save-btn.saved {
+            background: rgba(16,185,129,0.15);
+            border-color: rgba(16,185,129,0.4);
+            color: var(--mcs-green);
+        }
+
+        .row-modified .row-save-btn {
+            background: var(--mcs-gold);
+            color: #0A192F;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        /* ===================== EMPTY STATE ===================== */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            background: var(--mcs-light-bg);
+            border: 2px dashed var(--mcs-border);
+            border-radius: 20px;
+        }
+        .empty-state i {
+            font-size: 2.2rem;
+            color: var(--mcs-gold);
+            opacity: 0.5;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+        .empty-state h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .empty-state p {
+            font-size: 0.84rem;
+            color: var(--mcs-gray);
+            max-width: 420px;
+            margin: 0 auto;
+            line-height: 1.55;
+        }
+
+        /* ===================== PARENT MESSAGES ===================== */
+        .msg-thread {
+            background: var(--mcs-light-bg);
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--mcs-border);
+        }
+        .msg-thread:last-child { margin-bottom: 0; }
+        .msg-thread-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px solid var(--mcs-border);
+        }
+        .msg-thread-title {
+            font-weight: 800;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .msg-thread-title i { color: var(--mcs-gold); }
+        .msg-thread-title .student-id {
+            color: var(--mcs-gray);
+            font-weight: 600;
+            font-size: 0.76rem;
+            font-family: 'Courier New', monospace;
+        }
+        .msg-thread-count {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--mcs-gray);
+        }
+        .msg-bubble {
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            margin-bottom: 6px;
+            max-width: 80%;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        .msg-bubble.parent {
+            background: var(--mcs-gold);
+            color: #0A192F;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+        .msg-bubble.teacher {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+        .msg-bubble .meta {
+            font-size: 0.62rem;
+            opacity: 0.7;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+        .reply-form {
+            display: flex;
+            gap: 6px;
+            margin-top: 0.8rem;
+        }
+        .reply-form input {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 40px;
+            border: 1px solid var(--mcs-border);
+            background: var(--mcs-white);
+            color: var(--mcs-navy);
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+        .reply-form input:focus {
+            outline: none;
+            border-color: var(--mcs-gold);
+            box-shadow: 0 0 0 3px rgba(245,176,66,0.15);
+        }
+
+        /* ===================== LOADING ===================== */
+        .loading-card {
+            text-align: center;
+            padding: 2rem;
+            color: var(--mcs-gray);
+            font-size: 0.88rem;
+        }
+        .spinner {
+            width: 32px; height: 32px;
+            border: 3px solid var(--mcs-border);
+            border-top-color: var(--mcs-gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 0.8rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (prefers-reduced-motion: reduce) {
+            .spinner, .row-modified .row-save-btn { animation: none; }
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+
+        /* ===================== PRINT ===================== */
+        @media print {
+            #mcs-header, #mcs-footer, #mcs-a11y-toolbar, #mcs-toast,
+            .teacher-hero, .tabs-bar, .filter-bar-card, .btn-row,
+            .row-save-btn, .reply-form {
+                display: none !important;
+            }
+            body { background: #fff !important; color: #000 !important; }
+            .card { box-shadow: none !important; border: 1px solid #ccc !important; page-break-inside: avoid; }
+            .grade-table thead th { background: #f0f0f0 !important; color: #000 !important; }
+        }
+
+        @media (max-width: 700px) {
+            .card { padding: 1.2rem 1rem; }
+            .filter-bar { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+<header id="mcs-header"></header>
+
+<main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="teacher-hero">
+        <div class="container">
+            <div class="hero-top">
+                <div class="hero-welcome">
+                    <div class="teacher-avatar" id="teacherAvatar" aria-hidden="true">T</div>
+                    <div>
+                        <h1 id="teacherName">Teacher</h1>
+                        <div class="meta">
+                            <span><i class="fas fa-envelope" aria-hidden="true"></i> <span id="teacherEmail">—</span></span>
+                            <span><i class="fas fa-book" aria-hidden="true"></i> <span id="teacherSubjects">—</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <span class="session-pill" id="sessionTimer">
+                        <i class="fas fa-clock" aria-hidden="true"></i>
+                        <span>30m 00s</span>
+                    </span>
+                    <button type="button" class="btn-hero logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                        <span>Sign out</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== TABS ===================== -->
+    <div class="tabs-bar">
+        <div class="tabs-inner" role="tablist" aria-label="Teacher portal sections">
+            <button type="button" class="tab-btn active" id="tabGradesBtn"
+                    role="tab" aria-selected="true" data-tab="grades">
+                <i class="fas fa-clipboard-list" aria-hidden="true"></i> Grade Entry
+            </button>
+            <button type="button" class="tab-btn" id="tabMessagesBtn"
+                    role="tab" aria-selected="false" data-tab="messages">
+                <i class="fas fa-comments" aria-hidden="true"></i> Parent Messages
+                <span class="badge" id="msgCountBadge" hidden>0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================== MAIN ===================== -->
+    <section class="teacher-main">
+        <div class="container">
+
+            <!-- ===== TAB: GRADE ENTRY ===== -->
+            <div class="tab-panel active" id="panelGrades" role="tabpanel">
+
+                <div class="card filter-bar-card">
+                    <div class="card-head">
+                        <h2 class="card-title"><i class="fas fa-filter" aria-hidden="true"></i> Select Class</h2>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="field">
+                            <label for="gradeSelect">Grade</label>
+                            <select id="gradeSelect">
+                                <option value="">Select grade…</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="streamSelect">Stream</label>
+                            <select id="streamSelect" disabled>
+                                <option value="">First select grade</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="sectionSelect">Section</label>
+                            <select id="sectionSelect">
+                                <option value="all">All Sections</option>
+                                <option value="A">Section A</option>
+                                <option value="B">Section B</option>
+                                <option value="C">Section C</option>
+                                <option value="D">Section D</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="subjectSelect">Subject</label>
+                            <select id="subjectSelect" disabled>
+                                <option value="">First select stream</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats (hidden until class loaded) -->
+                <div class="stats-grid" id="statsGrid" hidden></div>
+
+                <!-- Grade entry card (hidden until class loaded) -->
+                <div class="card" id="gradeEntryCard" hidden>
+                    <div class="card-head">
+                        <h2 class="card-title" id="classTitle">
+                            <i class="fas fa-user-graduate" aria-hidden="true"></i>
+                            <span>Select a class to begin</span>
+                        </h2>
+                        <div class="btn-row">
+                            <button type="button" class="btn btn-ghost btn-sm" id="exportCSVBtn" disabled>
+                                <i class="fas fa-file-csv" aria-hidden="true"></i> CSV
+                            </button>
+                            <button type="button" class="btn btn-ghost btn-sm" id="exportPDFBtn" disabled>
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                            </button>
+                            <button type="button" class="btn btn-primary" id="saveAllGradesBtn" disabled>
+                                <i class="fas fa-save" aria-hidden="true"></i> Save All
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="grade-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Student ID</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Score (0–100)</th>
+                                    <th scope="col">Letter</th>
+                                    <th scope="col">Remarks</th>
+                                    <th scope="col">Save</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Empty state -->
+                <div class="empty-state" id="gradesEmpty" hidden>
+                    <i class="fas fa-users" aria-hidden="true"></i>
+                    <h3>No students found</h3>
+                    <p>No students match the selected grade, stream, and section. Try a different filter — or check with the registrar.</p>
+                </div>
+
+            </div>
+
+            <!-- ===== TAB: PARENT MESSAGES ===== -->
+            <div class="tab-panel" id="panelMessages" role="tabpanel">
+                <div class="card">
+                    <div class="card-head">
+                        <h2 class="card-title"><i class="fas fa-comments" aria-hidden="true"></i> Parent Messages</h2>
+                    </div>
+                    <div id="messagesContainer">
+                        <div class="loading-card">
+                            <div class="spinner"></div>
+                            Loading conversations…
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer id="mcs-footer"></footer>
+
+<script src="app.js"></script>
+<script>
+/* ============================================================
+   MCS TEACHER DASHBOARD — teacher-dashboard.html
+   Depends on: app.js (MCS namespace) + jsPDF
+   Reads:  mcs:teacher:session / mcs_teacher_session
+           mcs:students / mcs_master_students
+           mcs:grades / mcs_master_grades
+           mcs:parent:messages / mcs_parent_messages
+   Writes: mcs:grades + mcs_master_grades (mirror)
+           mcs:parent:messages + mcs_parent_messages (mirror)
+           mcs:admin:audit
+   Real-time: storage + 5s poll + visibilitychange
+   ============================================================ */
+(function () {
+    'use strict';
+
+    if (typeof MCS === 'undefined') {
+        document.body.innerHTML =
+            '<div style="padding:3rem; text-align:center; font-family:sans-serif;">' +
+            '<h2>Configuration error</h2>' +
+            '<p>This page requires <code>app.js</code> in the same folder.</p></div>';
+        return;
+    }
+
+    const $ = MCS.$;
+    const $$ = MCS.$$;
+    const esc = MCS.escapeHTML;
+    const toast = MCS.toast;
+
+    /* ---------- CONSTANTS ---------- */
+    const KEYS = {
+        session: ['mcs:teacher:session', 'mcs_teacher_session'],
+        students: ['mcs:students', 'mcs_master_students'],
+        grades: ['mcs:grades', 'mcs_master_grades'],
+        messages: ['mcs:parent:messages', 'mcs_parent_messages'],
+        audit: 'mcs:admin:audit'
+    };
+    const SESSION_TTL_MS = 30 * 60 * 1000;
+    const POLL_MS = 5000;
+
+    // Default subject list per stream — the teacher can also discover subjects
+    // from existing grades so admin-added subjects show up here too
+    const SUBJECTS_BY_STREAM = {
+        General: ['Mathematics', 'English', 'General Science', 'Social Studies', 'Information Technology', 'Physical Education'],
+        Natural: ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'English', 'Information Technology'],
+        Social: ['Mathematics', 'Geography', 'History', 'Economics', 'English', 'Civics']
+    };
+
+    /* ---------- STATE ---------- */
+    let session = null;
+    let masterStudents = [];
+    let masterGrades = {};
+    let currentClass = null;       // { grade, stream, subject, section }
+    let currentStudents = [];      // [{ id, name, section, score, remark, originalScore, originalRemark }]
+    let messages = {};
+    let lastSnapshot = null;
+    let hasUnsavedChanges = false;
+    let msgPollTimer = null;
+
+    /* ============================================================
+       HELPERS
+       ============================================================ */
+    function readFirst(keys, fallback) {
+        for (const k of keys) {
+            try {
+                const raw = localStorage.getItem(k);
+                if (raw !== null) return JSON.parse(raw);
+            } catch { /* try next */ }
+        }
+        return fallback;
+    }
+
+    function writeBoth(keys, value) {
+        keys.forEach(k => {
+            try { localStorage.setItem(k, JSON.stringify(value)); } catch (e) {
+                console.warn('writeBoth failed for', k, e);
+            }
+        });
+    }
+
+    function pushAudit(action, detail) {
+        try {
+            const audit = JSON.parse(localStorage.getItem(KEYS.audit) || '[]');
+            audit.push({
+                action,
+                detail: detail || {},
+                at: Date.now(),
+                by: 'teacher',
+                actor: session?.teacherId || 'unknown'
+            });
+            localStorage.setItem(KEYS.audit, JSON.stringify(audit.slice(-1000)));
+        } catch {}
+    }
+
+    function initials(name) {
+        return String(name || '?').trim().split(/\s+/).slice(0, 2)
+            .map(w => w[0] || '').join('').toUpperCase();
+    }
+
+    function formatTime(ts) {
+        return new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formatDate(ts) {
+        return new Date(ts).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function gradeToLetter(score) {
+        if (score === null || score === undefined || isNaN(score)) return null;
+        const s = Number(score);
+        if (s >= 90) return 'A+';
+        if (s >= 80) return 'A';
+        if (s >= 75) return 'B+';
+        if (s >= 70) return 'B';
+        if (s >= 60) return 'C+';
+        if (s >= 50) return 'C';
+        if (s >= 45) return 'D';
+        return 'F';
+    }
+
+    function scoreToGPA(score) {
+        if (score === null || score === undefined || isNaN(score)) return null;
+        const s = Number(score);
+        if (s >= 90) return 4.0;
+        if (s >= 85) return 3.7;
+        if (s >= 80) return 3.3;
+        if (s >= 75) return 3.0;
+        if (s >= 70) return 2.7;
+        if (s >= 65) return 2.3;
+        if (s >= 60) return 2.0;
+        if (s >= 50) return 1.3;
+        return 0.0;
+    }
+
+    function letterClass(letter) {
+        if (!letter) return 'none';
+        const l = String(letter).toUpperCase();
+        if (l.startsWith('A')) return 'a';
+        if (l.startsWith('B')) return 'b';
+        if (l.startsWith('C')) return 'c';
+        return 'd';
+    }
+
+    function getSection(student) {
+        if (student.section) return student.section;
+        const parts = String(student.id).split('-');
+        const num = parseInt(parts[parts.length - 1]) || 0;
+        const sections = ['A', 'B', 'C', 'D'];
+        return sections[num % 4];
+    }
+
+    function getStudentStream(student) {
+        if (student.stream) return student.stream;
+        if (student.grade === '9' || student.grade === '10') return 'General';
+        return null;
+    }
+
+    /* ============================================================
+       SESSION
+       ============================================================ */
+    function getSession() {
+        const raw = readFirst(KEYS.session, null);
+        if (!raw) return null;
+        if (raw.expiresAt && raw.expiresAt < Date.now()) {
+            KEYS.session.forEach(k => { try { localStorage.removeItem(k); } catch {} });
+            return null;
+        }
+        return raw;
+    }
+
+    function extendSession() {
+        if (!session) return;
+        session.expiresAt = Date.now() + SESSION_TTL_MS;
+        writeBoth(KEYS.session, session);
+    }
+
+    function logout() {
+        if (hasUnsavedChanges) {
+            if (!confirm('You have unsaved changes. Sign out anyway?')) return;
+        }
+        KEYS.session.forEach(k => { try { localStorage.removeItem(k); } catch {} });
+        pushAudit('teacher:logout', { teacherId: session?.teacherId });
+        window.location.href = 'teacher-login.html';
+    }
+
+    /* ============================================================
+       DATA LOADING
+       ============================================================ */
+    function loadData() {
+        masterStudents = readFirst(KEYS.students, []) || [];
+        masterGrades = readFirst(KEYS.grades, {}) || {};
+        messages = readFirst(KEYS.messages, {}) || {};
+    }
+
+    function snapshot() {
+        return [
+            localStorage.getItem(KEYS.students[0]) || '',
+            localStorage.getItem(KEYS.grades[0]) || '',
+            localStorage.getItem(KEYS.messages[0]) || ''
+        ].join('|');
+    }
+
+    /* ============================================================
+       HERO RENDER
+       ============================================================ */
+    function renderHero() {
+        $('#teacherName').textContent = session.name;
+        $('#teacherEmail').textContent = session.email || '—';
+        $('#teacherAvatar').textContent = initials(session.name);
+        $('#teacherSubjects').textContent = (session.subjects || []).length
+            ? session.subjects.join(' · ')
+            : 'All subjects';
+    }
+
+    /* ============================================================
+       FILTER BAR — populate grade select
+       ============================================================ */
+    function populateGradeSelect() {
+        const select = $('#gradeSelect');
+        const grades = Array.from(new Set(masterStudents.map(s => s.grade).filter(Boolean))).sort();
+
+        // Filter by teacher's assigned grades (if any)
+        const allowed = (session.grades && session.grades.length) ? session.grades : grades;
+        const gradesToShow = grades.filter(g => allowed.includes(g));
+
+        if (!gradesToShow.length) {
+            select.innerHTML = '<option value="">No grades assigned</option>';
+            return;
+        }
+
+        select.innerHTML = '<option value="">Select grade…</option>' +
+            gradesToShow.map(g => `<option value="${esc(g)}">Grade ${esc(g)}</option>`).join('');
+    }
+
+    function populateStreamSelect() {
+        const grade = $('#gradeSelect').value;
+        const select = $('#streamSelect');
+
+        if (!grade) {
+            select.innerHTML = '<option value="">First select grade</option>';
+            select.disabled = true;
+            return;
+        }
+
+        let streams = [];
+        if (grade === '9' || grade === '10') {
+            streams = ['General'];
+        } else {
+            streams = ['Natural', 'Social'];
+        }
+
+        // Filter by teacher's assigned streams (only for grades 11/12)
+        if (session.streams && session.streams.length && (grade === '11' || grade === '12')) {
+            streams = streams.filter(s => session.streams.includes(s));
+        }
+
+        select.innerHTML = '<option value="">Select stream…</option>' +
+            streams.map(s => `<option value="${esc(s)}">${esc(s)}${s === 'General' ? ' (Grades 9–10)' : ' Science'}</option>`).join('');
+        select.disabled = false;
+
+        if (streams.length === 1) {
+            select.value = streams[0];
+            populateSubjectSelect();
+        } else {
+            populateSubjectSelect();
+        }
+    }
+
+    function populateSubjectSelect() {
+        const stream = $('#streamSelect').value;
+        const select = $('#subjectSelect');
+
+        if (!stream) {
+            select.innerHTML = '<option value="">First select stream</option>';
+            select.disabled = true;
+            return;
+        }
+
+        // Union of hardcoded list + any subjects already in grades for this stream
+        const base = SUBJECTS_BY_STREAM[stream] || [];
+        const discovered = new Set(base);
+        const streamStudents = masterStudents.filter(s => getStudentStream(s) === stream);
+        streamStudents.forEach(s => {
+            Object.keys(masterGrades).forEach(key => {
+                if (key.startsWith(s.id + '-')) {
+                    discovered.add(key.substring(s.id.length + 1));
+                }
+            });
+        });
+
+        let subjects = Array.from(discovered).sort();
+
+        // Filter by teacher's assigned subjects (if any)
+        if (session.subjects && session.subjects.length) {
+            subjects = subjects.filter(s => session.subjects.includes(s));
+        }
+
+        if (!subjects.length) {
+            select.innerHTML = '<option value="">No subjects assigned</option>';
+            select.disabled = true;
+            return;
+        }
+
+        select.innerHTML = '<option value="">Select subject…</option>' +
+            subjects.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+        select.disabled = false;
+
+        if (subjects.length === 1) {
+            select.value = subjects[0];
+            loadClass();
+        }
+    }
+
+    /* ============================================================
+       CLASS LOADING
+       ============================================================ */
+    function loadClass() {
+        const grade = $('#gradeSelect').value;
+        const stream = $('#streamSelect').value;
+        const section = $('#sectionSelect').value;
+        const subject = $('#subjectSelect').value;
+
+        if (!grade || !stream || !subject) {
+            // Not enough selection — show empty state
+            $('#gradeEntryCard').hidden = true;
+            $('#statsGrid').hidden = true;
+            $('#gradesEmpty').hidden = true;
+            return;
+        }
+
+        currentClass = { grade, stream, subject, section };
+
+        // Filter students
+        let students = masterStudents.filter(s => {
+            return s.grade === grade && getStudentStream(s) === stream;
+        });
+
+        if (section !== 'all') {
+            students = students.filter(s => getSection(s) === section);
+        }
+
+        if (!students.length) {
+            $('#gradeEntryCard').hidden = true;
+            $('#statsGrid').hidden = true;
+            $('#gradesEmpty').hidden = false;
+            return;
+        }
+
+        $('#gradesEmpty').hidden = true;
+
+        // Prepare data
+        currentStudents = students.map(s => {
+            const key = `${s.id}-${subject}`;
+            const existing = masterGrades[key] || {};
+            return {
+                id: s.id,
+                name: s.name,
+                section: getSection(s),
+                score: existing.score ?? null,
+                remark: existing.remark || '',
+                originalScore: existing.score ?? null,
+                originalRemark: existing.remark || '',
+                modified: false
+            };
+        });
+
+        // Sort by ID
+        currentStudents.sort((a, b) => a.id.localeCompare(b.id));
+
+        renderGradeTable();
+        renderStats();
+        $('#gradeEntryCard').hidden = false;
+        $('#statsGrid').hidden = false;
+
+        // Class title
+        $('#classTitle').innerHTML = `<i class="fas fa-user-graduate" aria-hidden="true"></i>
+            <span>${esc(subject)} — Grade ${esc(grade)} ${esc(stream)}${section !== 'all' ? ' · Section ' + esc(section) : ''} · ${students.length} student${students.length === 1 ? '' : 's'}</span>`;
+
+        // Enable action buttons
+        $('#exportCSVBtn').disabled = false;
+        $('#exportPDFBtn').disabled = false;
+        updateSaveAllButton();
+
+        hasUnsavedChanges = false;
+    }
+
+    /* ============================================================
+       GRADE TABLE RENDER
+       ============================================================ */
+    function renderGradeTable() {
+        const tbody = $('#studentsTableBody');
+        tbody.innerHTML = currentStudents.map((s, idx) => {
+            const letter = gradeToLetter(s.score);
+            const letterCls = letterClass(letter);
+            return `
+                <tr data-id="${esc(s.id)}" data-idx="${idx}" class="${s.modified ? 'row-modified' : ''}">
+                    <td class="student-id-cell">${esc(s.id)}</td>
+                    <td class="student-name-cell">${esc(s.name)}</td>
+                    <td>
+                        <input type="number" class="score-input" data-id="${esc(s.id)}"
+                               value="${s.score !== null ? s.score : ''}"
+                               min="0" max="100" step="1"
+                               placeholder="—"
+                               aria-label="Score for ${esc(s.name)}">
+                    </td>
+                    <td>
+                        <span class="grade-pill ${letterCls}" id="letter-${esc(s.id)}">${letter || '—'}</span>
+                    </td>
+                    <td>
+                        <input type="text" class="remark-input" data-id="${esc(s.id)}"
+                               value="${esc(s.remark || '')}"
+                               placeholder="Optional remark"
+                               maxlength="120"
+                               aria-label="Remark for ${esc(s.name)}">
+                    </td>
+                    <td>
+                        <button type="button" class="row-save-btn" data-save="${esc(s.id)}"
+                                aria-label="Save grade for ${esc(s.name)}"
+                                title="Save this row">
+                            <i class="fas fa-save" aria-hidden="true"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+
+        // Wire up live preview + change tracking
+        $$('.score-input').forEach(inp => {
+            inp.addEventListener('input', handleScoreInput);
+        });
+        $$('.remark-input').forEach(inp => {
+            inp.addEventListener('input', handleRemarkInput);
+        });
+        $$('.row-save-btn').forEach(btn => {
+            btn.addEventListener('click', () => saveSingleGrade(btn.dataset.save));
+        });
+    }
+
+    function handleScoreInput(e) {
+        const input = e.target;
+        const id = input.dataset.id;
+        const val = input.value.trim();
+        const letterSpan = document.getElementById('letter-' + id);
+        const student = currentStudents.find(s => s.id === id);
+        if (!student) return;
+
+        // Validate
+        if (val === '') {
+            input.classList.remove('error');
+            student.score = null;
+            letterSpan.textContent = '—';
+            letterSpan.className = 'grade-pill none';
+        } else {
+            const num = Number(val);
+            if (isNaN(num) || num < 0 || num > 100) {
+                input.classList.add('error');
+                letterSpan.textContent = '!';
+                letterSpan.className = 'grade-pill d';
+                return; // don't update model
+            }
+            input.classList.remove('error');
+            student.score = num;
+            const letter = gradeToLetter(num);
+            letterSpan.textContent = letter || '—';
+            letterSpan.className = 'grade-pill ' + letterClass(letter);
+        }
+
+        // Track modification
+        const changed = (student.score !== student.originalScore);
+        const row = input.closest('tr');
+        student.modified = changed;
+        row.classList.toggle('row-modified', changed);
+
+        hasUnsavedChanges = currentStudents.some(s => s.modified);
+        updateSaveAllButton();
+    }
+
+    function handleRemarkInput(e) {
+        const input = e.target;
+        const id = input.dataset.id;
+        const student = currentStudents.find(s => s.id === id);
+        if (!student) return;
+        student.remark = input.value;
+
+        const changed = (student.score !== student.originalScore) || (student.remark !== student.originalRemark);
+        student.modified = changed;
+        const row = input.closest('tr');
+        row.classList.toggle('row-modified', changed);
+
+        hasUnsavedChanges = currentStudents.some(s => s.modified);
+        updateSaveAllButton();
+    }
+
+    function updateSaveAllButton() {
+        const btn = $('#saveAllGradesBtn');
+        if (!btn) return;
+        const anyModified = currentStudents.some(s => s.modified);
+        btn.disabled = !anyModified;
+    }
+
+    /* ============================================================
+       STATS
+       ============================================================ */
+    function renderStats() {
+        const graded = currentStudents.filter(s => s.score !== null);
+        const scores = graded.map(s => s.score);
+
+        const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+        const highest = scores.length ? Math.max(...scores) : null;
+        const lowest = scores.length ? Math.min(...scores) : null;
+        const passing = scores.filter(s => s >= 50).length;
+        const failing = scores.filter(s => s < 50).length;
+        const ungraded = currentStudents.length - graded.length;
+
+        $('#statsGrid').innerHTML = `
+            <div class="stat-card">
+                <div class="stat-value">${avg !== null ? avg.toFixed(1) : '—'}</div>
+                <div class="stat-label">Class Average</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">${highest !== null ? highest : '—'}</div>
+                <div class="stat-label">Highest</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">${lowest !== null ? lowest : '—'}</div>
+                <div class="stat-label">Lowest</div>
+            </div>
+            <div class="stat-card passing">
+                <div class="stat-value">${passing}</div>
+                <div class="stat-label">Passing (≥50)</div>
+            </div>
+            <div class="stat-card failing">
+                <div class="stat-value">${failing}</div>
+                <div class="stat-label">Failing</div>
+            </div>
+            <div class="stat-card neutral">
+                <div class="stat-value">${ungraded}</div>
+                <div class="stat-label">Ungraded</div>
+            </div>
+        `;
+    }
+
+    /* ============================================================
+       SAVE SINGLE
+       ============================================================ */
+    function saveSingleGrade(studentId) {
+        const student = currentStudents.find(s => s.id === studentId);
+        if (!student) return;
+
+        // Validate
+        if (student.score !== null && (student.score < 0 || student.score > 100)) {
+            toast('Score must be between 0 and 100.', true);
+            return;
+        }
+
+        const subject = currentClass.subject;
+        const key = `${studentId}-${subject}`;
+
+        if (student.score === null) {
+            // Empty score — remove the grade entry
+            delete masterGrades[key];
+        } else {
+            masterGrades[key] = {
+                score: student.score,
+                remark: student.remark,
+                letter: gradeToLetter(student.score),
+                gpa: scoreToGPA(student.score)
+            };
+        }
+
+        writeBoth(KEYS.grades, masterGrades);
+
+        student.originalScore = student.score;
+        student.originalRemark = student.remark;
+        student.modified = false;
+
+        // Update row UI
+        const row = document.querySelector(`tr[data-id="${esc(studentId)}"]`);
+        if (row) row.classList.remove('row-modified');
+        const btn = document.querySelector(`.row-save-btn[data-save="${esc(studentId)}"]`);
+        if (btn) {
+            btn.classList.add('saved');
+            setTimeout(() => btn.classList.remove('saved'), 1200);
+        }
+
+        pushAudit('teacher:grade_saved', {
+            teacherId: session.teacherId,
+            studentId,
+            subject,
+            score: student.score
+        });
+
+        toast(`Grade saved for ${student.name}`);
+        renderStats();
+        hasUnsavedChanges = currentStudents.some(s => s.modified);
+        updateSaveAllButton();
+    }
+
+    /* ============================================================
+       SAVE ALL
+       ============================================================ */
+    function saveAllGrades() {
+        const modified = currentStudents.filter(s => s.modified);
+        if (!modified.length) {
+            toast('No changes to save.');
+            return;
+        }
+
+        // Validate all modified first
+        for (const s of modified) {
+            if (s.score !== null && (s.score < 0 || s.score > 100)) {
+                toast(`Invalid score for ${s.name}. Fix it and try again.`, true);
+                return;
+            }
+        }
+
+        const subject = currentClass.subject;
+        let savedCount = 0;
+
+        modified.forEach(student => {
+            const key = `${student.id}-${subject}`;
+            if (student.score === null) {
+                delete masterGrades[key];
+            } else {
+                masterGrades[key] = {
+                    score: student.score,
+                    remark: student.remark,
+                    letter: gradeToLetter(student.score),
+                    gpa: scoreToGPA(student.score)
+                };
+            }
+            student.originalScore = student.score;
+            student.originalRemark = student.remark;
+            student.modified = false;
+            savedCount++;
+        });
+
+        writeBoth(KEYS.grades, masterGrades);
+
+        // Clear modification UI on all rows
+        $$('.row-modified').forEach(r => r.classList.remove('row-modified'));
+
+        pushAudit('teacher:grades_bulk_saved', {
+            teacherId: session.teacherId,
+            subject,
+            class: `${currentClass.grade}-${currentClass.stream}`,
+            count: savedCount
+        });
+
+        toast(`${savedCount} grade${savedCount === 1 ? '' : 's'} saved`);
+
+        renderStats();
+        hasUnsavedChanges = false;
+        updateSaveAllButton();
+    }
+
+    /* ============================================================
+       EXPORT CSV
+       ============================================================ */
+    function exportCSV() {
+        if (!currentClass || !currentStudents.length) {
+            toast('Load a class first.', true);
+            return;
+        }
+
+        const headers = ['Student ID', 'Student Name', 'Section', 'Subject', 'Score', 'Letter Grade', 'GPA', 'Remark'];
+        const rows = currentStudents.map(s => [
+            s.id,
+            s.name,
+            s.section,
+            currentClass.subject,
+            s.score !== null ? s.score : '',
+            gradeToLetter(s.score) || '',
+            s.score !== null ? scoreToGPA(s.score).toFixed(2) : '',
+            s.remark || ''
+        ]);
+
+        const csv = [headers.join(',')].concat(
+            rows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        ).join('\n');
+
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `grades-${currentClass.grade}-${currentClass.stream}-${currentClass.subject}.csv`
+            .replace(/\s+/g, '-').toLowerCase();
+        a.click();
+        URL.revokeObjectURL(url);
+
+        pushAudit('teacher:csv_exported', {
+            teacherId: session.teacherId,
+            subject: currentClass.subject,
+            count: currentStudents.length
+        });
+        toast(`Exported ${currentStudents.length} rows`);
+    }
+
+    /* ============================================================
+       EXPORT PDF
+       ============================================================ */
+    async function exportPDF() {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+            toast('PDF library not loaded — check your connection.', true);
+            return;
+        }
+        if (!currentClass || !currentStudents.length) {
+            toast('Load a class first.', true);
+            return;
+        }
+
+        const btn = $('#exportPDFBtn');
+        btn.disabled = true;
+
+        try {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+            const pageW = doc.internal.pageSize.getWidth();
+            const pageH = doc.internal.pageSize.getHeight();
+            const margin = 12;
+
+            const school = MCS.MCS_DATA.school || {};
+            const classLabel = `${currentClass.subject} — Grade ${currentClass.grade} ${currentClass.stream}${currentClass.section !== 'all' ? ' · Section ' + currentClass.section : ''}`;
+            const graded = currentStudents.filter(s => s.score !== null);
+            const scores = graded.map(s => s.score);
+            const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : '—';
+
+            // Header band
+            doc.setFillColor(10, 25, 47);
+            doc.rect(0, 0, pageW, 24, 'F');
+
+            doc.setTextColor(245, 176, 66);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(13);
+            doc.text((school.name || 'MEKI CATHOLIC SCHOOL').toUpperCase(), margin, 10);
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8.5);
+            doc.text(classLabel, margin, 16);
+            doc.text(`Generated: ${new Date().toLocaleString()}`, pageW - margin, 16, { align: 'right' });
+
+            // Stats band
+            let y = 32;
+            doc.setTextColor(10, 25, 47);
+            doc.setFontSize(8);
+            doc.setFont('helvetica', 'normal');
+            const statLine = `Class size: ${currentStudents.length}   ·   Graded: ${graded.length}   ·   Average: ${avg}   ·   Teacher: ${session.name}`;
+            doc.text(statLine, margin, y);
+            y += 8;
+
+            // Table header
+            const colWidths = [26, 62, 16, 18, 20, 18, 60]; // total 220mm (fits in 297-24 = 273mm)
+            const colX = [margin];
+            for (let i = 0; i < colWidths.length - 1; i++) colX.push(colX[i] + colWidths[i]);
+
+            const headers = ['Student ID', 'Name', 'Section', 'Score', 'Letter', 'GPA', 'Remark'];
+
+            doc.setFillColor(245, 176, 66);
+            doc.rect(margin, y - 5, pageW - margin * 2, 7, 'F');
+            doc.setTextColor(10, 25, 47);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8);
+            headers.forEach((h, i) => doc.text(h, colX[i] + 1.5, y));
+
+            y += 5;
+
+            // Body
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8);
+
+            currentStudents.forEach((s, idx) => {
+                if (y > pageH - 16) {
+                    doc.addPage();
+                    y = 20;
+                }
+                if (idx % 2 === 1) {
+                    doc.setFillColor(248, 250, 252);
+                    doc.rect(margin, y - 4, pageW - margin * 2, 6, 'F');
+                }
+                const letter = gradeToLetter(s.score) || '—';
+                doc.setTextColor(10, 25, 47);
+                doc.text(String(s.id), colX[0] + 1.5, y + 0.5);
+                doc.text(s.name.length > 30 ? s.name.slice(0, 29) + '…' : s.name, colX[1] + 1.5, y + 0.5);
+                doc.text(s.section || '—', colX[2] + 1.5, y + 0.5);
+                doc.text(s.score !== null ? String(s.score) : '—', colX[3] + 1.5, y + 0.5);
+                doc.text(letter, colX[4] + 1.5, y + 0.5);
+                doc.text(s.score !== null ? scoreToGPA(s.score).toFixed(2) : '—', colX[5] + 1.5, y + 0.5);
+                const remark = (s.remark || '').length > 38 ? s.remark.slice(0, 37) + '…' : (s.remark || '');
+                doc.text(remark, colX[6] + 1.5, y + 0.5);
+                y += 6;
+            });
+
+            // Footer
+            doc.setDrawColor(200, 200, 200);
+            doc.line(margin, pageH - 12, pageW - margin, pageH - 12);
+            doc.setFontSize(7);
+            doc.setTextColor(120, 120, 120);
+            doc.text(`${school.name || 'Meki Catholic School'} · ${school.email || ''}`, margin, pageH - 7);
+            doc.text('Official grade report — issued by the teacher portal.', pageW - margin, pageH - 7, { align: 'right' });
+
+            const filename = `grades-${currentClass.grade}-${currentClass.stream}-${currentClass.subject}.pdf`
+                .replace(/\s+/g, '-').toLowerCase();
+            doc.save(filename);
+
+            pushAudit('teacher:pdf_exported', {
+                teacherId: session.teacherId,
+                subject: currentClass.subject,
+                count: currentStudents.length
+            });
+            toast('PDF downloaded');
+        } catch (err) {
+            console.error('[teacher-dashboard] PDF failed:', err);
+            toast('Could not generate PDF — try Print instead.', true);
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    /* ============================================================
+       PARENT MESSAGES
+       ============================================================ */
+    function getTeacherStudents() {
+        // Students in this teacher's assigned grades (and streams if restricted)
+        return masterStudents.filter(s => {
+            if (session.grades && session.grades.length && !session.grades.includes(s.grade)) return false;
+            if (session.streams && session.streams.length && (s.grade === '11' || s.grade === '12')) {
+                if (!session.streams.includes(getStudentStream(s))) return false;
+            }
+            return true;
+        });
+    }
+
+    function renderMessages() {
+        const container = $('#messagesContainer');
+        const teacherStudents = getTeacherStudents();
+        const studentIds = new Set(teacherStudents.map(s => s.id));
+
+        // Filter conversations to teacher's students only
+        const conversations = Object.keys(messages)
+            .filter(key => {
+                const studentId = key.replace(/^chat_/, '');
+                return studentIds.has(studentId) && (messages[key] || []).length > 0;
+            })
+            .sort((a, b) => {
+                const lastA = (messages[a] || []).reduce((max, m) => Math.max(max, m.timestamp || 0), 0);
+                const lastB = (messages[b] || []).reduce((max, m) => Math.max(max, m.timestamp || 0), 0);
+                return lastB - lastA;
+            });
+
+        // Update badge
+        const badge = $('#msgCountBadge');
+        if (conversations.length) {
+            badge.hidden = false;
+            badge.textContent = conversations.length;
+        } else {
+            badge.hidden = true;
+        }
+
+        if (!conversations.length) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-comment-slash" aria-hidden="true"></i>
+                    <h3>No parent messages yet</h3>
+                    <p>When parents send you a message from their dashboard, it will appear here. You'll be able to reply in real time.</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = conversations.map(key => {
+            const studentId = key.replace(/^chat_/, '');
+            const student = masterStudents.find(s => s.id === studentId);
+            const msgs = messages[key] || [];
+            const studentName = student?.name || studentId;
+
+            return `
+                <div class="msg-thread" data-thread="${esc(key)}">
+                    <div class="msg-thread-head">
+                        <div class="msg-thread-title">
+                            <i class="fas fa-user-graduate" aria-hidden="true"></i>
+                            ${esc(studentName)}
+                            <span class="student-id">(${esc(studentId)})</span>
+                        </div>
+                        <div class="msg-thread-count">${msgs.length} message${msgs.length === 1 ? '' : 's'}</div>
+                    </div>
+                    <div class="msg-thread-body" style="max-height: 260px; overflow-y: auto;">
+                        ${msgs.map(m => `
+                            <div class="msg-bubble ${m.sender === 'parent' ? 'parent' : 'teacher'}">
+                                ${esc(m.text)}
+                                <div class="meta">${m.sender === 'parent' ? 'Parent' : 'You'} · ${esc(formatTime(m.timestamp))}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <form class="reply-form" data-reply="${esc(key)}">
+                        <input type="text" placeholder="Type a reply to the parent…" required autocomplete="off">
+                        <button type="submit" class="btn btn-primary btn-sm">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Send
+                        </button>
+                    </form>
+                </div>
+            `;
+        }).join('');
+
+        // Wire up reply forms
+        $$('.reply-form[data-reply]').forEach(form => {
+            form.addEventListener('submit', handleReply);
+        });
+
+        // Scroll each thread to bottom
+        $$('.msg-thread-body').forEach(el => {
+            el.scrollTop = el.scrollHeight;
+        });
+    }
+
+    function handleReply(e) {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const chatKey = form.dataset.reply;
+        const input = form.querySelector('input');
+        const text = input.value.trim();
+        if (!text) return;
+
+        // Reload messages to be safe
+        messages = readFirst(KEYS.messages, {}) || {};
+        if (!messages[chatKey]) messages[chatKey] = [];
+        messages[chatKey].push({
+            sender: 'teacher',
+            text,
+            timestamp: Date.now(),
+            teacherId: session.teacherId,
+            teacherName: session.name
+        });
+
+        writeBoth(KEYS.messages, messages);
+        pushAudit('teacher:message_replied', {
+            teacherId: session.teacherId,
+            studentId: chatKey.replace(/^chat_/, ''),
+            preview: text.slice(0, 40)
+        });
+
+        toast('Reply sent — parent sees it live');
+        renderMessages();
+    }
+
+    /* ============================================================
+       TAB SWITCHING
+       ============================================================ */
+    function setTab(name) {
+        $$('.tab-btn').forEach(btn => {
+            const active = btn.dataset.tab === name;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-selected', String(active));
+        });
+        $$('.tab-panel').forEach(panel => {
+            panel.classList.toggle('active', panel.id === 'panel' + name.charAt(0).toUpperCase() + name.slice(1));
+        });
+
+        if (name === 'messages') {
+            renderMessages();
+        }
+    }
+
+    /* ============================================================
+       REAL-TIME SYNC
+       ============================================================ */
+    function checkForChanges() {
+        const snap = snapshot();
+        if (snap === lastSnapshot) return;
+        lastSnapshot = snap;
+
+        // Reload underlying data
+        loadData();
+
+        // Refresh messages if on that tab
+        if ($('#tabMessagesBtn').classList.contains('active')) {
+            renderMessages();
+        }
+
+        // If we're on grade entry and no unsaved changes, refresh the class view
+        if ($('#tabGradesBtn').classList.contains('active') && currentClass && !hasUnsavedChanges) {
+            loadClass();
+        }
+    }
+
+    function startRealtime() {
+        window.addEventListener('storage', checkForChanges);
+        setInterval(checkForChanges, POLL_MS);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) checkForChanges();
+        });
+        ['click', 'keydown', 'scroll'].forEach(evt => {
+            document.addEventListener(evt, extendSession, { passive: true });
+        });
+        // Auto-logout on expiry
+        setInterval(() => {
+            if (!getSession()) {
+                logout();
+            }
+        }, 60000);
+    }
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    function init() {
+        MCS.bootCommon('teacher-dashboard.html');
+        MCS.applyLang(MCS.currentLang);
+
+        session = getSession();
+        if (!session) {
+            window.location.href = 'teacher-login.html';
+            return;
+        }
+
+        loadData();
+        lastSnapshot = snapshot();
+
+        renderHero();
+        populateGradeSelect();
+        populateStreamSelect();
+
+        // Wire up select changes
+        $('#gradeSelect').addEventListener('change', () => {
+            populateStreamSelect();
+            loadClass();
+        });
+        $('#streamSelect').addEventListener('change', () => {
+            populateSubjectSelect();
+            loadClass();
+        });
+        $('#subjectSelect').addEventListener('change', loadClass);
+        $('#sectionSelect').addEventListener('change', loadClass);
+
+        // Tabs
+        $$('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => setTab(btn.dataset.tab));
+        });
+
+        // Actions
+        $('#saveAllGradesBtn').addEventListener('click', saveAllGrades);
+        $('#exportCSVBtn').addEventListener('click', exportCSV);
+        $('#exportPDFBtn').addEventListener('click', exportPDF);
+        $('#logoutBtn').addEventListener('click', logout);
+
+        // Unsaved changes warning
+        window.addEventListener('beforeunload', (e) => {
+            if (hasUnsavedChanges) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+        // Session timer
+        setInterval(() => {
+            const s = getSession();
+            if (!s) return;
+            const remaining = Math.max(0, s.expiresAt - Date.now());
+            const mm = Math.floor(remaining / 60000);
+            const ss = Math.floor((remaining % 60000) / 1000);
+            const el = $('#sessionTimer');
+            if (el) el.querySelector('span').textContent = `${mm}m ${String(ss).padStart(2, '0')}s`;
+        }, 1000);
+
+        startRealtime();
+
+        console.log('[teacher-dashboard] Ready. Teacher:', session.name,
+            '| Students:', masterStudents.length,
+            '| Grades:', Object.keys(masterGrades).length);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+})();
+</script>
+</body>
+</html>

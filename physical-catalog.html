@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Physical Library | Browse, Reserve & Chat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .book-card, body.dark .chat-sidebar, body.dark .modal-content {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Navigation (same as other pages) */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 48px;
+            border-radius: 12px;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0A192F, #F5B042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--mcs-navy);
+        }
+        .nav-links a:hover { color: var(--mcs-gold); }
+        .dark-toggle { background: none; border: none; font-size: 1.3rem; cursor: pointer; }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links { position: fixed; top: 75px; left: -100%; width: 80%; height: calc(100vh - 75px); background: var(--mcs-white); flex-direction: column; align-items: flex-start; padding: 2rem; transition: 0.3s; z-index: 999; gap: 1.5rem; }
+            .nav-links.open { left: 0; }
+            .menu-icon { display: block; }
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            padding: 2rem 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        .filter-bar {
+            background: var(--mcs-white);
+            border-radius: 60px;
+            padding: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .filter-group {
+            flex: 1;
+            min-width: 130px;
+        }
+        label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+        select, input {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+        }
+        .btn-primary {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        @media (max-width: 1000px) {
+            .main-layout { grid-template-columns: 1fr; }
+        }
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .book-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: 0.3s;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        .book-cover {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .book-info {
+            padding: 1rem;
+        }
+        .book-title {
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .book-meta {
+            font-size: 0.7rem;
+            color: var(--mcs-gray);
+        }
+        .available-badge {
+            font-size: 0.7rem;
+            font-weight: 800;
+            margin: 8px 0;
+        }
+        .reserve-btn {
+            background: var(--mcs-gold);
+            color: #0A192F;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 8px;
+            width: 100%;
+        }
+        .reserve-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .chat-sidebar {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            margin: 1rem 0;
+            background: var(--mcs-light-bg);
+            border-radius: 20px;
+            padding: 1rem;
+        }
+        .chat-message {
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+        }
+        .chat-message.student {
+            align-items: flex-end;
+        }
+        .chat-message.librarian {
+            align-items: flex-start;
+        }
+        .chat-bubble {
+            max-width: 80%;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .student .chat-bubble {
+            background: var(--mcs-gold);
+            color: #0A192F;
+        }
+        .librarian .chat-bubble {
+            background: var(--mcs-white);
+            border: 1px solid #ddd;
+        }
+        .chat-input {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .chat-input input {
+            flex: 1;
+            padding: 8px;
+            border-radius: 60px;
+        }
+        .reservations-list {
+            margin-top: 1rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .reservation-item {
+            background: var(--mcs-light-bg);
+            border-radius: 20px;
+            padding: 8px;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">MCS PHYSICAL LIBRARY</span>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="calendar.html">EVENTS</a>
+        <a href="resultsx.html">RESULTS</a>
+        <a href="news.html">NEWS</a>
+        <a href="library-dashboard.html">LIBRARY</a>
+        <a href="Principal.html">PRINCIPAL</a>
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h1><i class="fas fa-building"></i> Physical Library Catalog</h1>
+        <p>Browse, reserve, and chat with the librarian</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="filter-bar">
+        <div class="filter-group">
+            <label>Search</label>
+            <input type="text" id="searchBooks" placeholder="Title, author...">
+        </div>
+        <div class="filter-group">
+            <label>Category</label>
+            <select id="categoryFilter">
+                <option value="all">All</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Non-Fiction">Non-Fiction</option>
+                <option value="Science">Science</option>
+                <option value="History">History</option>
+                <option value="Literature">Literature</option>
+            </select>
+        </div>
+        <button id="resetFiltersBtn" class="btn-primary">Reset</button>
+    </div>
+
+    <div class="main-layout">
+        <!-- Books Grid -->
+        <div>
+            <div class="books-grid" id="booksGrid"></div>
+        </div>
+
+        <!-- Chat & My Reservations Sidebar -->
+        <div>
+            <div class="chat-sidebar">
+                <h3><i class="fas fa-comments"></i> Chat with Librarian</h3>
+                <div id="chatMessages" class="chat-messages"></div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Ask about books, reservations...">
+                    <button id="sendChatBtn" class="btn-primary">Send</button>
+                </div>
+                <h3 style="margin-top: 1rem;"><i class="fas fa-ticket-alt"></i> My Reservations</h3>
+                <div id="reservationsList" class="reservations-list"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Meki Catholic School – Physical Library | <i class="fas fa-exchange-alt"></i> Reserve books online</p>
+    </div>
+</footer>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont">A+</button>
+    <button id="decreaseFont">A-</button>
+    <button id="highContrast">Contrast</button>
+</div>
+
+<script>
+    // ---------- STORAGE KEYS ----------
+    const BOOKS_KEY = 'mcs_physical_books';
+    const RESERVATIONS_KEY = 'mcs_reservations';
+    const MESSAGES_KEY = 'mcs_library_messages';
+
+    // Student session (unique per browser)
+    let studentId = localStorage.getItem('mcs_student_id');
+    if (!studentId) {
+        studentId = 'student_' + Math.random().toString(36).substr(2, 10);
+        localStorage.setItem('mcs_student_id', studentId);
+    }
+
+    // Load data
+    let books = JSON.parse(localStorage.getItem(BOOKS_KEY)) || [
+        { id: 1, title: "The Great Gatsby", author: "F. Scott Fitzgerald", category: "Fiction", cover: "https://placehold.co/300x200/0A192F/F5B042?text=Gatsby", totalCopies: 3, available: 3 },
+        { id: 2, title: "A Brief History of Time", author: "Stephen Hawking", category: "Science", cover: "https://placehold.co/300x200/0A192F/F5B042?text=Hawking", totalCopies: 2, available: 2 },
+        { id: 3, title: "Ethiopian History", author: "Bahru Zewde", category: "History", cover: "https://placehold.co/300x200/0A192F/F5B042?text=Ethiopia", totalCopies: 1, available: 1 }
+    ];
+    let reservations = JSON.parse(localStorage.getItem(RESERVATIONS_KEY)) || [];
+    let messages = JSON.parse(localStorage.getItem(MESSAGES_KEY)) || [];
+
+    function saveAll() {
+        localStorage.setItem(BOOKS_KEY, JSON.stringify(books));
+        localStorage.setItem(RESERVATIONS_KEY, JSON.stringify(reservations));
+        localStorage.setItem(MESSAGES_KEY, JSON.stringify(messages));
+        // Trigger storage event for librarian panel
+        window.dispatchEvent(new Event('storage'));
+    }
+
+    function renderBooks() {
+        const searchTerm = document.getElementById('searchBooks').value.toLowerCase();
+        const category = document.getElementById('categoryFilter').value;
+        let filtered = books.filter(b => {
+            const matchSearch = b.title.toLowerCase().includes(searchTerm) || b.author.toLowerCase().includes(searchTerm);
+            const matchCategory = category === 'all' || b.category === category;
+            return matchSearch && matchCategory;
+        });
+        const container = document.getElementById('booksGrid');
+        if (filtered.length === 0) {
+            container.innerHTML = '<div style="grid-column:1/-1; text-align:center;">No books found.</div>';
+            return;
+        }
+        container.innerHTML = filtered.map(book => `
+            <div class="book-card">
+                <img src="${book.cover}" class="book-cover" onerror="this.src='https://placehold.co/300x200/0A192F/F5B042?text=Book'">
+                <div class="book-info">
+                    <div class="book-title">${escapeHtml(book.title)}</div>
+                    <div class="book-meta">${escapeHtml(book.author)} • ${book.category}</div>
+                    <div class="available-badge">📚 Available: ${book.available} / ${book.totalCopies}</div>
+                    <button class="reserve-btn" data-id="${book.id}" ${book.available < 1 ? 'disabled' : ''}>Reserve This Book</button>
+                </div>
+            </div>
+        `).join('');
+        // Attach reservation event listeners
+        document.querySelectorAll('.reserve-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const bookId = parseInt(btn.getAttribute('data-id'));
+                reserveBook(bookId);
+            });
+        });
+    }
+
+    function reserveBook(bookId) {
+        const book = books.find(b => b.id === bookId);
+        if (!book || book.available < 1) {
+            showToast("Sorry, no copies available.");
+            return;
+        }
+        // Check if student already has a pending reservation for this book
+        const existing = reservations.find(r => r.bookId === bookId && r.studentId === studentId && r.status === 'pending');
+        if (existing) {
+            showToast("You already have a pending reservation for this book.");
+            return;
+        }
+        // Generate unique code
+        const code = Math.floor(100000 + Math.random() * 900000).toString();
+        // Decrease available copies
+        book.available--;
+        const newReservation = {
+            id: Date.now(),
+            bookId: book.id,
+            bookTitle: book.title,
+            studentId: studentId,
+            code: code,
+            status: 'pending',
+            reservedAt: new Date().toISOString(),
+            expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString()
+        };
+        reservations.push(newReservation);
+        saveAll();
+        renderBooks();
+        renderReservations();
+        showToast(`Reserved! Your pickup code: ${code}. Show this at the library counter.`);
+    }
+
+    function renderReservations() {
+        const myReservations = reservations.filter(r => r.studentId === studentId);
+        const container = document.getElementById('reservationsList');
+        if (myReservations.length === 0) {
+            container.innerHTML = '<div>No reservations yet.</div>';
+            return;
+        }
+        container.innerHTML = myReservations.map(r => `
+            <div class="reservation-item">
+                <strong>${escapeHtml(r.bookTitle)}</strong><br>
+                Code: <strong>${r.code}</strong><br>
+                Status: ${r.status === 'pending' ? '⏳ Pending (expires ' + new Date(r.expiresAt).toLocaleDateString() + ')' : '✅ Completed'}<br>
+                ${r.status === 'pending' ? `<button class="btn-primary" style="background:#e05a5a; padding:4px 8px; margin-top:4px;" onclick="cancelReservation(${r.id})">Cancel</button>` : ''}
+            </div>
+        `).join('');
+    }
+
+    function cancelReservation(resId) {
+        const reservation = reservations.find(r => r.id === resId);
+        if (reservation && reservation.status === 'pending') {
+            // Return book copy
+            const book = books.find(b => b.id === reservation.bookId);
+            if (book) book.available++;
+            reservations = reservations.filter(r => r.id !== resId);
+            saveAll();
+            renderBooks();
+            renderReservations();
+            showToast("Reservation cancelled.");
+        }
+    }
+    window.cancelReservation = cancelReservation;
+
+    // Chat functionality
+    function loadChat() {
+        const studentMessages = messages.filter(m => m.studentId === studentId);
+        const chatContainer = document.getElementById('chatMessages');
+        if (studentMessages.length === 0) {
+            chatContainer.innerHTML = '<div>No messages yet. Ask the librarian something!</div>';
+            return;
+        }
+        chatContainer.innerHTML = studentMessages.map(m => `
+            <div class="chat-message ${m.sender === 'student' ? 'student' : 'librarian'}">
+                <div class="chat-bubble">
+                    <strong>${m.sender === 'student' ? 'You' : 'Librarian'}:</strong> ${escapeHtml(m.text)}<br>
+                    <small style="font-size:0.65rem;">${new Date(m.timestamp).toLocaleString()}</small>
+                </div>
+            </div>
+        `).join('');
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+        messages.push({
+            id: Date.now(),
+            studentId: studentId,
+            sender: 'student',
+            text: text,
+            timestamp: Date.now()
+        });
+        saveAll();
+        input.value = '';
+        loadChat();
+        showToast("Message sent to librarian.");
+    }
+
+    document.getElementById('sendChatBtn').addEventListener('click', sendMessage);
+    document.getElementById('chatInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+
+    // Filters
+    function applyFilters() {
+        renderBooks();
+    }
+    document.getElementById('searchBooks').addEventListener('input', applyFilters);
+    document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        document.getElementById('searchBooks').value = '';
+        document.getElementById('categoryFilter').value = 'all';
+        applyFilters();
+    });
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;'); }
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+    document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Initial render
+    renderBooks();
+    renderReservations();
+    loadChat();
+</script>
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Code of Conduct | Ethics & Discipline Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-white);
+            color: var(--mcs-navy);
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .rule-section, body.dark .penalty-box, body.dark .search-container {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 48px;
+            width: auto;
+            border-radius: 12px;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0A192F, #F5B042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--mcs-navy);
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: var(--mcs-gold); }
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--mcs-navy);
+        }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links { position: fixed; top: 75px; left: -100%; width: 80%; height: calc(100vh - 75px); background: var(--mcs-white); flex-direction: column; align-items: flex-start; padding: 2rem; transition: 0.3s; z-index: 999; gap: 1.5rem; }
+            .nav-links.open { left: 0; }
+            .menu-icon { display: block; }
+        }
+
+        /* Hero */
+        .hero-conduct {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            padding: 3rem 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        /* Search & actions */
+        .search-container {
+            background: var(--mcs-white);
+            border-radius: 60px;
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .search-container i {
+            color: var(--mcs-gold);
+            font-size: 1.2rem;
+        }
+        .search-container input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 14px 0;
+            font-size: 1rem;
+            outline: none;
+            color: var(--mcs-navy);
+        }
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .action-btn {
+            background: var(--mcs-light-bg);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--mcs-navy);
+        }
+        .action-btn.primary {
+            background: var(--mcs-gold);
+            color: #0A192F;
+        }
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Rule cards */
+        .rules-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+        .rule-section {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            border-left: 6px solid var(--mcs-gold);
+        }
+        .rule-header {
+            padding: 1.5rem 2rem;
+            background: rgba(245,176,66,0.05);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+        }
+        .rule-header h3 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+        }
+        .toggle-icon {
+            transition: transform 0.3s;
+        }
+        .rule-section.collapsed .toggle-icon {
+            transform: rotate(-90deg);
+        }
+        .rule-content {
+            padding: 0 2rem 2rem 2rem;
+            transition: 0.3s;
+        }
+        .rule-section.collapsed .rule-content {
+            display: none;
+        }
+        .rule-list {
+            list-style: none;
+            padding: 0;
+        }
+        .rule-list li {
+            margin-bottom: 14px;
+            padding-left: 28px;
+            position: relative;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .rule-list li::before {
+            content: '◈';
+            position: absolute;
+            left: 0;
+            color: var(--mcs-emerald);
+            font-weight: bold;
+        }
+        .penalty-box {
+            background: rgba(245,176,66,0.1);
+            border-left: 4px solid var(--mcs-gold);
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        .badge {
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-left: 12px;
+        }
+
+        /* Accessibility toolbar */
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        .accessibility-toolbar button {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* Print styles for PDF export */
+        @media print {
+            body.dark, body {
+                background: white !important;
+                color: black !important;
+            }
+            nav, .accessibility-toolbar, .action-buttons, .search-container, .dark-toggle, .menu-icon, .toggle-icon {
+                display: none !important;
+            }
+            .rule-section {
+                break-inside: avoid;
+                border-left: 3px solid #2C7A4D;
+            }
+            .rule-content {
+                display: block !important;
+            }
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+            .hero-conduct {
+                background: #2C7A4D;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.6s;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            background: var(--mcs-light-bg);
+            border-radius: 28px;
+        }
+        .back-to-top {
+            position: fixed;
+            bottom: 90px;
+            right: 25px;
+            background: var(--mcs-gold);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+            color: #0A192F;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="photo/Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">MEKI CATHOLIC SCHOOL</span>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="calendar.html">EVENTS</a>
+        <a href="admin login.html">ADMIN</a>
+        <a href="resultsx.html">RESULTS</a>
+        <a href="news.html">NEWS</a>
+        <a href="conduct.html">RULES</a>
+        <a href="Principal.html" style="background:#F5B04220; padding:6px 16px; border-radius:30px;">PRINCIPAL</a>
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<section class="hero-conduct reveal">
+    <div class="container">
+        <h1 style="font-family: 'Playfair Display'; font-size: 2.8rem;"><i class="fas fa-gavel"></i> Code of Conduct</h1>
+        <p>Integrity • Respect • Discipline • Excellence</p>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Search & Actions -->
+    <div class="search-container reveal">
+        <i class="fas fa-search"></i>
+        <input type="text" id="ruleSearch" placeholder="Search rules by keyword (e.g., uniform, phone, attendance)..." autocomplete="off">
+    </div>
+    <div class="action-buttons reveal">
+        <button id="expandAllBtn" class="action-btn"><i class="fas fa-plus-circle"></i> Expand All</button>
+        <button id="collapseAllBtn" class="action-btn"><i class="fas fa-minus-circle"></i> Collapse All</button>
+        <button id="downloadPDFBtn" class="action-btn primary"><i class="fas fa-file-pdf"></i> Export as PDF</button>
+    </div>
+
+    <!-- dynamic rules grid -->
+    <div id="rulesContainer" class="rules-grid reveal"></div>
+</div>
+
+<div id="backToTop" class="back-to-top" style="display: none;"><i class="fas fa-arrow-up"></i></div>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Meki Catholic School – Discipline Committee | <i class="fas fa-handshake"></i> Forming Minds, Touching Hearts</p>
+    </div>
+</footer>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont" aria-label="Increase text"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont" aria-label="Decrease text"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast" aria-label="High contrast"><i class="fas fa-adjust"></i> Contrast</button>
+</div>
+
+<script>
+    // ---------- RULES DATA (enhanced with rich content) ----------
+    const rulesData = [
+        {
+            title: "👕 Uniform & Appearance",
+            icon: "fa-shirt",
+            items: [
+                "Full school uniform must be worn at all times while on campus and during official school events.",
+                "Shirts must be neatly tucked in; sweaters and blazers must be clean, ironed, and in good repair.",
+                "Hair must be kept neat, natural in color, and maintained according to school hygiene standards (no extreme styles).",
+                "Jewelry is limited to a simple wristwatch; excessive accessories, large earrings, or visible piercings (except earrings for girls) are not permitted.",
+                "Nail polish and makeup should be minimal and professional. Long nails are discouraged for hygiene."
+            ],
+            penalties: "First offense: warning and parent notification. Repeated violations: written reflection and community service."
+        },
+        {
+            title: "🔔 Discipline & Attendance",
+            icon: "fa-clock",
+            items: [
+                "Punctuality is mandatory. Students must be inside the main gate before the 8:00 AM bell.",
+                "Respectful behavior toward teachers, staff, and fellow students is a non-negotiable requirement.",
+                "Vandalism or misuse of school property (including the G+2 Academic Block facilities) is strictly forbidden.",
+                "Bullying, fighting, or any form of harassment leads to immediate disciplinary review.",
+                "Leaving campus during school hours without permission is considered a serious violation."
+            ],
+            penalties: "Three unexcused absences or late arrivals will result in a mandatory parent-teacher conference and detention. Vandalism incurs financial restitution."
+        },
+        {
+            title: "📱 Mobile Phone & Electronics",
+            icon: "fa-mobile-alt",
+            items: [
+                "Mobile phones are strictly prohibited during instructional hours (8:00 AM - 3:30 PM).",
+                "If brought for emergency purposes, phones must be switched off and stored in designated lockers or the administrative office.",
+                "Unauthorized use of devices (including smartwatches) in classrooms will result in immediate confiscation.",
+                "Laptops or tablets are only allowed for academic purposes with teacher permission.",
+                "Recording or photographing others without consent is a violation of privacy and may lead to severe consequences."
+            ],
+            penalties: "Confiscated phones will only be returned to a parent or legal guardian at the end of the school week. Repeat offenses require a formal conduct contract."
+        },
+        {
+            title: "📚 Academic Integrity",
+            icon: "fa-book",
+            items: [
+                "Plagiarism, cheating, or unauthorized collaboration on assignments is strictly prohibited.",
+                "Students must submit original work and properly cite any external sources.",
+                "Sharing exam content or hacking into grade systems leads to immediate suspension and possible expulsion.",
+                "Regular class participation and completion of homework are essential; teachers track progress weekly."
+            ],
+            penalties: "Zero on assignment for first offense; parental meeting and academic probation for second offense."
+        },
+        {
+            title: "🏫 Campus Safety & Respect",
+            icon: "fa-shield-alt",
+            items: [
+                "Running in corridors, shouting, or any disruptive behavior is prohibited.",
+                "Littering, eating in classrooms (except water), and damaging furniture are subject to fines and cleaning duty.",
+                "Students must respect club property, library silence, and laboratory safety protocols.",
+                "Any form of discrimination based on ethnicity, religion, or gender contravenes our Catholic values."
+            ],
+            penalties: "Behavioral reflection essays, community service, or suspension depending on severity."
+        }
+    ];
+
+    let currentSearchTerm = "";
+    let allSectionsExpanded = true;
+
+    function renderRules() {
+        const container = document.getElementById('rulesContainer');
+        let filtered = rulesData;
+        if (currentSearchTerm.trim() !== "") {
+            const term = currentSearchTerm.toLowerCase();
+            filtered = rulesData.filter(rule => {
+                const titleMatch = rule.title.toLowerCase().includes(term);
+                const itemsMatch = rule.items.some(item => item.toLowerCase().includes(term));
+                const penaltyMatch = rule.penalties.toLowerCase().includes(term);
+                return titleMatch || itemsMatch || penaltyMatch;
+            });
+        }
+        if (filtered.length === 0) {
+            container.innerHTML = `<div class="no-results"><i class="fas fa-search-minus" style="font-size:2rem;"></i><p>No rules match "${escapeHtml(currentSearchTerm)}". Please try another keyword.</p></div>`;
+            return;
+        }
+        container.innerHTML = filtered.map((rule, idx) => `
+            <div class="rule-section ${allSectionsExpanded ? '' : 'collapsed'}" data-idx="${idx}">
+                <div class="rule-header" onclick="toggleSection(this.parentElement)">
+                    <h3><i class="fas ${rule.icon || 'fa-balance-scale'}"></i> ${rule.title}</h3>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="rule-content">
+                    <ul class="rule-list">
+                        ${rule.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+                    </ul>
+                    <div class="penalty-box">
+                        <strong><i class="fas fa-exclamation-triangle"></i> Disciplinary Consequence:</strong> ${escapeHtml(rule.penalties)}
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    window.toggleSection = (sectionEl) => {
+        sectionEl.classList.toggle('collapsed');
+    };
+
+    function toggleAll(expand) {
+        allSectionsExpanded = expand;
+        document.querySelectorAll('.rule-section').forEach(section => {
+            if (expand) section.classList.remove('collapsed');
+            else section.classList.add('collapsed');
+        });
+    }
+
+    // PDF export via print
+    function exportAsPDF() {
+        // Save current view state to print with expanded rules
+        const wasCollapsed = !allSectionsExpanded;
+        if (wasCollapsed) toggleAll(true);
+        // small delay to ensure DOM reflects expand
+        setTimeout(() => {
+            window.print();
+            // optional restore after print prompt
+            setTimeout(() => {
+                if (wasCollapsed) toggleAll(false);
+            }, 500);
+        }, 100);
+    }
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    // search debounce
+    const searchInput = document.getElementById('ruleSearch');
+    searchInput.addEventListener('input', (e) => {
+        currentSearchTerm = e.target.value;
+        renderRules();
+    });
+
+    document.getElementById('expandAllBtn').addEventListener('click', () => toggleAll(true));
+    document.getElementById('collapseAllBtn').addEventListener('click', () => toggleAll(false));
+    document.getElementById('downloadPDFBtn').addEventListener('click', exportAsPDF);
+
+    // dark mode
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    // accessibility font & contrast
+    let currentFont = 100;
+    document.getElementById('increaseFont')?.addEventListener('click', () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } });
+    document.getElementById('decreaseFont')?.addEventListener('click', () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } });
+    document.getElementById('highContrast')?.addEventListener('click', () => {
+        document.body.style.filter = document.body.style.filter === 'contrast(1.5)' ? 'none' : 'contrast(1.5)';
+    });
+
+    // mobile menu
+    document.getElementById('menuToggle')?.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // back to top
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) backBtn.style.display = 'flex';
+        else backBtn.style.display = 'none';
+    });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.15 });
+    reveals.forEach(r => observer.observe(r));
+
+    // initial render
+    renderRules();
+</script>
+</body>
+</html>

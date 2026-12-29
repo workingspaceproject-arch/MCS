@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Student Portal | Meki Catholic School</title>
+
+    <meta name="description" content="Secure student portal for Meki Catholic School. View your academic transcript, download reports, and track your progress.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0A192F">
+    <link rel="canonical" href="https://mcsmeki.edu.et/results.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230A192F'/%3E%3Ctext x='50' y='68' font-size='52' font-family='serif' font-weight='900' text-anchor='middle' fill='%23F5B042'%3EM%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-border: rgba(0,0,0,0.08);
+            --mcs-red: #e05a5a;
+            --mcs-blue: #3b82f6;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(10,25,47,0.18);
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            line-height: 1.5;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            --mcs-border: rgba(255,255,255,0.08);
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+
+        body.high-contrast {
+            --mcs-navy: #FFFFFF;
+            --mcs-white: #000000;
+            --mcs-light-bg: #0A0A0A;
+            --mcs-gray: #E2E8F0;
+            --mcs-gold: #FFD700;
+            --mcs-emerald: #00E676;
+            --mcs-border: rgba(255,215,0,0.4);
+            --mcs-red: #FF5252;
+            background: #000;
+            color: #fff;
+        }
+
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+        .skip-link {
+            position: absolute; left: -9999px; top: 0; z-index: 9999;
+            background: var(--mcs-gold); color: #0A192F;
+            padding: 12px 24px; font-weight: 700; border-radius: 0 0 12px 0;
+        }
+        .skip-link:focus { left: 0; }
+        :focus-visible { outline: 3px solid var(--mcs-gold); outline-offset: 3px; border-radius: 4px; }
+
+        /* ===================== LOGIN VIEW ===================== */
+        .login-view {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(245,176,66,0.08), transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(44,122,77,0.08), transparent 45%),
+                var(--mcs-light-bg);
+        }
+
+        .login-card {
+            max-width: 440px;
+            width: 100%;
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 28px;
+            padding: 2.5rem 2rem 2rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--mcs-gold), var(--mcs-emerald));
+        }
+
+        .login-logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .login-logo img {
+            height: 64px; width: 64px;
+            border-radius: 16px;
+            object-fit: cover;
+            background: rgba(245,176,66,0.12);
+            padding: 6px;
+        }
+
+        .login-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.3px;
+        }
+        .login-sub {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--mcs-gray);
+            margin-bottom: 1.6rem;
+        }
+
+        .field { margin-bottom: 1rem; }
+        .field label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--mcs-gray);
+            margin-bottom: 6px;
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+        }
+        .field input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--mcs-border);
+            border-radius: 40px;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            font-family: inherit;
+            font-size: 0.92rem;
+            transition: var(--transition);
+        }
+        .field input:focus {
+            outline: none;
+            border-color: var(--mcs-gold);
+            box-shadow: 0 0 0 3px rgba(245,176,66,0.18);
+            background: var(--mcs-white);
+        }
+        .field input.error { border-color: var(--mcs-red); }
+        .field-hint {
+            font-size: 0.72rem;
+            color: var(--mcs-gray);
+            margin-top: 5px;
+            opacity: 0.85;
+        }
+
+        .login-error {
+            background: rgba(224,90,90,0.1);
+            border: 1px solid rgba(224,90,90,0.3);
+            border-left: 3px solid var(--mcs-red);
+            color: var(--mcs-red);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: none;
+            animation: shake 0.35s ease;
+        }
+        .login-error.show { display: block; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 40px;
+            border: none;
+            background: linear-gradient(135deg, var(--mcs-emerald), #1e5a3a);
+            color: #fff;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(44,122,77,0.28);
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(44,122,77,0.35);
+        }
+        .btn-login:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .demo-hint {
+            margin-top: 1.2rem;
+            padding: 10px 14px;
+            background: rgba(245,176,66,0.08);
+            border: 1px dashed rgba(245,176,66,0.4);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            color: var(--mcs-gray);
+            text-align: center;
+        }
+        .demo-hint code {
+            background: var(--mcs-white);
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-weight: 700;
+            color: var(--mcs-gold);
+            font-family: 'Courier New', monospace;
+        }
+
+        .login-help {
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--mcs-gray);
+            margin-top: 1.4rem;
+        }
+        .login-help a {
+            color: var(--mcs-emerald);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .login-help a:hover { text-decoration: underline; }
+
+        /* ===================== DASHBOARD VIEW ===================== */
+        .dashboard-view {
+            padding: 2rem 0 3rem;
+        }
+        .dashboard-view[hidden] { display: none; }
+
+        .student-header {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 24px;
+            padding: 1.4rem 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+        }
+        .student-identity {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .avatar {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--mcs-gold), #E6A017);
+            color: #0A192F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(245,176,66,0.3);
+        }
+        .student-identity h1 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 2px;
+            letter-spacing: -0.3px;
+        }
+        .student-meta {
+            font-size: 0.8rem;
+            color: var(--mcs-gray);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .student-meta span { display: inline-flex; align-items: center; gap: 5px; }
+        .student-meta i { color: var(--mcs-gold); font-size: 0.75rem; }
+
+        .btn-ghost {
+            background: var(--mcs-light-bg);
+            border: 1px solid var(--mcs-border);
+            color: var(--mcs-navy);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: var(--transition);
+        }
+        .btn-ghost:hover { border-color: var(--mcs-gold); color: var(--mcs-gold); }
+        .btn-ghost.btn-sm { padding: 6px 12px; font-size: 0.74rem; }
+
+        .logout-btn {
+            background: rgba(224,90,90,0.08);
+            border: 1px solid rgba(224,90,90,0.25);
+            color: var(--mcs-red);
+        }
+        .logout-btn:hover {
+            background: rgba(224,90,90,0.15);
+            border-color: var(--mcs-red);
+            color: var(--mcs-red);
+        }
+
+        /* Stat grid */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .stat-grid { grid-template-columns: 1fr; } }
+
+        .stat-card {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 20px;
+            padding: 1.2rem 1.3rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            border-color: rgba(245,176,66,0.4);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .stat-icon {
+            width: 36px; height: 36px;
+            border-radius: 12px;
+            background: rgba(245,176,66,0.12);
+            color: var(--mcs-gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            margin-bottom: 0.7rem;
+        }
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.5px;
+            font-variant-numeric: tabular-nums;
+        }
+        .stat-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--mcs-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-top: 5px;
+        }
+        .stat-bar {
+            margin-top: 10px;
+            height: 5px;
+            background: var(--mcs-light-bg);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .stat-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--mcs-gold), var(--mcs-emerald));
+            border-radius: 10px;
+            transition: width 0.8s ease;
+        }
+
+        /* Content grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 1.5rem;
+        }
+        @media (max-width: 900px) { .content-grid { grid-template-columns: 1fr; } }
+
+        .transcript-card {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 24px;
+            padding: 1.5rem 1.6rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+        .card-header h2 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-header h2 i { color: var(--mcs-gold); }
+
+        .export-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+
+        .table-wrap { overflow-x: auto; margin: 0 -8px; }
+        .transcript-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 560px;
+        }
+        .transcript-table thead th {
+            text-align: left;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--mcs-gray);
+            padding: 10px 12px;
+            border-bottom: 2px solid var(--mcs-border);
+            background: var(--mcs-light-bg);
+        }
+        .transcript-table thead th:first-child { border-radius: 10px 0 0 10px; }
+        .transcript-table thead th:last-child { border-radius: 0 10px 10px 0; }
+        .transcript-table tbody td {
+            padding: 13px 12px;
+            font-size: 0.85rem;
+            border-bottom: 1px solid var(--mcs-border);
+        }
+        .transcript-table tbody tr:hover { background: var(--mcs-light-bg); }
+        .transcript-table tbody tr:last-child td { border-bottom: none; }
+
+        .subject-name { font-weight: 700; }
+        .score-cell { font-weight: 800; font-variant-numeric: tabular-nums; }
+        .gpa-cell { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--mcs-gray); }
+        .remark-cell { color: var(--mcs-gray); font-size: 0.8rem; }
+
+        .grade-pill {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+        .grade-a { background: rgba(16,185,129,0.15); color: #10b981; }
+        .grade-b { background: rgba(245,158,11,0.15); color: #d97706; }
+        .grade-c { background: rgba(245,176,66,0.2); color: #b45309; }
+        .grade-d { background: rgba(224,90,90,0.15); color: var(--mcs-red); }
+
+        .transcript-table tfoot td {
+            padding: 12px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            border-top: 2px solid var(--mcs-border);
+            background: var(--mcs-light-bg);
+        }
+        .transcript-table tfoot td:first-child { border-radius: 0 0 0 10px; }
+        .transcript-table tfoot td:last-child { border-radius: 0 0 10px 0; }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--mcs-gray);
+        }
+        .empty-state i { font-size: 2rem; opacity: 0.4; margin-bottom: 0.8rem; display: block; }
+        .empty-state p { font-size: 0.88rem; }
+
+        /* Sidebar */
+        .sidebar { display: flex; flex-direction: column; gap: 1rem; }
+        .sidebar-card {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 20px;
+            padding: 1.2rem 1.3rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .sidebar-card h3 {
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--mcs-gray);
+            margin-bottom: 0.8rem;
+        }
+        .quick-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--mcs-navy);
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .quick-link:hover {
+            background: var(--mcs-light-bg);
+            color: var(--mcs-gold);
+        }
+        .quick-link i {
+            font-size: 0.7rem;
+            opacity: 0.5;
+            transition: transform 0.2s;
+        }
+        .quick-link:hover i { transform: translateX(3px); opacity: 1; }
+
+        .contact-line {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.8rem;
+            color: var(--mcs-gray);
+            padding: 5px 0;
+        }
+        .contact-line i { color: var(--mcs-gold); width: 16px; text-align: center; }
+        .contact-line a { color: var(--mcs-gray); text-decoration: none; }
+        .contact-line a:hover { color: var(--mcs-gold); }
+
+        .demo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245,176,66,0.12);
+            border: 1px solid rgba(245,176,66,0.35);
+            color: var(--mcs-gold);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .demo-badge[hidden] { display: none; }
+
+        /* Print */
+        @media print {
+            #mcs-header, #mcs-footer, #mcs-a11y-toolbar, #mcs-toast,
+            .no-print, .export-buttons, .sidebar, .logout-btn, .demo-badge {
+                display: none !important;
+            }
+            body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+            .dashboard-view { padding: 0 !important; }
+            .transcript-card, .student-header, .stat-card {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+            }
+            .stat-grid { grid-template-columns: repeat(4, 1fr) !important; }
+            .content-grid { grid-template-columns: 1fr !important; }
+            .transcript-table { min-width: 0 !important; }
+            .transcript-table tbody tr { page-break-inside: avoid; }
+            a { color: inherit !important; text-decoration: none !important; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .login-card { padding: 2rem 1.4rem 1.5rem; }
+            .student-header { padding: 1.1rem 1.2rem; }
+            .transcript-card { padding: 1.2rem 1rem; }
+            .student-identity h1 { font-size: 1.15rem; }
+            .stat-value { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+<header id="mcs-header"></header>
+
+<main id="main">
+
+    <!-- ===================== LOGIN VIEW ===================== -->
+    <section id="loginView" class="login-view" aria-labelledby="loginTitle">
+        <div class="login-card">
+            <div class="login-logo">
+                <img src="photo/Logo.jpg" alt="Meki Catholic School crest"
+                     onerror="this.onerror=null;this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+            </div>
+            <h1 class="login-title" id="loginTitle">Student Portal</h1>
+            <p class="login-sub">Sign in to view your academic records</p>
+
+            <form id="loginForm" novalidate>
+                <div class="field">
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" name="studentId"
+                           placeholder="e.g., MCS-G9-0001"
+                           autocomplete="username"
+                           autocapitalize="characters"
+                           spellcheck="false"
+                           required
+                           aria-describedby="studentIdHint">
+                    <p id="studentIdHint" class="field-hint">Found on your school ID card or admission letter.</p>
+                </div>
+
+                <div class="field">
+                    <label for="securityKey">Security Key</label>
+                    <input type="password" id="securityKey" name="securityKey"
+                           placeholder="Last 4 digits of parent's phone"
+                           autocomplete="current-password"
+                           inputmode="numeric"
+                           maxlength="4"
+                           required
+                           aria-describedby="securityKeyHint">
+                    <p id="securityKeyHint" class="field-hint">The last 4 digits of the parent/guardian phone number on file.</p>
+                </div>
+
+                <div class="login-error" id="loginError" role="alert" aria-live="assertive"></div>
+
+                <button type="submit" class="btn-login" id="loginBtn">
+                    <i class="fas fa-lock-open" aria-hidden="true"></i>
+                    <span>Access Portal</span>
+                </button>
+            </form>
+
+            <div class="demo-hint" id="demoHint" hidden>
+                <i class="fas fa-flask" aria-hidden="true"></i>
+                Demo mode — try <code>MCS-G9-0001</code> / <code>3344</code>
+            </div>
+
+            <p class="login-help">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                Need help? <a href="admissions.html#contact">Contact the registrar</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- ===================== DASHBOARD VIEW ===================== -->
+    <section id="dashboardView" class="dashboard-view" hidden aria-labelledby="dashboardTitle">
+        <div class="container">
+
+            <div class="demo-badge" id="demoBadge" hidden>
+                <i class="fas fa-flask" aria-hidden="true"></i>
+                Demo data — connect a data source to see real records.
+            </div>
+
+            <div class="student-header">
+                <div class="student-identity">
+                    <div class="avatar" id="avatarInitials" aria-hidden="true">ST</div>
+                    <div>
+                        <h1 id="studentName">—</h1>
+                        <div class="student-meta" id="studentMeta">
+                            <span><i class="fas fa-id-card" aria-hidden="true"></i> <span id="metaId">—</span></span>
+                            <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> <span id="metaGrade">—</span></span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="btn-ghost logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+
+            <div class="stat-grid" id="statGrid" aria-label="Academic summary">
+                <!-- Stat cards injected by JS -->
+            </div>
+
+            <div class="content-grid">
+                <div class="transcript-card">
+                    <div class="card-header">
+                        <h2 id="dashboardTitle"><i class="fas fa-file-alt" aria-hidden="true"></i> Academic Transcript</h2>
+                        <div class="export-buttons no-print">
+                            <button type="button" class="btn-ghost btn-sm" id="exportCSVBtn">
+                                <i class="fas fa-file-csv" aria-hidden="true"></i> CSV
+                            </button>
+                            <button type="button" class="btn-ghost btn-sm" id="exportPDFBtn">
+                                <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+                            </button>
+                            <button type="button" class="btn-ghost btn-sm" id="printBtn">
+                                <i class="fas fa-print" aria-hidden="true"></i> Print
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap" id="transcriptWrap">
+                        <table class="transcript-table" id="transcriptTable">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Subject</th>
+                                    <th scope="col">Score</th>
+                                    <th scope="col">Grade</th>
+                                    <th scope="col">GPA</th>
+                                    <th scope="col">Remark</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transcriptBody"></tbody>
+                            <tfoot id="transcriptFoot"></tfoot>
+                        </table>
+                    </div>
+
+                    <div class="empty-state" id="transcriptEmpty" hidden>
+                        <i class="fas fa-inbox" aria-hidden="true"></i>
+                        <p>No grades recorded for this student yet.</p>
+                    </div>
+                </div>
+
+                <aside class="sidebar">
+                    <div class="sidebar-card">
+                        <h3>Quick Links</h3>
+                        <a href="index.html" class="quick-link">
+                            <span>Main Website</span>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="admissions.html" class="quick-link">
+                            <span>Admissions</span>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="calendar.html" class="quick-link">
+                            <span>Academic Calendar</span>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="news.html" class="quick-link">
+                            <span>News &amp; Events</span>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Need Help?</h3>
+                        <div id="contactLinks"></div>
+                    </div>
+                </aside>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer id="mcs-footer"></footer>
+
+<script src="app.js"></script>
+<script>
+/* ============================================================
+   MCS STUDENT PORTAL — results.html
+   Depends on: app.js (MCS namespace)
+   Data source: mcs_master_students + mcs_master_grades
+                (with mcs:students / mcs:grades fallback)
+   ============================================================ */
+(function () {
+    'use strict';
+
+    /* ---------- CONSTANTS ---------- */
+    const STORAGE = {
+        studentsNew: 'mcs:students',
+        studentsOld: 'mcs_master_students',
+        gradesNew: 'mcs:grades',
+        gradesOld: 'mcs_master_grades',
+        session: 'mcs:student:session'
+    };
+    const SESSION_TTL_MS = 30 * 60 * 1000; // 30 minutes
+
+    /* ---------- DEMO FALLBACK ---------- */
+    const DEMO_STUDENTS = [
+        { id: 'MCS-G9-0001', name: 'Abebe Kebede', grade: '9', stream: null, parentPhone: '+251911223344', cumulativeGPA: 3.4, averagePercentage: 85.5 },
+        { id: 'MCS-11N-0001', name: 'Sara Mohammed', grade: '11', stream: 'Natural', parentPhone: '+251922334455', cumulativeGPA: 3.9, averagePercentage: 92.0 }
+    ];
+    const DEMO_GRADES = {
+        'MCS-G9-0001-Mathematics':      { score: 88, letter: 'A',  gpa: 3.7, remark: 'Excellent' },
+        'MCS-G9-0001-English':          { score: 82, letter: 'B+', gpa: 3.3, remark: 'Good' },
+        'MCS-G9-0001-General Science':  { score: 85, letter: 'A',  gpa: 3.7, remark: 'Excellent' },
+        'MCS-G9-0001-History':          { score: 79, letter: 'B',  gpa: 3.0, remark: 'Satisfactory' },
+        'MCS-G9-0001-Geography':        { score: 81, letter: 'B+', gpa: 3.3, remark: 'Good' },
+        'MCS-G9-0001-Civics':           { score: 90, letter: 'A',  gpa: 4.0, remark: 'Outstanding' },
+        'MCS-11N-0001-Mathematics':     { score: 95, letter: 'A+', gpa: 4.0, remark: 'Outstanding' },
+        'MCS-11N-0001-Physics':         { score: 90, letter: 'A+', gpa: 4.0, remark: 'Excellent' },
+        'MCS-11N-0001-Chemistry':       { score: 88, letter: 'A',  gpa: 3.7, remark: 'Excellent' },
+        'MCS-11N-0001-English':         { score: 92, letter: 'A',  gpa: 4.0, remark: 'Outstanding' }
+    };
+
+    /* ---------- STATE ---------- */
+    let students = [];
+    let grades = {};
+    let currentStudent = null;
+    let isDemo = false;
+
+    const $ = MCS.$;
+    const $$ = MCS.$$;
+    const esc = MCS.escapeHTML;
+    const toast = MCS.toast;
+    const store = MCS.store;
+
+    /* ============================================================
+       DATA LOADING
+       ============================================================ */
+    function readJSON(key) {
+        try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : null;
+        } catch { return null; }
+    }
+
+    function loadMasterData() {
+        // Students: new convention first, then old
+        let studentsArr = readJSON(STORAGE.studentsNew);
+        if (!studentsArr) studentsArr = readJSON(STORAGE.studentsOld);
+
+        // Grades: same
+        let gradesObj = readJSON(STORAGE.gradesNew);
+        if (!gradesObj) gradesObj = readJSON(STORAGE.gradesOld);
+
+        if (Array.isArray(studentsArr) && studentsArr.length && gradesObj && typeof gradesObj === 'object') {
+            students = studentsArr;
+            grades = gradesObj;
+            isDemo = false;
+            return;
+        }
+
+        // Fallback to demo
+        students = DEMO_STUDENTS;
+        grades = DEMO_GRADES;
+        isDemo = true;
+    }
+
+    /* ============================================================
+       SESSION
+       ============================================================ */
+    function getSession() {
+        try {
+            const raw = localStorage.getItem(STORAGE.session);
+            if (!raw) return null;
+            const s = JSON.parse(raw);
+            if (!s.studentId || !s.expiresAt || s.expiresAt < Date.now()) {
+                localStorage.removeItem(STORAGE.session);
+                return null;
+            }
+            return s;
+        } catch { return null; }
+    }
+
+    function saveSession(student) {
+        try {
+            localStorage.setItem(STORAGE.session, JSON.stringify({
+                studentId: student.id,
+                expiresAt: Date.now() + SESSION_TTL_MS
+            }));
+        } catch (e) { console.warn('Session save failed:', e); }
+    }
+
+    function extendSession() {
+        const s = getSession();
+        if (!s) return;
+        s.expiresAt = Date.now() + SESSION_TTL_MS;
+        try { localStorage.setItem(STORAGE.session, JSON.stringify(s)); } catch {}
+    }
+
+    function clearSession() {
+        try { localStorage.removeItem(STORAGE.session); } catch {}
+    }
+
+    /* ============================================================
+       LOGIN
+       ============================================================ */
+    function getSecurityKeyFromPhone(phone) {
+        return String(phone || '').replace(/\D/g, '').slice(-4);
+    }
+
+    function showLoginError(msg) {
+        const err = $('#loginError');
+        err.textContent = msg;
+        err.classList.add('show');
+        // re-trigger shake animation
+        err.style.animation = 'none';
+        void err.offsetWidth;
+        err.style.animation = '';
+    }
+
+    function clearLoginError() {
+        $('#loginError').classList.remove('show');
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        clearLoginError();
+
+        const id = $('#studentId').value.trim();
+        const key = $('#securityKey').value.trim();
+
+        if (!id || !key) {
+            showLoginError('Please enter both your Student ID and Security Key.');
+            return;
+        }
+        if (!/^\d{4}$/.test(key)) {
+            showLoginError('The security key must be exactly 4 digits.');
+            return;
+        }
+
+        const student = students.find(s => s.id === id);
+        if (!student) {
+            showLoginError('No student found with that ID. Please check and try again.');
+            return;
+        }
+
+        const expected = getSecurityKeyFromPhone(student.parentPhone);
+        if (key !== expected) {
+            showLoginError('Invalid security key. Please check the last 4 digits of the parent phone on file.');
+            return;
+        }
+
+        // Success
+        currentStudent = student;
+        saveSession(student);
+        showDashboard();
+        toast(`Welcome back, ${student.name.split(' ')[0]}`);
+    }
+
+    function handleLogout() {
+        clearSession();
+        currentStudent = null;
+        showLogin();
+        toast('Signed out');
+    }
+
+    /* ============================================================
+       VIEW SWITCHING
+       ============================================================ */
+    function showLogin() {
+        $('#loginView').hidden = false;
+        $('#dashboardView').hidden = true;
+        $('#demoHint').hidden = !isDemo;
+        // Focus the first field
+        setTimeout(() => $('#studentId')?.focus(), 50);
+    }
+
+    function showDashboard() {
+        $('#loginView').hidden = true;
+        $('#dashboardView').hidden = false;
+        $('#demoBadge').hidden = !isDemo;
+        renderDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ============================================================
+       DASHBOARD RENDERING
+       ============================================================ */
+    function getSubjectsForStudent(student) {
+        const prefix = student.id + '-';
+        const list = [];
+        for (const [key, g] of Object.entries(grades)) {
+            if (key.startsWith(prefix)) {
+                list.push({
+                    subject: key.slice(prefix.length),
+                    score: Number(g.score) || 0,
+                    letter: g.letter || '—',
+                    gpa: Number(g.gpa) || 0,
+                    remark: g.remark || '—'
+                });
+            }
+        }
+        list.sort((a, b) => a.subject.localeCompare(b.subject));
+        return list;
+    }
+
+    function getClassRank(student) {
+        const peers = students.filter(s =>
+            s.grade === student.grade && (s.stream || null) === (student.stream || null)
+        );
+        const sorted = [...peers].sort((a, b) => (b.cumulativeGPA || 0) - (a.cumulativeGPA || 0));
+        const rank = sorted.findIndex(s => s.id === student.id) + 1;
+        return { rank: rank || 1, total: peers.length };
+    }
+
+    function gradeClass(letter) {
+        const l = String(letter || '').toUpperCase();
+        if (l.startsWith('A')) return 'a';
+        if (l.startsWith('B')) return 'b';
+        if (l.startsWith('C')) return 'c';
+        return 'd';
+    }
+
+    function renderDashboard() {
+        const s = currentStudent;
+        const subjects = getSubjectsForStudent(s);
+
+        // Identity
+        $('#studentName').textContent = s.name;
+        $('#metaId').textContent = s.id;
+        $('#metaGrade').textContent = `Grade ${s.grade}${s.stream ? ' · ' + s.stream : ''}`;
+        $('#avatarInitials').textContent = s.name.split(/\s+/).map(n => n[0]).slice(0, 2).join('').toUpperCase();
+
+        // Stats
+        const gpa = Number(s.cumulativeGPA) || average(subjects.map(x => x.gpa));
+        const avg = Number(s.averagePercentage) || average(subjects.map(x => x.score));
+        const rank = getClassRank(s);
+        const subjectCount = subjects.length;
+
+        const gpaBar = Math.min(100, (gpa / 4) * 100);
+        const avgBar = Math.min(100, avg);
+
+        $('#statGrid').innerHTML = `
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-award" aria-hidden="true"></i></div>
+                <div class="stat-value">${gpa.toFixed(2)}</div>
+                <div class="stat-label">Cumulative GPA</div>
+                <div class="stat-bar"><div class="stat-bar-fill" style="width:${gpaBar}%"></div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-trophy" aria-hidden="true"></i></div>
+                <div class="stat-value">${rank.rank}<span style="font-size:0.9rem; font-weight:600; color:var(--mcs-gray);"> / ${rank.total}</span></div>
+                <div class="stat-label">Class Rank</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-percentage" aria-hidden="true"></i></div>
+                <div class="stat-value">${avg.toFixed(1)}<span style="font-size:0.9rem; font-weight:600; color:var(--mcs-gray);">%</span></div>
+                <div class="stat-label">Average Score</div>
+                <div class="stat-bar"><div class="stat-bar-fill" style="width:${avgBar}%"></div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-book" aria-hidden="true"></i></div>
+                <div class="stat-value">${subjectCount}</div>
+                <div class="stat-label">Subjects Enrolled</div>
+            </div>
+        `;
+
+        // Transcript
+        const tbody = $('#transcriptBody');
+        const tfoot = $('#transcriptFoot');
+        const wrap = $('#transcriptWrap');
+        const empty = $('#transcriptEmpty');
+
+        if (!subjects.length) {
+            wrap.hidden = true;
+            empty.hidden = false;
+            tfoot.innerHTML = '';
+        } else {
+            wrap.hidden = false;
+            empty.hidden = true;
+            tbody.innerHTML = subjects.map(sub => `
+                <tr>
+                    <td class="subject-name">${esc(sub.subject)}</td>
+                    <td class="score-cell">${sub.score}%</td>
+                    <td><span class="grade-pill grade-${gradeClass(sub.letter)}">${esc(sub.letter)}</span></td>
+                    <td class="gpa-cell">${sub.gpa.toFixed(2)}</td>
+                    <td class="remark-cell">${esc(sub.remark)}</td>
+                </tr>
+            `).join('');
+            tfoot.innerHTML = `
+                <tr>
+                    <td>Total · ${subjects.length} subjects</td>
+                    <td>${avg.toFixed(1)}%</td>
+                    <td colspan="3">Cumulative GPA: ${gpa.toFixed(2)}</td>
+                </tr>
+            `;
+        }
+
+        // Contact links (from MCS_DATA.school)
+        const school = MCS.MCS_DATA.school || {};
+        const waHref = 'https://wa.me/' + String(school.whatsapp || '').replace(/[^0-9]/g, '');
+        $('#contactLinks').innerHTML = `
+            <div class="contact-line">
+                <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                <a href="tel:${esc(school.phone || '')}">${esc(school.phone || '—')}</a>
+            </div>
+            <div class="contact-line">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <a href="mailto:${esc(school.email || '')}">${esc(school.email || '—')}</a>
+            </div>
+            <div class="contact-line">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer">WhatsApp the office</a>
+            </div>
+            <div class="contact-line">
+                <i class="fas fa-clock" aria-hidden="true"></i>
+                <span>${esc(school.hours || 'Mon–Fri · 08:00–16:30')}</span>
+            </div>
+        `;
+    }
+
+    function average(arr) {
+        if (!arr || !arr.length) return 0;
+        return arr.reduce((s, x) => s + (Number(x) || 0), 0) / arr.length;
+    }
+
+    /* ============================================================
+       EXPORTS
+       ============================================================ */
+    function getExportRows() {
+        return getSubjectsForStudent(currentStudent).map(s => ({
+            Subject: s.subject,
+            Score: s.score + '%',
+            'Letter Grade': s.letter,
+            'GPA Points': s.gpa.toFixed(2),
+            Remark: s.remark
+        }));
+    }
+
+    function exportCSV() {
+        const rows = getExportRows();
+        if (!rows.length) { toast('No grades to export', true); return; }
+
+        const headers = Object.keys(rows[0]);
+        const csv = [headers.join(',')]
+            .concat(rows.map(r => headers.map(h => `"${String(r[h]).replace(/"/g, '""')}"`).join(',')))
+            .join('\n');
+
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${currentStudent.id}_transcript.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        toast('CSV downloaded');
+    }
+
+    function exportPDF() {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+            toast('PDF library not loaded. Check your connection.', true);
+            return;
+        }
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const margin = 15;
+
+        const s = currentStudent;
+        const subjects = getSubjectsForStudent(s);
+        const gpa = Number(s.cumulativeGPA) || average(subjects.map(x => x.gpa));
+        const avg = Number(s.averagePercentage) || average(subjects.map(x => x.score));
+        const rank = getClassRank(s);
+
+        // Header band
+        doc.setFillColor(10, 25, 47);
+        doc.rect(0, 0, pageW, 32, 'F');
+
+        doc.setTextColor(245, 176, 66);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(16);
+        doc.text('MEKI CATHOLIC SCHOOL', margin, 13);
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(9);
+        doc.setFont('helvetica', 'normal');
+        doc.text('Student Academic Transcript', margin, 20);
+        doc.text(`Generated: ${new Date().toLocaleDateString()}`, pageW - margin, 20, { align: 'right' });
+
+        // Student block
+        doc.setTextColor(10, 25, 47);
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'bold');
+        doc.text(s.name, margin, 44);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(100, 116, 139);
+
+        const infoY = 51;
+        doc.text(`Student ID: ${s.id}`, margin, infoY);
+        doc.text(`Grade: ${s.grade}${s.stream ? ' · ' + s.stream : ''}`, margin, infoY + 5);
+        doc.text(`Cumulative GPA: ${gpa.toFixed(2)}`, margin, infoY + 10);
+        doc.text(`Average Score: ${avg.toFixed(1)}%`, margin, infoY + 15);
+        doc.text(`Class Rank: ${rank.rank} of ${rank.total}`, margin, infoY + 20);
+
+        // Table
+        const tableY = 86;
+        const colX = [margin, 95, 120, 145, 170];
+        const headers = ['Subject', 'Score', 'Grade', 'GPA', 'Remark'];
+
+        // Header row
+        doc.setFillColor(245, 176, 66);
+        doc.rect(margin, tableY, pageW - margin * 2, 7, 'F');
+        doc.setTextColor(10, 25, 47);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        headers.forEach((h, i) => doc.text(h, colX[i] + 1, tableY + 4.8));
+
+        // Body
+        let y = tableY + 7;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(10, 25, 47);
+
+        subjects.forEach((sub, idx) => {
+            if (y > pageH - 30) {
+                doc.addPage();
+                y = 20;
+            }
+            // Alternating row shade
+            if (idx % 2 === 1) {
+                doc.setFillColor(248, 250, 252);
+                doc.rect(margin, y, pageW - margin * 2, 7, 'F');
+            }
+            doc.setTextColor(10, 25, 47);
+            doc.text(sub.subject, colX[0] + 1, y + 4.8);
+            doc.text(`${sub.score}%`, colX[1] + 1, y + 4.8);
+            doc.text(sub.letter, colX[2] + 1, y + 4.8);
+            doc.text(sub.gpa.toFixed(2), colX[3] + 1, y + 4.8);
+            doc.text(sub.remark, colX[4] + 1, y + 4.8);
+            y += 7;
+        });
+
+        // Footer
+        doc.setDrawColor(200, 200, 200);
+        doc.line(margin, pageH - 18, pageW - margin, pageH - 18);
+        doc.setFontSize(8);
+        doc.setTextColor(120, 120, 120);
+        doc.text('Official transcript — issued by the Registrar\'s office, Meki Catholic School.', margin, pageH - 12);
+        doc.text('Verify: info@mcsmeki.edu.et', pageW - margin, pageH - 12, { align: 'right' });
+
+        doc.save(`${s.id}_transcript.pdf`);
+        toast('PDF downloaded');
+    }
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    function init() {
+        // Shared infrastructure
+        MCS.bootCommon('results.html');
+        MCS.applyLang(MCS.currentLang);
+
+        // Load data
+        loadMasterData();
+
+        // Check for active session
+        const session = getSession();
+        if (session) {
+            const student = students.find(s => s.id === session.studentId);
+            if (student) {
+                currentStudent = student;
+                showDashboard();
+            } else {
+                clearSession();
+                showLogin();
+            }
+        } else {
+            showLogin();
+        }
+
+        // Login form
+        $('#loginForm').addEventListener('submit', handleLogin);
+        $('#loginForm').addEventListener('input', clearLoginError);
+
+        // Logout
+        $('#logoutBtn').addEventListener('click', handleLogout);
+
+        // Exports
+        $('#exportCSVBtn').addEventListener('click', exportCSV);
+        $('#exportPDFBtn').addEventListener('click', exportPDF);
+        $('#printBtn').addEventListener('click', () => window.print());
+
+        // Extend session on user activity
+        ['click', 'keydown', 'scroll'].forEach(evt => {
+            document.addEventListener(evt, extendSession, { passive: true });
+        });
+
+        // Clear session if expired while page is open
+        setInterval(() => {
+            if (currentStudent && !getSession()) {
+                currentStudent = null;
+                showLogin();
+                toast('Session expired. Please sign in again.', true);
+            }
+        }, 60000);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+})();
+</script>
+</body>
+</html>

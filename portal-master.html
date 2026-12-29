@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Grade Management | Elite Analytics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-red: #e05a5a;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .card, body.dark .control-panel, body.dark .table-container {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Header */
+        .admin-header {
+            background: var(--mcs-navy);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .admin-header h1 {
+            font-family: 'Playfair Display', serif;
+        }
+        .search-box {
+            position: relative;
+        }
+        .search-box input {
+            padding: 8px 16px 8px 40px;
+            border-radius: 60px;
+            border: none;
+            width: 250px;
+        }
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 10px;
+            color: #666;
+        }
+        /* Control Panel */
+        .control-panel {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+            box-shadow: var(--shadow-sm);
+        }
+        .filter-group {
+            flex: 1;
+            min-width: 140px;
+        }
+        label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+            color: var(--mcs-gray);
+        }
+        select, .filter-group input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+        }
+        .btn-primary {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        /* Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            background: var(--mcs-white);
+            border-radius: 24px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--mcs-gold);
+        }
+        /* Table */
+        .table-container {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            padding: 1rem;
+            overflow-x: auto;
+            box-shadow: var(--shadow-md);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px 8px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        th {
+            font-weight: 800;
+            color: var(--mcs-gold);
+            position: sticky;
+            top: 0;
+            background: var(--mcs-white);
+        }
+        .rank-badge {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            line-height: 28px;
+            text-align: center;
+            border-radius: 60px;
+            font-weight: 800;
+            background: #ddd;
+        }
+        .rank-1 { background: #FFD700; color: #0A192F; }
+        .rank-2 { background: #C0C0C0; color: #0A192F; }
+        .rank-3 { background: #CD7F32; color: #0A192F; }
+        .reward-badge {
+            background: #f59e0b;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+        .page-btn {
+            background: var(--mcs-light-bg);
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .page-btn.active {
+            background: var(--mcs-gold);
+            color: #0A192F;
+        }
+        /* Accessibility */
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+        @media (max-width: 800px) {
+            .control-panel { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="admin-header">
+    <h1><i class="fas fa-chalkboard"></i> Master Grade Analytics</h1>
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="globalSearch" placeholder="Search by name or ID...">
+    </div>
+</div>
+
+<div class="container">
+    <!-- Filter Panel -->
+    <div class="control-panel">
+        <div class="filter-group">
+            <label>📘 Grade</label>
+            <select id="gradeFilter">
+                <option value="all">All Grades</option>
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+                <option value="11">Grade 11</option>
+                <option value="12">Grade 12</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>📚 Stream</label>
+            <select id="streamFilter">
+                <option value="all">All Streams</option>
+                <option value="General">General</option>
+                <option value="Natural">Natural Science</option>
+                <option value="Social">Social Science</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>🏫 Section</label>
+            <select id="sectionFilter">
+                <option value="all">All Sections</option>
+                <option value="A">Section A</option>
+                <option value="B">Section B</option>
+                <option value="C">Section C</option>
+                <option value="D">Section D</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>🏆 Top Performers</label>
+            <select id="topFilter">
+                <option value="all">Show All</option>
+                <option value="top10">Top 10 Only</option>
+                <option value="top20">Top 20 Only</option>
+            </select>
+        </div>
+        <button id="exportCSVBtn" class="btn-primary"><i class="fas fa-download"></i> CSV</button>
+        <button id="exportPDFBtn" class="btn-primary"><i class="fas fa-file-pdf"></i> PDF</button>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-row" id="statsContainer"></div>
+
+    <!-- Data Table -->
+    <div class="table-container">
+        <table id="gradeTable">
+            <thead id="tableHeader"></thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+        <div id="pagination" class="pagination"></div>
+    </div>
+</div>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+    <button id="darkModeToggle"><i class="fas fa-moon"></i></button>
+</div>
+
+<script>
+    // ---------- GLOBAL DATA ----------
+    let masterStudents = [];
+    let masterGrades = {};
+    let filteredStudents = [];
+    let currentPage = 1;
+    const rowsPerPage = 25;
+
+    // Load from localStorage
+    function loadMasterData() {
+        const storedStudents = localStorage.getItem('mcs_master_students');
+        const storedGrades = localStorage.getItem('mcs_master_grades');
+        if (storedStudents && storedGrades) {
+            masterStudents = JSON.parse(storedStudents);
+            masterGrades = JSON.parse(storedGrades);
+        } else {
+            // Demo fallback
+            masterStudents = [
+                { id: "MCS-G9-0001", name: "Abebe Kebede", grade: "9", stream: null, parentPhone: "+251911223344", cumulativeGPA: 3.4, averagePercentage: 85 },
+                { id: "MCS-12N-0001", name: "Sara Mohammed", grade: "12", stream: "Natural", parentPhone: "+251922334455", cumulativeGPA: 3.9, averagePercentage: 92 }
+            ];
+            masterGrades = {
+                "MCS-G9-0001-Mathematics": { score: 88, gpa: 3.7 },
+                "MCS-12N-0001-Mathematics": { score: 95, gpa: 4.0 },
+                "MCS-12N-0001-Physics": { score: 90, gpa: 4.0 }
+            };
+        }
+    }
+
+    // Helper: get subjects and scores for a student
+    function getStudentSubjects(studentId) {
+        const subjects = [];
+        for (const [key, grade] of Object.entries(masterGrades)) {
+            if (key.startsWith(studentId + "-")) {
+                const subject = key.replace(studentId + "-", "");
+                subjects.push({ subject, score: grade.score, gpa: grade.gpa });
+            }
+        }
+        return subjects;
+    }
+
+    // Calculate average percentage and GPA for a student
+    function calculateStudentStats(student) {
+        const subjects = getStudentSubjects(student.id);
+        if (subjects.length === 0) return { avgPercent: 0, gpa: 0 };
+        const totalPercent = subjects.reduce((sum, s) => sum + s.score, 0);
+        const avgPercent = totalPercent / subjects.length;
+        const totalGPA = subjects.reduce((sum, s) => sum + (s.gpa || 0), 0);
+        const gpa = totalGPA / subjects.length;
+        return { avgPercent: parseFloat(avgPercent.toFixed(1)), gpa: parseFloat(gpa.toFixed(2)) };
+    }
+
+    // Assign section based on student index (simulate real sections)
+    function getSection(student, idx) {
+        const grade = student.grade;
+        const stream = student.stream || "General";
+        // deterministic by id hash
+        const hash = (student.id.split('-').pop() || "0");
+        const sectionNum = (parseInt(hash) % 4) + 1;
+        const sections = ["A", "B", "C", "D"];
+        return sections[sectionNum - 1];
+    }
+
+    // Filter students based on UI
+    function applyFilters() {
+        const gradeVal = document.getElementById('gradeFilter').value;
+        const streamVal = document.getElementById('streamFilter').value;
+        const sectionVal = document.getElementById('sectionFilter').value;
+        const searchTerm = document.getElementById('globalSearch').value.toLowerCase();
+        const topFilter = document.getElementById('topFilter').value;
+
+        let filtered = [...masterStudents];
+
+        if (gradeVal !== 'all') filtered = filtered.filter(s => s.grade === gradeVal);
+        if (streamVal !== 'all') filtered = filtered.filter(s => (s.stream || "General") === streamVal);
+        
+        // Attach section and stats temporarily
+        filtered = filtered.map((s, idx) => {
+            const stats = calculateStudentStats(s);
+            const section = getSection(s, idx);
+            return { ...s, section, avgPercent: stats.avgPercent, gpa: stats.gpa, subjects: getStudentSubjects(s.id) };
+        });
+
+        if (sectionVal !== 'all') filtered = filtered.filter(s => s.section === sectionVal);
+        if (searchTerm) filtered = filtered.filter(s => s.name.toLowerCase().includes(searchTerm) || s.id.toLowerCase().includes(searchTerm));
+
+        // Sort by GPA descending for ranking
+        filtered.sort((a,b) => b.gpa - a.gpa);
+        // Add rank
+        filtered.forEach((s, idx) => { s.rank = idx + 1; });
+
+        if (topFilter === 'top10') filtered = filtered.slice(0, 10);
+        if (topFilter === 'top20') filtered = filtered.slice(0, 20);
+
+        filteredStudents = filtered;
+        currentPage = 1;
+        renderTable();
+        renderStats();
+    }
+
+    // Render table with pagination
+    function renderTable() {
+        const start = (currentPage - 1) * rowsPerPage;
+        const paginated = filteredStudents.slice(start, start + rowsPerPage);
+        const thead = document.getElementById('tableHeader');
+        const tbody = document.getElementById('tableBody');
+
+        // Determine subject columns (use first student's subjects)
+        let allSubjects = [];
+        if (paginated.length > 0) {
+            allSubjects = [...new Set(paginated.flatMap(s => s.subjects.map(sub => sub.subject)))];
+            allSubjects.sort();
+        }
+
+        thead.innerHTML = `
+            <tr>
+                <th>Rank</th><th>ID</th><th>Name</th><th>Grade</th><th>Stream</th><th>Section</th>
+                ${allSubjects.map(sub => `<th>${sub}</th>`).join('')}
+                <th>Avg %</th><th>GPA</th><th>Reward</th>
+            </tr>
+        `;
+
+        tbody.innerHTML = paginated.map(s => {
+            const subjectScores = {};
+            s.subjects.forEach(sub => { subjectScores[sub.subject] = sub.score; });
+            const reward = s.rank === 1 ? "🏆 Gold Medal" : (s.rank === 2 ? "🥈 Silver Medal" : (s.rank === 3 ? "🥉 Bronze Medal" : (s.gpa >= 3.8 ? "🌟 High Distinction" : "")));
+            return `
+                <tr style="${s.rank <= 3 ? 'background: rgba(245,176,66,0.1);' : ''}">
+                    <td><span class="rank-badge rank-${s.rank === 1 ? '1' : (s.rank === 2 ? '2' : (s.rank === 3 ? '3' : ''))}">${s.rank}</span></td>
+                    <td>${s.id}</td><td>${s.name}</td><td>${s.grade}</td><td>${s.stream || "General"}</td><td>${s.section}</td>
+                    ${allSubjects.map(sub => `<td>${subjectScores[sub] || "—"}</td>`).join('')}
+                    <td><strong>${s.avgPercent}%</strong></td><td>${s.gpa}</td>
+                    <td>${reward ? `<span class="reward-badge">${reward}</span>` : "—"}</td>
+                </tr>
+            `;
+        }).join('');
+
+        // Pagination controls
+        const totalPages = Math.ceil(filteredStudents.length / rowsPerPage);
+        const paginationDiv = document.getElementById('pagination');
+        paginationDiv.innerHTML = '';
+        for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement('button');
+            btn.innerText = i;
+            btn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+            btn.onclick = () => { currentPage = i; renderTable(); };
+            paginationDiv.appendChild(btn);
+        }
+    }
+
+    // Render stats cards
+    function renderStats() {
+        const container = document.getElementById('statsContainer');
+        const total = filteredStudents.length;
+        const avgGPA = filteredStudents.reduce((sum, s) => sum + s.gpa, 0) / (total || 1);
+        const topGPA = filteredStudents[0]?.gpa || 0;
+        const rewardCount = filteredStudents.filter(s => s.rank <= 3).length;
+        container.innerHTML = `
+            <div class="stat-card"><div class="stat-number">${total}</div><div>Students Shown</div></div>
+            <div class="stat-card"><div class="stat-number">${avgGPA.toFixed(2)}</div><div>Avg GPA</div></div>
+            <div class="stat-card"><div class="stat-number">${topGPA}</div><div>Highest GPA</div></div>
+            <div class="stat-card"><div class="stat-number">${rewardCount}</div><div>🏆 Medalists</div></div>
+        `;
+    }
+
+    // Export CSV (full filtered list)
+    function exportCSV() {
+        const allSubjects = [...new Set(filteredStudents.flatMap(s => s.subjects.map(sub => sub.subject)))].sort();
+        let csv = "Rank,ID,Name,Grade,Stream,Section," + allSubjects.join(",") + ",Average %,GPA,Reward\n";
+        filteredStudents.forEach(s => {
+            const subjectScores = {};
+            s.subjects.forEach(sub => { subjectScores[sub.subject] = sub.score; });
+            const reward = s.rank === 1 ? "Gold Medal" : (s.rank === 2 ? "Silver Medal" : (s.rank === 3 ? "Bronze Medal" : ""));
+            const row = [
+                s.rank, s.id, s.name, s.grade, s.stream || "General", s.section,
+                ...allSubjects.map(sub => subjectScores[sub] || ""),
+                s.avgPercent, s.gpa, reward
+            ];
+            csv += row.join(",") + "\n";
+        });
+        const blob = new Blob([csv], { type: "text/csv" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "mcs_grade_analytics.csv";
+        link.click();
+        showToast("CSV exported");
+    }
+
+    // Export PDF (simple table summary)
+    async function exportPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'landscape' });
+        doc.text("Meki Catholic School - Grade Analytics Report", 20, 10);
+        doc.text(`Generated: ${new Date().toLocaleString()}`, 20, 20);
+        let y = 30;
+        doc.text("Rank", 20, y);
+        doc.text("ID", 40, y);
+        doc.text("Name", 80, y);
+        doc.text("Grade", 130, y);
+        doc.text("GPA", 170, y);
+        y += 10;
+        filteredStudents.slice(0, 40).forEach(s => {
+            if (y > 190) { doc.addPage(); y = 20; }
+            doc.text(s.rank.toString(), 20, y);
+            doc.text(s.id, 40, y);
+            doc.text(s.name.substring(0, 20), 80, y);
+            doc.text(s.grade, 130, y);
+            doc.text(s.gpa.toString(), 170, y);
+            y += 10;
+        });
+        doc.save("grade_analytics.pdf");
+        showToast("PDF generated");
+    }
+
+    // Event listeners
+    document.getElementById('gradeFilter').addEventListener('change', applyFilters);
+    document.getElementById('streamFilter').addEventListener('change', applyFilters);
+    document.getElementById('sectionFilter').addEventListener('change', applyFilters);
+    document.getElementById('topFilter').addEventListener('change', applyFilters);
+    document.getElementById('globalSearch').addEventListener('input', applyFilters);
+    document.getElementById('exportCSVBtn').addEventListener('click', exportCSV);
+    document.getElementById('exportPDFBtn').addEventListener('click', exportPDF);
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    // Initialize
+    loadMasterData();
+    applyFilters();
+</script>
+</body>
+</html>

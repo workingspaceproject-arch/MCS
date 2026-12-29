@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Admin | Command Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-border: rgba(0,0,0,0.08);
+            --mcs-red: #e05a5a;
+            --sidebar-w: 260px;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.25s ease;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            display: flex;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            --mcs-border: rgba(255,255,255,0.08);
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.high-contrast {
+            --mcs-navy: #FFFFFF;
+            --mcs-white: #000000;
+            --mcs-light-bg: #0A0A0A;
+            --mcs-gray: #E2E8F0;
+            --mcs-gold: #FFD700;
+            --mcs-emerald: #00E676;
+            --mcs-border: rgba(255,215,0,0.4);
+            background: #000;
+            color: #fff;
+        }
+        body.high-contrast .sidebar,
+        body.high-contrast .panel-card,
+        body.high-contrast .topbar { border: 1px solid var(--mcs-gold); }
+
+        /* ---------- Sidebar ---------- */
+        .sidebar {
+            width: var(--sidebar-w);
+            background: var(--mcs-white);
+            position: fixed; inset: 0 auto 0 0;
+            padding: 1.4rem 1rem;
+            display: flex; flex-direction: column;
+            box-shadow: 2px 0 20px rgba(0,0,0,0.06);
+            z-index: 100;
+            overflow-y: auto;
+            transition: transform 0.3s;
+            border-right: 1px solid var(--mcs-border);
+        }
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--mcs-gold);
+            margin-bottom: 1.2rem;
+            display: flex; align-items: center; gap: 10px;
+            padding: 0 0.4rem;
+        }
+        .brand-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--mcs-gold), #E6A017);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: #0A192F; font-size: 1.1rem;
+        }
+        .group-label {
+            font-size: 0.62rem; font-weight: 800; letter-spacing: 1.4px;
+            text-transform: uppercase; color: var(--mcs-gray);
+            opacity: 0.7; padding: 0.8rem 0.6rem 0.3rem;
+            display: block;
+        }
+        .nav-link {
+            display: flex; align-items: center; gap: 10px;
+            padding: 10px 12px; color: var(--mcs-gray);
+            text-decoration: none; border-radius: 10px;
+            margin-bottom: 2px; font-weight: 600; font-size: 0.86rem;
+            transition: var(--transition);
+            background: none; border: none; width: 100%; text-align: left;
+            font-family: inherit; cursor: pointer;
+        }
+        .nav-link:hover { background: rgba(245,176,66,0.08); color: var(--mcs-gold); }
+        .nav-link.active { background: rgba(245,176,66,0.12); color: var(--mcs-gold); font-weight: 800; }
+        .nav-link i { width: 18px; text-align: center; font-size: 0.9rem; }
+        .nav-link .count {
+            margin-left: auto; background: var(--mcs-gold); color: #0A192F;
+            font-size: 0.65rem; font-weight: 800; padding: 1px 8px; border-radius: 20px;
+        }
+        .sidebar-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--mcs-border); }
+        .logout-link { color: var(--mcs-red) !important; }
+        .logout-link:hover { background: rgba(224,90,90,0.1) !important; }
+
+        /* ---------- Main ---------- */
+        .main-wrapper {
+            margin-left: var(--sidebar-w);
+            flex: 1;
+            min-width: 0;
+            padding: 1.5rem 2rem 3rem;
+        }
+        .topbar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;
+        }
+        .topbar h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem; letter-spacing: -0.5px;
+        }
+        .topbar-meta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--mcs-gray); }
+        .session-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(44,122,77,0.12); color: var(--mcs-emerald);
+            padding: 5px 12px; border-radius: 40px; font-weight: 700; font-size: 0.75rem;
+        }
+        .menu-toggle {
+            display: none; background: var(--mcs-gold); color: #0A192F;
+            border: none; width: 40px; height: 40px; border-radius: 50%;
+            cursor: pointer; font-size: 1rem; margin-left: auto;
+        }
+
+        /* ---------- Panel content ---------- */
+        .panel-header { margin-bottom: 1.5rem; }
+        .panel-header h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.3rem; }
+        .panel-header p { color: var(--mcs-gray); font-size: 0.88rem; }
+
+        .panel-card {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 20px;
+            padding: 1.4rem;
+            margin-bottom: 1.2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .panel-card h3 { font-size: 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+        .panel-card h3 i { color: var(--mcs-gold); }
+
+        /* ---------- Forms ---------- */
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+        .form-group { margin-bottom: 0.9rem; }
+        .form-group label {
+            display: block; font-size: 0.72rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            color: var(--mcs-gray); margin-bottom: 5px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px 14px;
+            border-radius: 40px;
+            border: 1px solid var(--mcs-border);
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            font-family: inherit; font-size: 0.88rem;
+            transition: border 0.2s;
+        }
+        .form-group textarea { border-radius: 14px; resize: vertical; min-height: 70px; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--mcs-gold);
+        }
+        .form-group .hint { font-size: 0.7rem; color: var(--mcs-gray); margin-top: 4px; opacity: 0.8; }
+
+        /* ---------- Buttons ---------- */
+        .btn {
+            padding: 9px 18px; border-radius: 40px;
+            font-weight: 800; font-family: inherit; font-size: 0.85rem;
+            cursor: pointer; transition: var(--transition);
+            display: inline-flex; align-items: center; gap: 6px;
+            border: none;
+        }
+        .btn-primary { background: linear-gradient(135deg, #F5B042, #E6A017); color: #0A192F; }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(245,176,66,0.35); }
+        .btn-emerald { background: var(--mcs-emerald); color: #fff; }
+        .btn-emerald:hover { filter: brightness(1.1); }
+        .btn-ghost { background: var(--mcs-light-bg); color: var(--mcs-navy); border: 1px solid var(--mcs-border); }
+        .btn-ghost:hover { border-color: var(--mcs-gold); }
+        .btn-danger { background: rgba(224,90,90,0.15); color: var(--mcs-red); border: 1px solid rgba(224,90,90,0.3); }
+        .btn-danger:hover { background: var(--mcs-red); color: #fff; }
+        .btn-sm { padding: 5px 12px; font-size: 0.75rem; }
+        .btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+
+        /* ---------- Lists ---------- */
+        .item-card {
+            background: var(--mcs-light-bg);
+            border: 1px solid var(--mcs-border);
+            border-radius: 14px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.8rem;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .item-card .item-icon { font-size: 1.4rem; color: var(--mcs-gold); width: 40px; text-align: center; }
+        .item-card .item-body { flex: 1; min-width: 0; }
+        .item-card .item-body strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+        .item-card .item-body span { font-size: 0.78rem; color: var(--mcs-gray); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .item-card .item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+        .edit-panel {
+            background: var(--mcs-white);
+            border: 2px solid var(--mcs-gold);
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .edit-panel h4 { font-size: 0.95rem; margin-bottom: 0.8rem; color: var(--mcs-gold); }
+
+        /* ---------- Table ---------- */
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        .data-table th, .data-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--mcs-border); }
+        .data-table th { background: var(--mcs-light-bg); font-weight: 800; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--mcs-gray); }
+        .data-table tr:last-child td { border-bottom: none; }
+        .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--mcs-border); }
+
+        /* ---------- KPI cards ---------- */
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+        .kpi-card {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 18px;
+            padding: 1.1rem 1.2rem;
+            border-left: 4px solid var(--mcs-gold);
+        }
+        .kpi-value { font-size: 1.9rem; font-weight: 900; color: var(--mcs-gold); font-variant-numeric: tabular-nums; line-height: 1.1; }
+        .kpi-label { font-size: 0.75rem; color: var(--mcs-gray); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin-top: 2px; }
+
+        /* ---------- Toast ---------- */
+        .toast {
+            position: fixed; bottom: 30px; left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--mcs-emerald); color: #fff;
+            padding: 12px 24px; border-radius: 40px;
+            font-weight: 700; font-size: 0.85rem;
+            box-shadow: var(--shadow-md);
+            opacity: 0; pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 3000; display: flex; align-items: center; gap: 8px;
+            max-width: 90vw;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast.error { background: var(--mcs-red); }
+
+        /* ---------- Accessibility toolbar ---------- */
+        .accessibility-toolbar {
+            position: fixed; left: 20px; bottom: 20px;
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 50px; padding: 5px 10px;
+            display: flex; gap: 4px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            z-index: 1001;
+        }
+        .accessibility-toolbar button {
+            background: none; border: none; font-size: 0.85rem;
+            cursor: pointer; color: var(--mcs-navy);
+            padding: 5px 8px; border-radius: 50%;
+            font-family: inherit; font-weight: 700;
+        }
+        .accessibility-toolbar button:hover { background: var(--mcs-light-bg); }
+        .accessibility-toolbar button[aria-pressed="true"] { background: var(--mcs-gold); color: #0A192F; }
+
+        /* ---------- Empty state ---------- */
+        .empty-state {
+            text-align: center; padding: 2rem 1rem;
+            color: var(--mcs-gray); font-size: 0.88rem;
+        }
+        .empty-state i { font-size: 2rem; color: var(--mcs-gold); opacity: 0.4; display: block; margin-bottom: 0.5rem; }
+
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-wrapper { margin-left: 0; padding: 1rem; }
+            .menu-toggle { display: flex; align-items: center; justify-content: center; }
+            .topbar h1 { font-size: 1.3rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="sidebar" id="sidebar" aria-label="Admin navigation"></nav>
+
+<main class="main-wrapper">
+    <div class="topbar">
+        <h1 id="panelTitle">Dashboard</h1>
+        <div class="topbar-meta">
+            <span class="session-pill" id="sessionTimer"><i class="fas fa-clock" aria-hidden="true"></i> <span>30m 00s</span></span>
+            <span id="liveClock"></span>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+    <div id="content"></div>
+</main>
+
+<div class="accessibility-toolbar" role="toolbar" aria-label="Accessibility">
+    <button id="increaseFont" aria-label="Increase text size">A+</button>
+    <button id="decreaseFont" aria-label="Decrease text size">A−</button>
+    <button id="highContrast" aria-label="Toggle high contrast" aria-pressed="false">◐</button>
+    <button id="darkToggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ====================================================================
+   CONFIG
+   ==================================================================== */
+const SESSION_KEY = 'mcs:admin:session';
+const DATA_KEY = 'mcs:data';
+const AUDIT_KEY = 'mcs:admin:audit';
+const STUDENTS_KEY = 'mcs:students';
+const GRADES_KEY = 'mcs:grades';
+const PARENTS_KEY = 'mcs:parents';
+const ANNOUNCEMENTS_KEY = 'mcs:announcements';
+const REGISTRATIONS_KEY = 'mcs:registrations';
+const TOURS_KEY = 'mcs:tours';
+
+/* ====================================================================
+   UNIFIED STORE
+   ==================================================================== */
+const store = {
+    get(key, fallback) {
+        try {
+            const raw = localStorage.getItem(key);
+            return raw === null ? fallback : JSON.parse(raw);
+        } catch { return fallback; }
+    },
+    set(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+        catch (e) { console.error('Store error:', e); toast('Storage error: ' + e.message, true); return false; }
+    },
+    push(key, item) {
+        const arr = this.get(key, []);
+        arr.push(item);
+        this.set(key, arr);
+        return arr;
+    },
+    remove(key) { localStorage.removeItem(key); }
+};
+
+/* ====================================================================
+   AUTH
+   ==================================================================== */
+function getSession() {
+    try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const s = JSON.parse(raw);
+        if (!s.expiresAt || s.expiresAt < Date.now()) {
+            localStorage.removeItem(SESSION_KEY);
+            return null;
+        }
+        return s;
+    } catch { return null; }
+}
+
+function requireAuth() {
+    const s = getSession();
+    if (!s) { window.location.href = 'admin-login.html'; return null; }
+    return s;
+}
+
+function extendSession() {
+    const s = getSession();
+    if (!s) return;
+    s.expiresAt = Date.now() + 30 * 60 * 1000;
+    localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+}
+
+function logout() {
+    if (!confirm('Log out of admin panel?')) return;
+    localStorage.removeItem(SESSION_KEY);
+    window.location.href = 'admin-login.html';
+}
+
+/* ====================================================================
+   AUDIT
+   ==================================================================== */
+function logAudit(action, target) {
+    try {
+        const log = store.get(AUDIT_KEY, []);
+        log.unshift({
+            time: new Date().toISOString(),
+            action,
+            target: target || '',
+            user: (getSession() || {}).username || 'admin'
+        });
+        if (log.length > 200) log.length = 200;
+        store.set(AUDIT_KEY, log);
+    } catch {}
+}
+
+/* ====================================================================
+   MCS DATA DEFAULTS — matches homepage
+   ==================================================================== */
+const MCS_DEFAULTS = {
+    school: {
+        name: 'Meki Catholic School',
+        shortName: 'MCS',
+        motto: 'Forming Minds, Touching Hearts',
+        founded: 2002,
+        phone: '+251-221-123456',
+        whatsapp: '+251911223344',
+        email: 'info@mcsmeki.edu.et',
+        location: 'Meki, East Shewa, Oromia, Ethiopia',
+        address: 'Meki Catholic Secretariat, Meki, Ethiopia',
+        hours: 'Mon–Fri · 08:00–16:30',
+        coordinates: { lat: 8.15, lng: 38.8167 }
+    },
+    stats: {
+        students: 1250, universityPlacement: 98, clubs: 35,
+        faculty: 40, nationalities: 12, examPassRate: 98.7
+    },
+    grades: ['Grade 9 (2026)', 'Grade 10', 'Grade 11', 'Grade 12'],
+    tourSlots: ['09:00', '10:30', '13:00', '14:30'],
+    ticker: [
+        '🎓 National Exam Results 2025: 98.7% Pass Rate',
+        '🏆 MCS Debate Team Wins Regional Title',
+        '📢 New STEM Lab Inaugurated',
+        '🕊️ Enrollment for 2026 Open'
+    ],
+    keyDates: [
+        { emoji: '📅', label: 'Grade 12 Mock Exams', date: 'May 10–20, 2026' },
+        { emoji: '🏫', label: 'New Student Orientation', date: 'September 2, 2026' },
+        { emoji: '🎓', label: 'Graduation Ceremony', date: 'June 28, 2026' }
+    ],
+    testimonials: [
+        { text: 'MCS shaped my future with academic rigor and strong values. The teachers are truly supportive!', author: 'Biruk D.', role: 'Alumnus, Harvard \'28', consentOn: '2024-09-12', verified: true },
+        { text: 'Inclusive community and top-notch STEM facilities. Proud MCS graduate!', author: 'Meron T.', role: 'Engineering Student', consentOn: '2024-10-03', verified: true },
+        { text: 'The spiritual foundation + international curriculum is unmatched. Best decision for our daughter.', author: 'Parents’ Council', role: 'Parent Representative', consentOn: '2025-01-20', verified: true }
+    ],
+    services: [
+        { icon: 'fa-book-open', title: 'Digital Library+', desc: 'E-books, past exam papers & research portals.', href: 'library-gate.html' },
+        { icon: 'fa-chart-line', title: 'Results Hub', desc: 'Real-time grades, transcripts & analytics.', href: 'results.html' },
+        { icon: 'fa-users-viewfinder', title: 'Diversity Dashboard', desc: 'Interactive charts: regional & religious inclusion.', href: 'stats.html' },
+        { icon: 'fa-calendar-check', title: 'Student Hub', desc: 'Exam schedules, national papers & community.', href: 'hub.html' },
+        { icon: 'fa-laptop-code', title: 'Staff Gateway', desc: 'Grade management & analytics for teachers.', href: 'faculty.html', badge: 'Secure' },
+        { icon: 'fa-calendar-alt', title: 'Upcoming Events', desc: 'Academic calendar, conferences & activities.', href: 'calendar.html' }
+    ],
+    programs: [
+        { meta: 'Grade 9–10', title: 'Foundation Years', icon: 'fa-seedling', desc: 'Broad national curriculum with enrichment in English, mathematics, and the sciences.', highlights: ['National curriculum core', 'English mastery track', 'Guidance & pastoral care'], href: 'admissions.html' },
+        { meta: 'Grade 11–12', title: 'Senior School', icon: 'fa-graduation-cap', desc: 'National examination mastery plus university counselling and international pathways.', highlights: ['University counselling', 'Exam prep labs', 'Scholarship application support'], href: 'results.html' },
+        { meta: 'STEM', title: 'Science, Tech & Robotics', icon: 'fa-microchip', desc: 'New AI-ready labs, robotics club, and regional competition record.', highlights: ['AI-ready laboratories', 'Robotics & coding', 'Regional STEM fairs'], href: 'campus%20life.html' },
+        { meta: 'Arts & Sport', title: 'Arts, Music & Athletics', icon: 'fa-masks-theater', desc: 'Twelve sports codes, choir, drama, and visual arts studios.', highlights: ['12 sports codes', 'Choir & drama', 'Annual arts showcase'], href: 'campus%20life.html' },
+        { meta: 'Formation', title: 'Catholic Formation', icon: 'fa-dove', desc: 'Ethics, service, and pastoral care that respects every faith background.', highlights: ['Ethics & service learning', 'Interfaith dialogue', 'Pastoral counselling'], href: 'consultation.html' }
+    ],
+    outcomes: {
+        header: ['Year', 'Cohort', 'National Exam Pass', 'University Placement', 'Top Destinations'],
+        rows: [
+            ['2025', '142', '98.7%', '98%', 'AAU Medicine (4), AAU Engineering (12), Harvard (1)'],
+            ['2024', '138', '98.1%', '97%', 'AAU (18), Adama Science & Tech (9), International (6)'],
+            ['2023', '134', '97.6%', '96%', 'AAU (15), Jimma University (7), International (5)']
+        ],
+        note: 'Sources: Ethiopian National Examination Centre results; university matriculation records held by the Registrar.'
+    },
+    fees: {
+        academicYear: '2026/27',
+        tuitionHeader: ['Grade', 'Per term (ETB)'],
+        tuition: [['Grade 9', '18,000'], ['Grade 10', '19,500'], ['Grade 11', '21,000'], ['Grade 12', '23,000']],
+        addonsHeader: ['Item', 'Amount (ETB)', 'Note'],
+        addons: [
+            ['Registration fee', '2,000', 'One-time, non-refundable'],
+            ['School bus', '3,500', 'Per term, within Meki town'],
+            ['Lunch programme', '2,800', 'Per term, optional'],
+            ['Uniform set', '2,200', 'Per academic year']
+        ],
+        note: 'Fees are payable per term, due two weeks before term start. Merit and need-based scholarships up to 50% are available — apply by June 1.'
+    },
+    admissionsSteps: [
+        { title: 'Inquire', desc: 'Submit the short form or call the office.', dur: '2 minutes' },
+        { title: 'Campus Tour', desc: 'Walk the labs, meet a teacher, see a class.', dur: '45 minutes' },
+        { title: 'Application', desc: 'Form + documents: transcripts, birth certificate, photo.', dur: '3 days' },
+        { title: 'Entrance Assessment', desc: 'English, mathematics, and a short interview.', dur: '90 minutes' },
+        { title: 'Offer & Enrollment', desc: 'Sign, pay deposit, and complete uniform fitting.', dur: '5 days' }
+    ],
+    accreditations: [
+        { name: 'Ethiopia Ministry of Education', body: 'License No. — pending confirmation', href: 'https://www.moe.gov.et/', verify: 'Verify with Ministry' },
+        { name: 'Meki Catholic Secretariat', body: 'Governing body — listed', href: 'https://catholicethiopia.org/', verify: 'View secretariat' },
+        { name: 'National Examination Centre', body: 'Registered examination centre', href: 'https://www.nae.gov.et/', verify: 'Check centre code' }
+    ],
+    faqs: [
+        { q: 'What grades does Meki Catholic School offer?', a: 'Grade 9 through Grade 12, with a planned expansion to Grade 8 for 2027.' },
+        { q: 'When is the application deadline?', a: 'Applications for the 2026/27 academic year are accepted until August 15, 2026.' },
+        { q: 'What are the fees?', a: 'Tuition ranges from 18,000 to 23,000 ETB per term depending on grade.' },
+        { q: 'Do you offer scholarships?', a: 'Yes. Merit and need-based scholarships cover up to 50% of tuition.' },
+        { q: 'What curriculum do you follow?', a: 'The Ethiopian national curriculum, enriched with international-standard STEM and English.' }
+    ],
+    privacy: [
+        { h: 'What we collect', p: 'Name, email, phone, grade of interest, and the message you send us.' },
+        { h: 'How it is used', p: 'Only to respond to your admission inquiry or to arrange a campus tour.' },
+        { h: 'Where it is stored', p: 'Submissions are stored in your browser (localStorage) so the admissions office can export them.' },
+        { h: 'Children\'s data', p: 'We do not knowingly collect data from children under 13. All inquiries must be made by a parent or guardian.' },
+        { h: 'Your rights', p: 'You may request correction or deletion at any time by emailing info@mcsmeki.edu.et.' }
+    ],
+    videoTranscript: 'Campus tour: main gate, academic block, science labs, library, dining hall, and the chapel.'
+};
+
+/* ====================================================================
+   DATA LOAD / SAVE
+   ==================================================================== */
+function deepClone(o) { return JSON.parse(JSON.stringify(o)); }
+
+function loadData() {
+    const stored = store.get(DATA_KEY, null);
+    if (!stored) {
+        const seed = deepClone(MCS_DEFAULTS);
+        store.set(DATA_KEY, seed);
+        return seed;
+    }
+    // Merge with defaults so new fields don't break
+    const merged = deepClone(MCS_DEFAULTS);
+    Object.keys(stored).forEach(k => { merged[k] = stored[k]; });
+    return merged;
+}
+
+function saveData(data) {
+    const ok = store.set(DATA_KEY, data);
+    if (ok) logAudit('saved data', Object.keys(data).join(', '));
+    return ok;
+}
+
+/* ====================================================================
+   HELPERS
+   ==================================================================== */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+function escapeHTML(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function toast(msg, isError = false) {
+    const el = $('#toast');
+    el.innerHTML = '<i class="fas ' + (isError ? 'fa-exclamation-circle' : 'fa-check-circle') + '" aria-hidden="true"></i> ' + escapeHTML(msg);
+    el.classList.toggle('error', isError);
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function field(label, id, value, opts = {}) {
+    const type = opts.type || 'text';
+    const hint = opts.hint ? `<div class="hint">${escapeHTML(opts.hint)}</div>` : '';
+    if (type === 'textarea') {
+        return `<div class="form-group"><label for="${id}">${escapeHTML(label)}</label>
+            <textarea id="${id}">${escapeHTML(value || '')}</textarea>${hint}</div>`;
+    }
+    if (type === 'number') {
+        return `<div class="form-group"><label for="${id}">${escapeHTML(label)}</label>
+            <input type="number" id="${id}" value="${escapeHTML(value == null ? '' : value)}">${hint}</div>`;
+    }
+    if (type === 'select' && opts.options) {
+        const optsHtml = opts.options.map(o => `<option value="${escapeHTML(o.value || o)}" ${o.value === value || o === value ? 'selected' : ''}>${escapeHTML(o.label || o)}</option>`).join('');
+        return `<div class="form-group"><label for="${id}">${escapeHTML(label)}</label>
+            <select id="${id}">${optsHtml}</select>${hint}</div>`;
+    }
+    return `<div class="form-group"><label for="${id}">${escapeHTML(label)}</label>
+        <input type="${type}" id="${id}" value="${escapeHTML(value == null ? '' : value)}"${opts.required ? ' required' : ''}>${hint}</div>`;
+}
+
+/* ====================================================================
+   PANEL CONFIG
+   ==================================================================== */
+const PANELS = {
+    dashboard:     { title: 'Dashboard',          icon: 'fa-chart-pie',       group: 'core' },
+    school:        { title: 'School Info',        icon: 'fa-school',          group: 'core' },
+    stats:         { title: 'Statistics',         icon: 'fa-chart-bar',       group: 'core' },
+    programs:      { title: 'Programs',           icon: 'fa-graduation-cap',  group: 'core' },
+    privacy:       { title: 'Privacy Policy',     icon: 'fa-shield-alt',      group: 'core' },
+
+    steps:         { title: 'Admissions Steps',   icon: 'fa-list-ol',         group: 'admissions' },
+    fees:          { title: 'Fees',               icon: 'fa-coins',           group: 'admissions' },
+    outcomes:      { title: 'Outcomes',           icon: 'fa-trophy',          group: 'admissions' },
+    accreditations:{ title: 'Accreditations',     icon: 'fa-certificate',     group: 'admissions' },
+
+    testimonials:  { title: 'Testimonials',       icon: 'fa-quote-right',     group: 'content' },
+    faqs:          { title: 'FAQs',               icon: 'fa-question-circle', group: 'content' },
+    services:      { title: 'Services',           icon: 'fa-th-large',        group: 'content' },
+    ticker:        { title: 'Ticker',             icon: 'fa-newspaper',       group: 'content' },
+    keyDates:      { title: 'Key Dates',          icon: 'fa-calendar-week',   group: 'content' },
+    announcements: { title: 'Announcements',      icon: 'fa-bullhorn',        group: 'content' },
+
+    registrations: { title: 'Registrations',      icon: 'fa-user-plus',       group: 'operations' },
+    tours:         { title: 'Tour Requests',      icon: 'fa-calendar-check',  group: 'operations' },
+    students:      { title: 'Students',           icon: 'fa-users',           group: 'operations' },
+    grades:        { title: 'Grades',             icon: 'fa-clipboard-list',  group: 'operations' },
+    parents:       { title: 'Parents',            icon: 'fa-user-friends',    group: 'operations' },
+
+    audit:         { title: 'Audit Log',          icon: 'fa-history',         group: 'system' },
+    backup:        { title: 'Backup & Restore',   icon: 'fa-download',        group: 'system' }
+};
+
+const GROUPS = {
+    core:       { label: 'Core Content' },
+    admissions: { label: 'Admissions' },
+    content:    { label: 'Content' },
+    operations: { label: 'Operations' },
+    system:     { label: 'System' }
+};
+
+/* ====================================================================
+   SIDEBAR
+   ==================================================================== */
+function renderSidebar() {
+    const regCount = store.get(REGISTRATIONS_KEY, []).length;
+    const tourCount = store.get(TOURS_KEY, []).length;
+    const annCount = store.get(ANNOUNCEMENTS_KEY, []).length;
+
+    let html = `
+        <div class="brand">
+            <div class="brand-icon"><i class="fas fa-landmark" aria-hidden="true"></i></div>
+            <span>MCS Admin</span>
+        </div>
+    `;
+
+    Object.keys(GROUPS).forEach(groupKey => {
+        const panelKeys = Object.keys(PANELS).filter(k => PANELS[k].group === groupKey);
+        if (!panelKeys.length) return;
+        html += `<span class="group-label">${GROUPS[groupKey].label}</span>`;
+        panelKeys.forEach(key => {
+            const p = PANELS[key];
+            let count = '';
+            if (key === 'registrations' && regCount) count = `<span class="count">${regCount}</span>`;
+            if (key === 'tours' && tourCount) count = `<span class="count">${tourCount}</span>`;
+            if (key === 'announcements' && annCount) count = `<span class="count">${annCount}</span>`;
+            html += `<button class="nav-link" data-panel="${key}" onclick="renderPanel('${key}')">
+                <i class="fas ${p.icon}" aria-hidden="true"></i>
+                <span>${escapeHTML(p.title)}</span>${count}
+            </button>`;
+        });
+    });
+
+    html += `<div class="sidebar-footer">
+        <button class="nav-link logout-link" onclick="logout()">
+            <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Logout
+        </button>
+    </div>`;
+
+    $('#sidebar').innerHTML = html;
+}
+
+/* ====================================================================
+   PANEL RENDERERS
+   ==================================================================== */
+const RENDERERS = {};
+
+/* ---------- DASHBOARD ---------- */
+RENDERERS.dashboard = function() {
+    const data = loadData();
+    const regs = store.get(REGISTRATIONS_KEY, []);
+    const tours = store.get(TOURS_KEY, []);
+    const students = store.get(STUDENTS_KEY, []);
+    const announcements = store.get(ANNOUNCEMENTS_KEY, []);
+    const audit = store.get(AUDIT_KEY, []).slice(0, 8);
+
+    return `
+        <div class="panel-header">
+            <h2>Welcome back, Admin</h2>
+            <p>Real-time overview of school operations and content.</p>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-value">${regs.length}</div>
+                <div class="kpi-label">Registrations</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">${tours.length}</div>
+                <div class="kpi-label">Tour Requests</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">${students.length || data.stats.students}</div>
+                <div class="kpi-label">Total Students</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">${announcements.length}</div>
+                <div class="kpi-label">Announcements</div>
+            </div>
+        </div>
+
+        <div class="panel-card">
+            <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+            <div class="btn-row">
+                <button class="btn btn-primary" onclick="renderPanel('school')"><i class="fas fa-school"></i> Edit School Info</button>
+                <button class="btn btn-primary" onclick="renderPanel('registrations')"><i class="fas fa-user-plus"></i> View Registrations</button>
+                <button class="btn btn-primary" onclick="renderPanel('announcements')"><i class="fas fa-bullhorn"></i> New Announcement</button>
+                <button class="btn btn-primary" onclick="renderPanel('fees')"><i class="fas fa-coins"></i> Edit Fees</button>
+                <button class="btn btn-ghost" onclick="renderPanel('backup')"><i class="fas fa-download"></i> Backup Data</button>
+            </div>
+        </div>
+
+        <div class="panel-card">
+            <h3><i class="fas fa-history"></i> Recent Activity</h3>
+            ${audit.length ? `
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Time</th><th>Action</th><th>Target</th><th>User</th></tr></thead>
+                        <tbody>
+                            ${audit.map(a => `<tr>
+                                <td>${new Date(a.time).toLocaleString()}</td>
+                                <td>${escapeHTML(a.action)}</td>
+                                <td>${escapeHTML(a.target || '—')}</td>
+                                <td>${escapeHTML(a.user || 'system')}</td>
+                            </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            ` : '<div class="empty-state"><i class="fas fa-history"></i>No activity yet.</div>'}
+        </div>
+    `;
+};
+
+/* ---------- SCHOOL INFO ---------- */
+RENDERERS.school = function() {
+    const s = loadData().school;
+    return `
+        <div class="panel-header">
+            <h2>School Information</h2>
+            <p>This data controls the homepage header, footer, and contact sections.</p>
+        </div>
+        <div class="panel-card">
+            <div class="form-grid">
+                ${field('School Name', 'sc_name', s.name)}
+                ${field('Short Name', 'sc_short', s.shortName)}
+                ${field('Motto', 'sc_motto', s.motto)}
+                ${field('Founded (Year)', 'sc_founded', s.founded, { type: 'number' })}
+                ${field('Phone', 'sc_phone', s.phone)}
+                ${field('WhatsApp', 'sc_whatsapp', s.whatsapp)}
+                ${field('Email', 'sc_email', s.email, { type: 'email' })}
+                ${field('Hours', 'sc_hours', s.hours)}
+            </div>
+            ${field('Location', 'sc_location', s.location)}
+            ${field('Address', 'sc_address', s.address)}
+            <div class="form-grid">
+                ${field('Latitude', 'sc_lat', s.coordinates?.lat, { type: 'number' })}
+                ${field('Longitude', 'sc_lng', s.coordinates?.lng, { type: 'number' })}
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-emerald" onclick="saveSchool()"><i class="fas fa-save"></i> Save Changes</button>
+                <button class="btn btn-ghost" onclick="renderPanel('school')"><i class="fas fa-undo"></i> Reset</button>
+            </div>
+        </div>
+    `;
+};
+
+function saveSchool() {
+    const data = loadData();
+    data.school = {
+        name: $('#sc_name').value.trim(),
+        shortName: $('#sc_short').value.trim(),
+        motto: $('#sc_motto').value.trim(),
+        founded: +$('#sc_founded').value || 2002,
+        phone: $('#sc_phone').value.trim(),
+        whatsapp: $('#sc_whatsapp').value.trim(),
+        email: $('#sc_email').value.trim(),
+        location: $('#sc_location').value.trim(),
+        address: $('#sc_address').value.trim(),
+        hours: $('#sc_hours').value.trim(),
+        coordinates: {
+            lat: +$('#sc_lat').value || 0,
+            lng: +$('#sc_lng').value || 0
+        }
+    };
+    saveData(data);
+    toast('School info saved');
+    renderPanel('school');
+}
+
+/* ---------- STATS ---------- */
+RENDERERS.stats = function() {
+    const s = loadData().stats;
+    return `
+        <div class="panel-header">
+            <h2>Statistics</h2>
+            <p>Counters shown on the homepage hero and stats section.</p>
+        </div>
+        <div class="panel-card">
+            <div class="form-grid">
+                ${field('Enrolled Students', 'st_students', s.students, { type: 'number' })}
+                ${field('University Placement (%)', 'st_placement', s.universityPlacement, { type: 'number' })}
+                ${field('Extracurricular Clubs', 'st_clubs', s.clubs, { type: 'number' })}
+                ${field('Faculty Members', 'st_faculty', s.faculty, { type: 'number' })}
+                ${field('Nationalities', 'st_nationalities', s.nationalities, { type: 'number' })}
+                ${field('Exam Pass Rate (%)', 'st_passrate', s.examPassRate, { type: 'number' })}
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-emerald" onclick="saveStats()"><i class="fas fa-save"></i> Save</button>
+            </div>
+        </div>
+    `;
+};
+
+function saveStats() {
+    const data = loadData();
+    data.stats = {
+        students: +$('#st_students').value || 0,
+        universityPlacement: +$('#st_placement').value || 0,
+        clubs: +$('#st_clubs').value || 0,
+        faculty: +$('#st_faculty').value || 0,
+        nationalities: +$('#st_nationalities').value || 0,
+        examPassRate: +$('#st_passrate').value || 0
+    };
+    saveData(data);
+    toast('Stats saved');
+    renderPanel('stats');
+}
+
+/* ---------- PROGRAMS ---------- */
+RENDERERS.programs = function() {
+    const items = loadData().programs || [];
+    return `
+        <div class="panel-header">
+            <h2>Programs</h2>
+            <p>Program cards on the homepage. Order matters — they appear in this order.</p>
+        </div>
+        <div id="programsList">
+            ${items.map((p, i) => `
+                <div class="item-card">
+                    <i class="fas ${escapeHTML(p.icon || 'fa-book')} item-icon"></i>
+                    <div class="item-body">
+                        <strong>${escapeHTML(p.title)}</strong>
+                        <span>${escapeHTML(p.meta || '')} · ${escapeHTML((p.desc || '').substring(0, 80))}${p.desc && p.desc.length > 80 ? '…' : ''}</span>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn btn-ghost btn-sm" onclick="editProgram(${i})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteItem('programs', ${i})"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('')}
+        </div>
+        <div id="programsEdit"></div>
+        <div class="btn-row">
+            <button class="btn btn-primary" onclick="editProgram('new')"><i class="fas fa-plus"></i> Add Program</button>
+        </div>
+    `;
+};
+
+function editProgram(index) {
+    const data = loadData();
+    const isNew = index === 'new';
+    const item = isNew
+        ? { meta: '', title: '', icon: 'fa-book', desc: '', highlights: [], href: '' }
+        : data.programs[index];
+    $('#programsEdit').innerHTML = `
+        <div class="edit-panel">
+            <h4>${isNew ? 'New Program' : 'Edit: ' + escapeHTML(item.title)}</h4>
+            <div class="form-grid">
+                ${field('Meta (e.g. Grade 9–10)', 'pg_meta', item.meta)}
+                ${field('Title', 'pg_title', item.title)}
+                ${field('Icon (Font Awesome class)', 'pg_icon', item.icon, { hint: 'e.g. fa-graduation-cap' })}
+                ${field('Link', 'pg_href', item.href)}
+            </div>
+            ${field('Description', 'pg_desc', item.desc, { type: 'textarea' })}
+            ${field('Highlights (one per line)', 'pg_highlights', (item.highlights || []).join('\n'), { type: 'textarea' })}
+            <div class="btn-row">
+                <button class="btn btn-emerald" onclick="saveProgram(${JSON.stringify(index)})"><i class="fas fa-save"></i> Save</button>
+                <button class="btn btn-ghost" onclick="renderPanel('programs')"><i class="fas fa-times"></i> Cancel</button>
+            </div>
+        </div>
+    `;
+}
+
+function saveProgram(index) {
+    const data = loadData();
+    const item = {
+        meta: $('#pg_meta').value.trim(),
+        title: $('#pg_title').value.trim(),
+        icon: $('#pg_icon').value.trim() || 'fa-book',
+        desc: $('#pg_desc').value.trim(),
+        highlights: $('#pg_highlights').value.split('\n').map(x => x.trim()).filter(Boolean),
+        href: $('#pg_href').value.trim()
+    };
+    if (!item.title) { toast('Title is required', true); return; }
+    if (index === 'new') {
+        data.programs.push(item);
+        logAudit('created program', item.title);
+    } else {
+        data.programs[index] = item;
+        logAudit('updated program', item.title);
+    }
+    saveData(data);
+    toast('Program saved');
+    renderPanel('programs');
+}
+
+function deleteItem(arrayKey, index) {
+    if (!confirm(`Delete "${arrayKey}" item #${index + 1}?`)) return;
+    const data = loadData();
+    data[arrayKey].splice(index, 1);
+    saveData(data);
+    logAudit('deleted item', `${arrayKey}[${index}]`);
+    toast('Item deleted');
+    renderPanel(arrayKey);
+}
+
+/* ---------- GENERIC ARRAY EDITOR ---------- */
+function genericArrayPanel(arrayKey, panelTitle, description, fieldsSpec, primaryField) {
+    const items = loadData()[arrayKey] || [];
+    const render = items.map((item, i) => {
+        const primary = item[primaryField] || item[fieldsSpec[0].key] || `Item ${i + 1}`;
+        const subtitle = fieldsSpec.slice(1, 2).map(f => item[f.key]).filter(Boolean)[0] || '';
+        return `
+            <div class="item-card">
+                <i class="fas ${item.icon || 'fa-circle-info'} item-icon"></i>
+                <div class="item-body">
+                    <strong>${escapeHTML(primary)}</strong>
+                    <span>${escapeHTML(String(subtitle).substring(0, 100))}</span>
+                </div>
+                <div class="item-actions">
+                    <button class="btn btn-ghost btn-sm" onclick="editGeneric('${arrayKey}', ${i})"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteItem('${arrayKey}', ${i})"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    return `
+        <div class="panel-header"><h2>${escapeHTML(panelTitle)}</h2><p>${escapeHTML(description)}</p></div>
+        <div>${render || '<div class="empty-state"><i class="fas fa-inbox"></i>No items yet.</div>'}</div>
+        <div id="genericEdit"></div>
+        <div class="btn-row">
+            <button class="btn btn-primary" onclick="editGeneric('${arrayKey}', 'new')"><i class="fas fa-plus"></i> Add New</button>
+        </div>
+    `;
+}
+
+function editGeneric(arrayKey, index) {
+    const specs = FIELD_SPECS[arrayKey];
+    if (!specs) { toast('Unknown array: ' + arrayKey, true); return; }
+    const data = loadData();
+    const isNew = index === 'new';
+    const item = isNew ? {} : data[arrayKey][index];
+    const fieldsHtml = specs.map(s => field(s.label, `gen_${s.key}`, item[s.key], s)).join('');
+    $('#genericEdit').innerHTML = `
+        <div class="edit-panel">
+            <h4>${isNew ? 'New Item' : 'Edit Item'}</h4>
+            ${fieldsHtml}
+            <div class="btn-row">
+                <button class="btn btn-emerald" onclick="saveGeneric('${arrayKey}', ${JSON.stringify(index)})"><i class="fas fa-save"></i> Save</button>
+                <button class="btn btn-ghost" onclick="renderPanel('${arrayKey}')"><i class="fas fa-times"></i> Cancel</button>
+            </div>
+        </div>
+    `;
+    $('#genericEdit').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function saveGeneric(arrayKey, index) {
+    const specs = FIELD_SPECS[arrayKey];
+    const data = loadData();
+    const item = {};
+    specs.forEach(s => {
+        const el = $('#gen_' + s.key);
+        let val = el.value;
+        if (s.type === 'number') val = +val || 0;
+        if (s.type === 'checkbox') val = el.checked;
+        if (s.type === 'lines') val = val.split('\n').map(x => x.trim()).filter(Boolean);
+        item[s.key] = val;
+    });
+    if (index === 'new') {
+        data[arrayKey].push(item);
+        logAudit('created', arrayKey);
+    } else {
+        data[arrayKey][index] = item;
+        logAudit('updated', arrayKey);
+    }
+    saveData(data);
+    toast('Saved');
+    renderPanel(arrayKey);
+}
+
+/* ---------- FIELD SPECS ---------- */
+const FIELD_SPECS = {
+    programs: null, // handled specially
+    testimonials: [
+        { key: 'text', label: 'Quote', type: 'textarea' },
+        { key: 'author', label: 'Author' },
+        { key: 'role', label: 'Role' },
+        { key: 'consentOn', label: 'Consent Date', type: 'date' },
+        { key: 'verified', label: 'Verified (has consent on file)', type: 'checkbox' }
+    ],
+    faqs: [
+        { key: 'q', label: 'Question', type: 'textarea' },
+        { key: 'a', label: 'Answer', type: 'textarea' }
+    ],
+    services: [
+        { key: 'icon', label: 'Icon (Font Awesome)', hint: 'e.g. fa-book-open' },
+        { key: 'title', label: 'Title' },
+        { key: 'desc', label: 'Description', type: 'textarea' },
+        { key: 'href', label: 'Link' },
+        { key: 'badge', label: 'Badge (optional)' }
+    ],
+    accreditations: [
+        { key: 'name', label: 'Body Name' },
+        { key: 'body', label: 'Description' },
+        { key: 'href', label: 'Verification URL' },
+        { key: 'verify', label: 'Link Label' }
+    ],
+    keyDates: [
+        { key: 'emoji', label: 'Emoji' },
+        { key: 'label', label: 'Label' },
+        { key: 'date', label: 'Date' }
+    ],
+    privacy: [
+        { key: 'h', label: 'Heading' },
+        { key: 'p', label: 'Paragraph', type: 'textarea' }
+    ],
+    admissionsSteps: [
+        { key: 'title', label: 'Title' },
+        { key: 'desc', label: 'Description', type: 'textarea' },
+        { key: 'dur', label: 'Duration' }
+    ]
+};
+
+/* ---------- TESTIMONIALS ---------- */
+RENDERERS.testimonials = function() {
+    return genericArrayPanel('testimonials', 'Testimonials', 'Quotes shown on the homepage. Only publish testimonials with consent on file.', FIELD_SPECS.testimonials, 'author');
+};
+
+/* ---------- FAQS ---------- */
+RENDERERS.faqs = function() {
+    return genericArrayPanel('faqs', 'FAQs', 'Frequently asked questions shown on the homepage. Schema.org markup is generated automatically.', FIELD_SPECS.faqs, 'q');
+};
+
+/* ---------- SERVICES ---------- */
+RENDERERS.services = function() {
+    return genericArrayPanel('services', 'Digital Services', 'Service cards on the homepage Digital Ecosystem section.', FIELD_SPECS.services, 'title');
+};
+
+/* ---------- ACCREDITATIONS ---------- */
+RENDERERS.accreditations = function() {
+    return genericArrayPanel('accreditations', 'Accreditations', 'Verification badges. Every item must link to the issuing body.', FIELD_SPECS.accreditations, 'name');
+};
+
+/* ---------- KEY DATES ---------- */
+RENDERERS.keyDates = function() {
+    return genericArrayPanel('keyDates', 'Key Academic Dates', 'Date widgets shown on the homepage.', FIELD_SPECS.keyDates, 'label');
+};
+
+/* ---------- PRIVACY ---------- */
+RENDERERS.privacy = function() {
+    return genericArrayPanel('privacy', 'Privacy Policy', 'Sections of the privacy policy shown in the homepage modal.', FIELD_SPECS.privacy, 'h');
+};
+
+/* ---------- ADMISSIONS STEPS ---------- */
+RENDERERS.steps = function() {
+    return genericArrayPanel('admissionsSteps', 'Admissions Steps', 'The 5-step admissions process shown on the homepage.', FIELD_SPECS.admissionsSteps, 'title');
+};
+
+/* ---------- TICKER ---------- */
+RENDERERS.ticker = function() {
+    const items = loadData().ticker || [];
+    return `
+        <div class="panel-header">
+            <h2>Ticker</h2>
+            <p>Scrolling announcements at the top of the homepage. One per line.</p>
+        </div>
+        <div class="panel-card">
+            ${field('Ticker Items (one per line)', 'ticker_text', items.join('\n'), { type: 'textarea' })}
+            <div class="btn-row">
+                <button class="btn btn-emerald" onclick="saveTicker()"><i class="fas fa-save"></i> Save</button>
+            </div>
+        </div>
+    `;
+};
+
+function saveTicker() {
+    const data = loadData();
+    data.ticker = $('#ticker_text').value.split('\n').map(x => x.trim()).filter(Boolean);
+    saveData(data);
+    toast('Ticker saved');
+    renderPanel('ticker');
+}
+
+/* ---------- FEES ---------- */
+RENDERERS.fees = function() {
+    const f = loadData().fees;
+    const tuitionLines = f.tuition.map(row => row.join(' | ')).join('\n');
+    const addonLines = f.addons.map(row => row.join(' | ')).join('\n');
+    return `
+        <div class="panel-header">
+            <h2>Fees</h2>
+            <p>Tuition and add-ons shown on the homepage fees section.</p>
+        </div>
+        <div class="panel-card">
+            ${field('Academic Year', 'fees_year', f.academicYear)}
+        </div>
+        <div class="panel-card">
+            <h3><i class="fas fa-money-bill-wave"></i> Tuition (per term)</h3>
+            ${field('One row per line: Grade | Amount', 'fees_tuition', tuitionLines, { type: 'textarea', hint: 'Format: Grade 9 | 18,000' })}
+        </div>
+        <div class="panel-card">
+            <h3><i class="fas fa-plus-circle"></i> Add-ons</h3>
+            ${field('One row per line: Item | Amount | Note', 'fees_addons', addonLines, { type: 'textarea', hint: 'Format: School bus | 3,500 | Per term' })}
+        </div>
+        <div class="panel-card">
+            ${field('Note shown below the tables', 'fees_note', f.note, { type: 'textarea' })}
+            <div class="btn-row">
+                <button class="btn btn-emerald" onclick="saveFees()"><i class="fas fa-save"></i> Save Fees</button>
+            </div>
+        </div>
+    `;
+};
+
+function saveFees() {
+    const data = loadData();
+    const parseRows = (text) => text.split('\n').map(l => l.split('|').map(c => c.trim()).filter(Boolean)).filter(r => r.length);
+    data.fees = {
+        academicYear: $('#fees_year').value.trim(),
+        tuitionHeader: ['Grade', 'Per term (ETB)'],
+        tuition: parseRows($('#fees_tuition').value),
+        addonsHeader: ['Item', 'Amount (ETB)', 'Note'],
+        addons: parseRows($('#fees_addons').value),
+        note: $('#fees_note').value.trim()
+    };
+    saveData(data);
+    toast('Fees saved');
+    renderPanel('fees');
+}
+
+/* ---------- OUTCOMES ---------- */
+RENDERERS.outcomes = function() {
+    const o = loadData().outcomes;
+    const rowsText = o.rows.map(row => row.join(' | ')).join('\n');
+    return `
+        <div class="panel-header">
+            <h2>Outcomes</h2>
+            <p>Year-by-year results. Cited outcomes build trust — be accurate.</p>
+        </div>
+        <div class="panel-card">
+            ${field('Table Header (comma-separated)', 'out_header', o.header.join(', '))}
+            ${field('Rows (one per line: Year | Cohort | Pass% | Placement% | Destinations)', 'out_rows', rowsText, { type: 'textarea' })}
+            ${field('Source note', 'out_note', o.note, { type: 'textarea' })}
+            <div class="btn-row">
+                <button class="btn btn-emerald" onclick="saveOutcomes()"><i class="fas fa-save"></i> Save</button>
+            </div>
+        </div>
+    `;
+};
+
+function saveOutcomes() {
+    const data = loadData();
+    data.outcomes = {
+        header: $('#out_header').value.split(',').map(x => x.trim()).filter(Boolean),
+        rows: $('#out_rows').value.split('\n').map(l => l.split('|').map(c => c.trim())).filter(r => r.length > 1),
+        note: $('#out_note').value.trim()
+    };
+    saveData(data);
+    toast('Outcomes saved');
+    renderPanel('outcomes');
+}
+
+/* ---------- REGISTRATIONS ---------- */
+RENDERERS.registrations = function() {
+    const regs = store.get(REGISTRATIONS_KEY, []);
+    return `
+        <div class="panel-header">
+            <h2>Registrations</h2>
+            <p>Submitted through the homepage pre-registration form.</p>
+        </div>
+        <div class="panel-card">
+            <div class="btn-row" style="margin-bottom:1rem;">
+                <button class="btn btn-primary" onclick="exportCSV('${REGISTRATIONS_KEY}', 'registrations.csv')"><i class="fas fa-download"></i> Export CSV</button>
+                <button class="btn btn-danger" onclick="clearKey('${REGISTRATIONS_KEY}')"><i class="fas fa-trash"></i> Clear All</button>
+            </div>
+            ${regs.length ? `
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Grade</th><th>Submitted</th></tr></thead>
+                        <tbody>
+                            ${regs.map(r => `<tr>
+                                <td>${escapeHTML(r.name)}</td>
+                                <td>${escapeHTML(r.email)}</td>
+                                <td>${escapeHTML(r.phone || '—')}</td>
+                                <td>${escapeHTML(r.grade)}</td>
+                                <td>${r.savedAt ? new Date(r.savedAt).toLocaleString() : '—'}</td>
+                            </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            ` : '<div class="empty-state"><i class="fas fa-inbox"></i>No registrations yet.</div>'}
+        </div>
+    `;
+};
+
+/* ---------- TOURS ---------- */
+RENDERERS.tours = function() {
+    const tours = store.get(TOURS_KEY, []);
+    return `
+        <div class="panel-header">
+            <h2>Tour Requests</h2>
+            <p>Booked from the homepage tour form.</p>
+        </div>
+        <div class="panel-card">
+            <div class="btn-row" style="margin-bottom:1rem;">
+                <button class="btn btn-primary" onclick="exportCSV('${TOURS_KEY}', 'tours.csv')"><i class="fas fa-download"></i> Export CSV</button>
+                <button class="btn btn-danger" onclick="clearKey('${TOURS_KEY}')"><i class="fas fa-trash"></i> Clear All</button>
+            </div>
+            ${tours.length ? `
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Name</th><th>Date</th><th>Time</th><th>Phone</th><th>Email</th><th>Grade</th></tr></thead>
+                        <tbody>
+                            ${tours.map(t => `<tr>
+                                <td>${escapeHTML(t.name)}</td>
+                                <td>${escapeHTML(t.date)}</td>
+                                <td>${escapeHTML(t.time)}</td>
+                                <td>${escapeHTML(t.phone)}</td>
+                                <td>${escapeHTML(t.email)}</td>
+                                <td>${escapeHTML(t.grade)}</td>
+                            </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            ` : '<div class="empty-state"><i class="fas fa-calendar"></i>No tour requests yet.</div>'}
+        </div>
+    `;
+};
+
+/* ---------- STUDENTS ---------- */
+RENDERERS.students = function() {
+    const students = store.get(STUDENTS_KEY, []);
+    return `
+        <div class="panel-header">
+            <h2>Students</h2>
+            <p>Master student database. Feeds grades, reports, and parent linking.</p>
+        </div>
+        <div class="panel-card">
+            <div class="btn-row" style="margin-bottom:1rem;">
+                <button class="btn btn-primary" onclick="editStudent('new')"><i class="fas fa-plus"></i> Add Student</button>
+                <button class="btn btn-ghost" onclick="exportCSV('${STUDENTS_KEY}', 'students.csv')"><i class="fas fa-download"></i> Export CSV</button>
+            </div>
+            <div id="studentEdit"></div>
+            ${students.length ? `
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>ID</th><th>Name</th><th>Grade</th><th>Status</th><th>Fee Paid</th><th>Parent Phone</th><th></th></tr></thead>
+                        <tbody>
+                            ${students.map((s, i) => `<tr>
+                                <td>${escapeHTML(s.id)}</td>
+                                <td>${escapeHTML(s.name)}</td>
+                                <td>${escapeHTML(s.grade)}</td>
+                                <td>${escapeHTML(s.status)}</td>
+                                <td>${escapeHTML(String(s.feePaid || 0))}</td>
+                                <td>${escapeHTML(s.parentPhone || '—')}</td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm" onclick="editStudent(${i})"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-danger btn-sm" onclick="deleteStudent(${i})"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            ` : '<div class="empty-state"><i class="fas fa-users"></i>No students yet.</div>'}
+        </div>
+    `;
+};
+
+function editStudent(index) {
+    const students = store.get(STUDENTS_KEY, []);
+    const isNew = index === 'new';
+    const s = isNew ? { id: '', name: '', grade: '9', status: 'Active', feePaid: 0, parentPhone: '' } : students[index];
+    $('#studentEdit').innerHTML = `
+        <div class="edit-panel">
+            <h4>${isNew ? 'New Student' : 'Edit: ' + escapeHTML(s.name)}</h4>
+            <div class="form-grid">
+                ${field('Student ID', 'stu_id', s.id, { hint: 'e.g. MCS-G9-0001' })}
+                ${field('Full Name', 'stu_name', s.name)}
+                ${field('Grade', 'stu_grade', s.grade)}
+                ${field('Status', 'stu_status', s.status, { type: 'select', options: ['Active', 'Pending', 'Graduated', 'Inactive'] })}
+                ${field('Fee Paid (ETB)', 'stu_fee', s.feePaid, { type: 'number' })}
+                ${field('Parent Phone', 'stu_parent', s.parentPhone)}
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-emerald" onclick="saveStudent(${JSON.stringify(index)})"><i class="fas fa-save"></i> Save</button>
+                <button class="btn btn-ghost" onclick="renderPanel('students')"><i class="fas fa-times"></i> Cancel</button>
+            </div>
+        </div>
+    `;
+    $('#studentEdit').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function saveStudent(index) {
+    const students = store.get(STUDENTS_KEY, []);
+    const item = {
+        id: $('#stu_id').value.trim(),
+        name: $('#stu_name').value.trim(),
+        grade: $('#stu_grade').value.trim(),
+        status: $('#stu_status').value,
+        feePaid: +$('#stu_fee').value || 0,
+        parentPhone: $('#stu_parent').value.trim()
+    };
+    if (!item.id || !item.name) { toast('ID and name required', true); return; }
+    if (index === 'new') students.push(item);
+    else students[index] = item;
+    store.set(STUDENTS_KEY, students);
+    logAudit(index === 'new' ? 'created student' : 'updated student', item.name);
+    toast('Student saved');
+    renderPanel('students');
+}
+
+function deleteStudent(index) {
+    if (!confirm('Delete this student?')) return;
+    const students = store.get(STUDENTS_KEY, []);
+    const name = students[index]?.name;
+    students.splice(index, 1);
+    store.set(STUDENTS_KEY, students);
+    logAudit('deleted student', name);
+    toast('Student deleted');
+    renderPanel('students');
+}
+
+/* ---------- GRADES ---------- */
+RENDERERS.grades = function() {
+    const grades = store.get(GRADES_KEY, []);
+    return `
+        <div class="panel-header">
+            <h2>Grades</h2>
+            <p>Grade records. Import from CSV or edit inline.</p>
+        </div>
+        <div class="panel-card">
+            <div class="btn-row" style="margin-bottom:1rem;">
+                <button class="btn btn-primary" onclick="importGradesCSV()"><i class="fas fa-upload"></i> Import CSV</button>
+                <button class="btn btn-ghost" onclick="exportCSV('${GRADES_KEY}', 'grades.csv')"><i class="fas fa-download"></i> Export CSV</button>
+            </div>
+            ${grades.length ? `
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Student ID</th><th>Subject</th><th>Score</th><th>Exam Type</th></tr></thead>
+                        <tbody>
+                            ${grades.slice(0, 50).map(g => `<tr>
+                                <td>${escapeHTML(g.student_id || g.studentId || '—')}</td>
+                                <td>${escapeHTML(g.subject || '—')}</td>
+                                <td>${escapeHTML(String(g.score ?? '—'))}</td>
+                                <td>${escapeHTML(g.exam_type || g.examType || '—')}</td>
+                            </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                ${grades.length > 50 ? `<p style="margin-top:0.8rem; font-size:0.78rem; color:var(--mcs-gray);">Showing first 50 of ${grades.length}.</p>` : ''}
+            ` : '<div class="empty-state"><i class="fas fa-clipboard-list"></i>No grades yet. Import a CSV to start.</div>'}
+        </div>
+    `;
+};
+
+function importGradesCSV() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.csv';
+    input.onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const text = ev.target.result;
+            const lines = text.split('\n').filter(l => l.trim());
+            if (lines.length < 2) { toast('CSV is empty', true); return; }
+            const headers = lines[0].split(',').map(h => h.trim());
+            const rows = lines.slice(1).map(line => {
+                const vals = line.split(',').map(v => v.trim());
+                const obj = {};
+                headers.forEach((h, i) => obj[h] = vals[i] || '');
+                return obj;
+            });
+            const existing = store.get(GRADES_KEY, []);
+            existing.push(...rows);
+            store.set(GRADES_KEY, existing);
+            logAudit('imported grades CSV', `${rows.length} rows`);
+            toast(`Imported ${rows.length} grade records`);
+            renderPanel('grades');
+        };
+        reader.readAsText(file);
+    };
+    input.click();
+}
+
+/* ---------- PARENTS ---------- */
+RENDERERS.parents = function() {
+    const parents = store.get(PARENTS_KEY, []);
+    return `
+        <div class="panel-header">
+            <h2>Parents</h2>
+            <p>Parent accounts and student linking.</p>
+        </div>
+        <div class="panel-card">
+            <div class="btn-row" style="margin-bottom:1rem;">
+                <button class="btn btn-primary" onclick="editParent('new')"><i class="fas fa-plus"></i> Add Parent</button>
+            </div>
+            <div id="parentEdit"></div>
+            ${parents.length ? `
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Linked Students</th><th></th></tr></thead>
+                        <tbody>
+                            ${parents.map((p, i) => `<tr>
+                                <td>${escapeHTML(p.name)}</td>
+                                <td>${escapeHTML(p.email)}</td>
+                                <td>${escapeHTML(p.phone || '—')}</td>
+                                <td>${(p.linkedStudents || []).length} linked</td>
+                                <td>
+                                    <button class="btn btn-ghost btn-sm" onclick="editParent(${i})"><i class="fas fa-edit"></i></button>
+                                    <button class="btn btn-danger btn-sm" onclick="deleteParent(${i})"><i class="fas fa-trash"></i></button>
+                                </td>
+                            </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            ` : '<div class="empty-state"><i class="fas fa-user-friends"></i>No parents yet.</div>'}
+        </div>
+    `;
+};
+
+function editParent(index) {
+    const parents = store.get(PARENTS_KEY, []);
+    const students = store.get(STUDENTS_KEY, []);
+    const isNew = index === 'new';
+    const p = isNew ? { id: '', name: '', email: '', phone: '', linkedStudents: [] } : parents[index];
+    const studentChecks = students.map(s => `
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;padding:4px 0;">
+            <input type="checkbox" class="parent_students_cb" value="${escapeHTML(s.id)}" ${(p.linkedStudents || []).includes(s.id) ? 'checked' : ''} style="width:auto;">
+            ${escapeHTML(s.name)} (${escapeHTML(s.id)})
+        </label>
+    `).join('');
+    $('#parentEdit').innerHTML = `
+        <div class="edit-panel">
+            <h4>${isNew ? 'New Parent' : 'Edit: ' + escapeHTML(p.name)}</h4>
+            <div class="form-grid">
+                ${field('Parent ID', 'par_id', p.id, { hint: 'e.g. PAR-001' })}
+                ${field('Full Name', 'par_name', p.name)}
+                ${field('Email', 'par_email', p.email, { type: 'email' })}
+                ${field('Phone', 'par_phone', p.phone)}
+            </div>
+            <div class="form-group">
+                <label>Linked Students</label>
+                ${studentChecks || '<div style="font-size:0.8rem;color:var(--mcs-gray);">No students yet — add students first.</div>'}
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-emerald" onclick="saveParent(${JSON.stringify(index)})"><i class="fas fa-save"></i> Save</button>
+                <button class="btn btn-ghost" onclick="renderPanel('parents')"><i class="fas fa-times"></i> Cancel</button>
+            </div>
+        </div>
+    `;
+    $('#parentEdit').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function saveParent(index) {
+    const parents = store.get(PARENTS_KEY, []);
+    const linked = [...document.querySelectorAll('.parent_students_cb:checked')].map(cb => cb.value);
+    const item = {
+        id: $('#par_id').value.trim(),
+        name: $('#par_name').value.trim(),
+        email: $('#par_email').value.trim(),
+        phone: $('#par_phone').value.trim(),
+        linkedStudents: linked
+    };
+    if (!item.id || !item.name) { toast('ID and name required', true); return; }
+    if (index === 'new') parents.push(item);
+    else parents[index] = item;
+    store.set(PARENTS_KEY, parents);
+    logAudit(index === 'new' ? 'created parent' : 'updated parent', item.name);
+    toast('Parent saved');
+    renderPanel('parents');
+}
+
+function deleteParent(index) {
+    if (!confirm('Delete this parent account?')) return;
+    const parents = store.get(PARENTS_KEY, []);
+    parents.splice(index, 1);
+    store.set(PARENTS_KEY, parents);
+    toast('Parent deleted');
+    renderPanel('parents');
+}
+
+/* ---------- ANNOUNCEMENTS ---------- */
+RENDERERS.announcements = function() {
+    const anns = store.get(ANNOUNCEMENTS_KEY, []);
+    return `
+        <div class="panel-header">
+            <h2>Announcements</h2>
+            <p>News and announcements. Published items appear in feeds.</p>
+        </div>
+        <div class="panel-card">
+            <div class="btn-row" style="margin-bottom:1rem;">
+                <button class="btn btn-primary" onclick="editAnnouncement('new')"><i class="fas fa-plus"></i> New Announcement</button>
+            </div>
+            <div id="annEdit"></div>
+            ${anns.length ? anns.map((a, i) => `
+                <div class="item-card">
+                    <i class="fas fa-bullhorn item-icon"></i>
+                    <div class="item-body">
+                        <strong>${escapeHTML(a.title)}</strong>
+                        <span>${escapeHTML(a.type || 'News')} · ${escapeHTML(a.date || '')} · ${escapeHTML(a.status || 'draft')}</span>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn btn-ghost btn-sm" onclick="editAnnouncement(${i})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteAnnouncement(${i})"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('') : '<div class="empty-state"><i class="fas fa-bullhorn"></i>No announcements yet.</div>'}
+        </div>
+    `;
+};
+
+function editAnnouncement(index) {
+    const anns = store.get(ANNOUNCEMENTS_KEY, []);
+    const isNew = index === 'new';
+    const a = isNew ? { title: '', content: '', type: 'News', date: new Date().toISOString().split('T')[0], status: 'published' } : anns[index];
+    $('#annEdit').innerHTML = `
+        <div class="edit-panel">
+            <h4>${isNew ? 'New Announcement' : 'Edit: ' + escapeHTML(a.title)}</h4>
+            <div class="form-grid">
+                ${field('Title', 'ann_title', a.title)}
+                ${field('Type', 'ann_type', a.type, { type: 'select', options: ['News', 'Event', 'Urgent', 'Holiday'] })}
+                ${field('Date', 'ann_date', a.date, { type: 'date' })}
+                ${field('Status', 'ann_status', a.status, { type: 'select', options: ['published', 'draft'] })}
+            </div>
+            ${field('Content', 'ann_content', a.content, { type: 'textarea' })}
+            <div class="btn-row">
+                <button class="btn btn-emerald" onclick="saveAnnouncement(${JSON.stringify(index)})"><i class="fas fa-save"></i> Save</button>
+                <button class="btn btn-ghost" onclick="renderPanel('announcements')"><i class="fas fa-times"></i> Cancel</button>
+            </div>
+        </div>
+    `;
+    $('#annEdit').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function saveAnnouncement(index) {
+    const anns = store.get(ANNOUNCEMENTS_KEY, []);
+    const item = {
+        id: Date.now(),
+        title: $('#ann_title').value.trim(),
+        content: $('#ann_content').value.trim(),
+        type: $('#ann_type').value,
+        date: $('#ann_date').value,
+        status: $('#ann_status').value,
+        createdAt: Date.now()
+    };
+    if (!item.title || !item.content) { toast('Title and content required', true); return; }
+    if (index === 'new') anns.unshift(item);
+    else anns[index] = { ...anns[index], ...item };
+    store.set(ANNOUNCEMENTS_KEY, anns);
+    logAudit(index === 'new' ? 'created announcement' : 'updated announcement', item.title);
+    toast('Announcement saved');
+    renderPanel('announcements');
+}
+
+function deleteAnnouncement(index) {
+    if (!confirm('Delete this announcement?')) return;
+    const anns = store.get(ANNOUNCEMENTS_KEY, []);
+    anns.splice(index, 1);
+    store.set(ANNOUNCEMENTS_KEY, anns);
+    toast('Deleted');
+    renderPanel('announcements');
+}
+
+/* ---------- AUDIT LOG ---------- */
+RENDERERS.audit = function() {
+    const log = store.get(AUDIT_KEY, []);
+    return `
+        <div class="panel-header">
+            <h2>Audit Log</h2>
+            <p>Every admin action is recorded here. Last 200 entries kept.</p>
+        </div>
+        <div class="panel-card">
+            ${log.length ? `
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Time</th><th>Action</th><th>Target</th><th>User</th></tr></thead>
+                        <tbody>
+                            ${log.map(a => `<tr>
+                                <td>${new Date(a.time).toLocaleString()}</td>
+                                <td>${escapeHTML(a.action)}</td>
+                                <td>${escapeHTML(a.target || '—')}</td>
+                                <td>${escapeHTML(a.user || 'system')}</td>
+                            </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            ` : '<div class="empty-state"><i class="fas fa-history"></i>No audit entries yet.</div>'}
+        </div>
+    `;
+};
+
+/* ---------- BACKUP ---------- */
+RENDERERS.backup = function() {
+    return `
+        <div class="panel-header">
+            <h2>Backup & Restore</h2>
+            <p>Export all data as JSON, or restore from a previous backup.</p>
+        </div>
+        <div class="panel-card">
+            <h3><i class="fas fa-download"></i> Export</h3>
+            <p style="font-size:0.85rem; color:var(--mcs-gray); margin-bottom:1rem;">
+                Downloads a single JSON file containing all content, students, grades, parents, announcements, registrations, tours, and audit log.
+            </p>
+            <button class="btn btn-primary" onclick="exportAll()"><i class="fas fa-file-download"></i> Download Full Backup</button>
+        </div>
+        <div class="panel-card">
+            <h3><i class="fas fa-upload"></i> Import</h3>
+            <p style="font-size:0.85rem; color:var(--mcs-gray); margin-bottom:1rem;">
+                Replaces all local data with the contents of a backup file. This cannot be undone.
+            </p>
+            <input type="file" id="backupFile" accept=".json" style="padding:10px; border-radius:40px; border:1px solid var(--mcs-border); width:100%; margin-bottom:1rem;">
+            <button class="btn btn-emerald" onclick="importAll()"><i class="fas fa-upload"></i> Import & Restore</button>
+        </div>
+        <div class="panel-card">
+            <h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+            <p style="font-size:0.85rem; color:var(--mcs-gray); margin-bottom:1rem;">
+                Permanently clears all local data. Use only for a fresh start.
+            </p>
+            <button class="btn btn-danger" onclick="wipeAll()"><i class="fas fa-trash"></i> Wipe All Data</button>
+        </div>
+    `;
+};
+
+function exportAll() {
+    const bundle = {
+        _meta: { exportedAt: new Date().toISOString(), version: 1, app: 'MCS Admin' },
+        data: store.get(DATA_KEY, {}),
+        students: store.get(STUDENTS_KEY, []),
+        grades: store.get(GRADES_KEY, []),
+        parents: store.get(PARENTS_KEY, []),
+        announcements: store.get(ANNOUNCEMENTS_KEY, []),
+        registrations: store.get(REGISTRATIONS_KEY, []),
+        tours: store.get(TOURS_KEY, []),
+        audit: store.get(AUDIT_KEY, [])
+    };
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `mcs-backup-${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    logAudit('exported full backup');
+    toast('Backup downloaded');
+}
+
+function importAll() {
+    const file = $('#backupFile').files[0];
+    if (!file) { toast('Please select a backup file', true); return; }
+    if (!confirm('This will replace all current data. Continue?')) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        try {
+            const bundle = JSON.parse(e.target.result);
+            if (!bundle._meta || bundle._meta.app !== 'MCS Admin') {
+                toast('Invalid backup file', true); return;
+            }
+            if (bundle.data) store.set(DATA_KEY, bundle.data);
+            if (bundle.students) store.set(STUDENTS_KEY, bundle.students);
+            if (bundle.grades) store.set(GRADES_KEY, bundle.grades);
+            if (bundle.parents) store.set(PARENTS_KEY, bundle.parents);
+            if (bundle.announcements) store.set(ANNOUNCEMENTS_KEY, bundle.announcements);
+            if (bundle.registrations) store.set(REGISTRATIONS_KEY, bundle.registrations);
+            if (bundle.tours) store.set(TOURS_KEY, bundle.tours);
+            if (bundle.audit) store.set(AUDIT_KEY, bundle.audit);
+            logAudit('imported full backup');
+            toast('Backup restored');
+            renderPanel('backup');
+        } catch (err) {
+            toast('Failed to parse backup: ' + err.message, true);
+        }
+    };
+    reader.readAsText(file);
+}
+
+function wipeAll() {
+    if (!confirm('⚠️ This will delete ALL local data. Type OK to confirm.')) return;
+    const confirmation = prompt('Type DELETE to wipe all data:');
+    if (confirmation !== 'DELETE') { toast('Cancelled', true); return; }
+    [DATA_KEY, STUDENTS_KEY, GRADES_KEY, PARENTS_KEY, ANNOUNCEMENTS_KEY,
+     REGISTRATIONS_KEY, TOURS_KEY, AUDIT_KEY].forEach(k => localStorage.removeItem(k));
+    toast('All data wiped');
+    renderPanel('dashboard');
+}
+
+/* ---------- CSV EXPORT ---------- */
+function exportCSV(key, filename) {
+    const rows = store.get(key, []);
+    if (!rows.length) { toast('No data to export', true); return; }
+    const headers = Object.keys(rows[0]);
+    const csv = [headers.join(',')]
+        .concat(rows.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(',')))
+        .join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+    logAudit('exported CSV', filename);
+    toast(`Exported ${rows.length} rows to ${filename}`);
+}
+
+function clearKey(key) {
+    if (!confirm('Delete all items in this list? This cannot be undone.')) return;
+    store.remove(key);
+    logAudit('cleared list', key);
+    toast('List cleared');
+    renderPanel(key === REGISTRATIONS_KEY ? 'registrations' : 'tours');
+}
+
+/* ====================================================================
+   PANEL SWITCHING
+   ==================================================================== */
+function renderPanel(id) {
+    if (!PANELS[id]) return;
+    const renderer = RENDERERS[id];
+    if (!renderer) { toast('Panel not implemented: ' + id, true); return; }
+    $('#content').innerHTML = renderer();
+    $('#panelTitle').textContent = PANELS[id].title;
+    $$('.nav-link').forEach(l => l.classList.toggle('active', l.dataset.panel === id));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Close sidebar on mobile
+    if (window.innerWidth <= 900) $('#sidebar').classList.remove('open');
+}
+
+/* ====================================================================
+   SESSION TIMER
+   ==================================================================== */
+function updateSessionTimer() {
+    const s = getSession();
+    if (!s) return;
+    const remaining = Math.max(0, s.expiresAt - Date.now());
+    const mins = Math.floor(remaining / 60000);
+    const secs = Math.floor((remaining % 60000) / 1000);
+    const el = $('#sessionTimer');
+    if (el) el.innerHTML = `<i class="fas fa-clock" aria-hidden="true"></i> <span>${mins}m ${secs.toString().padStart(2, '0')}s</span>`;
+}
+
+/* ====================================================================
+   ACCESSIBILITY + THEME
+   ==================================================================== */
+function initPrefs() {
+    if (store.get('mcs:dark', false)) document.body.classList.add('dark');
+    if (store.get('mcs:highContrast', false)) document.body.classList.add('high-contrast');
+    const font = store.get('mcs:fontSize', 100);
+    document.body.style.fontSize = font + '%';
+
+    let currentFont = font;
+    $('#increaseFont').addEventListener('click', () => {
+        if (currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; store.set('mcs:fontSize', currentFont); }
+    });
+    $('#decreaseFont').addEventListener('click', () => {
+        if (currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; store.set('mcs:fontSize', currentFont); }
+    });
+    $('#highContrast').addEventListener('click', (e) => {
+        const on = document.body.classList.toggle('high-contrast');
+        e.currentTarget.setAttribute('aria-pressed', String(on));
+        store.set('mcs:highContrast', on);
+    });
+    const darkBtn = $('#darkToggle');
+    const isDark = document.body.classList.contains('dark');
+    darkBtn.setAttribute('aria-pressed', String(isDark));
+    darkBtn.textContent = isDark ? '☀️' : '🌙';
+    darkBtn.addEventListener('click', () => {
+        const on = document.body.classList.toggle('dark');
+        darkBtn.setAttribute('aria-pressed', String(on));
+        darkBtn.textContent = on ? '☀️' : '🌙';
+        store.set('mcs:dark', on);
+    });
+}
+
+/* ====================================================================
+   BOOT
+   ==================================================================== */
+function boot() {
+    const session = requireAuth();
+    if (!session) return;
+
+    renderSidebar();
+    renderPanel('dashboard');
+    initPrefs();
+
+    // live clock
+    function tick() {
+        const el = $('#liveClock');
+        if (el) el.textContent = new Date().toLocaleTimeString();
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // session timer
+    updateSessionTimer();
+    setInterval(updateSessionTimer, 1000);
+
+    // auto-extend on interaction
+    ['click', 'keypress'].forEach(evt => {
+        document.addEventListener(evt, extendSession, { passive: true });
+    });
+
+    // periodic expiry check
+    setInterval(() => {
+        if (!getSession()) window.location.href = 'admin-login.html';
+    }, 60000);
+
+    // mobile menu
+    $('#menuToggle').addEventListener('click', () => {
+        const open = $('#sidebar').classList.toggle('open');
+        $('#menuToggle').setAttribute('aria-expanded', String(open));
+    });
+
+    logAudit('dashboard loaded');
+}
+
+document.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>

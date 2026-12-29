@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Pomodoro Room | Elite Focus Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            transition: background 0.3s, color 0.3s;
+            min-height: 100vh;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 48px;
+            border-radius: 12px;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0A192F, #F5B042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--mcs-navy);
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: var(--mcs-gold); }
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--mcs-navy);
+        }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 75px);
+                background: var(--mcs-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: 0.3s;
+                z-index: 999;
+                gap: 1.5rem;
+            }
+            .nav-links.open { left: 0; }
+            .menu-icon { display: block; }
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            padding: 2rem 0;
+            text-align: center;
+            color: white;
+        }
+        .pomodoro-card {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-md);
+            transition: background 0.3s, background-image 0.3s;
+            background-size: cover;
+            background-position: center;
+        }
+        .timer-display {
+            font-size: 5rem;
+            font-weight: 800;
+            font-family: monospace;
+            text-align: center;
+            background: rgba(0,0,0,0.1);
+            backdrop-filter: blur(4px);
+            padding: 1rem;
+            border-radius: 60px;
+            letter-spacing: 4px;
+        }
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        .timer-settings {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .timer-settings input {
+            width: 70px;
+            padding: 6px;
+            border-radius: 40px;
+            text-align: center;
+        }
+        .btn {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-outline {
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid var(--mcs-gold);
+            color: var(--mcs-gold);
+        }
+        .btn-danger {
+            background: #e05a5a;
+            color: white;
+        }
+        .theme-grid {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        .theme-color {
+            width: 40px;
+            height: 40px;
+            border-radius: 60px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .theme-color.selected {
+            border-color: white;
+            box-shadow: 0 0 0 2px var(--mcs-gold);
+        }
+        .bg-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .bg-preview.selected {
+            border-color: var(--mcs-gold);
+        }
+        .note-area {
+            margin-top: 1.5rem;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px;
+            border-radius: 24px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(4px);
+            font-family: inherit;
+            resize: vertical;
+        }
+        .music-player {
+            margin: 1rem 0;
+            background: rgba(0,0,0,0.2);
+            border-radius: 60px;
+            padding: 0.8rem;
+        }
+        .music-controls {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .music-playlist {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        .music-item {
+            background: var(--mcs-light-bg);
+            padding: 4px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+        .audio-recorder {
+            margin: 1rem 0;
+        }
+        .recording-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: red;
+            border-radius: 50%;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0.5; transform: scale(1.2); }
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">POMODORO ROOM</span>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="calendar.html">EVENTS</a>
+        <a href="resultsx.html">RESULTS</a>
+        <a href="news.html">NEWS</a>
+        <a href="library-dashboard.html">LIBRARY</a>
+        <a href="Principal.html">PRINCIPAL</a>
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h1><i class="fas fa-hourglass-half"></i> Deep Focus Studio</h1>
+        <p>Custom themes • Voice recording • 25+ lo-fi tracks • Notes • Export</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="pomodoro-card" id="pomodoroCard">
+        <!-- Timer -->
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="controls">
+            <button class="btn" id="startBtn"><i class="fas fa-play"></i> Start</button>
+            <button class="btn" id="pauseBtn"><i class="fas fa-pause"></i> Pause</button>
+            <button class="btn btn-outline" id="resetBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+        <div class="timer-settings">
+            <label>Work: <input type="number" id="workMin" value="25" min="1" max="120"></label>
+            <label>Break: <input type="number" id="breakMin" value="5" min="1" max="30"></label>
+        </div>
+        <hr style="margin: 1rem 0;">
+
+        <!-- Theme & Background -->
+        <div>
+            <h3>🎨 Color Themes</h3>
+            <div class="theme-grid" id="colorThemes"></div>
+            <h3>🖼️ Background Images (15+ high quality)</h3>
+            <div class="theme-grid" id="bgThemes"></div>
+            <div>
+                <button id="customBgBtn" class="btn btn-outline" style="margin-top: 8px;"><i class="fas fa-upload"></i> Upload My Background</button>
+                <input type="file" id="bgUpload" accept="image/*" style="display: none;">
+            </div>
+        </div>
+        <hr style="margin: 1rem 0;">
+
+        <!-- Music Player (25+ tracks) -->
+        <div class="music-player">
+            <h3><i class="fas fa-headphones"></i> Lo-Fi & Focus Music (25+ tracks – replace URLs with your MP3s)</h3>
+            <div class="music-controls">
+                <button id="playAudioBtn" class="btn"><i class="fas fa-play"></i> Play</button>
+                <button id="pauseAudioBtn" class="btn btn-outline"><i class="fas fa-pause"></i> Pause</button>
+                <button id="stopAudioBtn" class="btn btn-outline"><i class="fas fa-stop"></i> Stop</button>
+                <span id="currentTrackName">Track 1</span>
+            </div>
+            <div class="music-playlist" id="playlistContainer"></div>
+            <div style="margin-top: 12px;">
+                <button id="uploadMusicBtn" class="btn btn-outline"><i class="fas fa-upload"></i> Upload My Music (MP3)</button>
+                <input type="file" id="musicUpload" accept="audio/mpeg" style="display: none;">
+                <audio id="audioPlayer" style="width: 100%; margin-top: 8px; display: none;" controls></audio>
+            </div>
+        </div>
+
+        <!-- Voice Recording -->
+        <div class="audio-recorder">
+            <h3><i class="fas fa-microphone"></i> Voice Session Recorder</h3>
+            <button id="recordBtn" class="btn btn-outline"><i class="fas fa-circle"></i> Start Recording</button>
+            <button id="stopRecordBtn" class="btn btn-danger" disabled>Stop & Save</button>
+            <button id="deleteRecordBtn" class="btn" disabled style="background: #e05a5a;">Delete Recording</button>
+            <div id="recordingStatus"></div>
+            <audio id="audioPlayback" controls style="width: 100%; margin-top: 8px; display: none;"></audio>
+        </div>
+        <hr style="margin: 1rem 0;">
+
+        <!-- Note Taking & Export -->
+        <div class="note-area">
+            <h3>📝 Session Notes</h3>
+            <textarea id="sessionNotes" placeholder="Write your thoughts, key takeaways, or todo list here..."></textarea>
+            <div style="display: flex; gap: 12px; margin-top: 1rem;">
+                <button id="exportPDFBtn" class="btn">Export as PDF</button>
+                <button id="exportDocBtn" class="btn">Export as DOC</button>
+                <button id="saveNotesBtn" class="btn btn-outline">Save Notes</button>
+                <button id="clearNotesBtn" class="btn btn-danger">Clear Notes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Meki Catholic School – Pomodoro Room | <i class="fas fa-brain"></i> Train your focus</p>
+    </div>
+</footer>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont">A+</button>
+    <button id="decreaseFont">A-</button>
+    <button id="highContrast">Contrast</button>
+</div>
+
+<script>
+    // ---------- TIMER LOGIC ----------
+    let timerInterval = null;
+    let isRunning = false;
+    let isWork = true;
+    let workSecs = 25 * 60;
+    let breakSecs = 5 * 60;
+    let currentSecs = workSecs;
+
+    function updateDisplay() {
+        let mins = Math.floor(currentSecs / 60);
+        let secs = currentSecs % 60;
+        document.getElementById('timerDisplay').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (currentSecs <= 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                isRunning = false;
+                alert(`${isWork ? 'Work' : 'Break'} session completed! ${isWork ? 'Take a break' : 'Back to work'}`);
+                isWork = !isWork;
+                currentSecs = isWork ? workSecs : breakSecs;
+                updateDisplay();
+                startTimer();
+                return;
+            }
+            currentSecs--;
+            updateDisplay();
+        }, 1000);
+        isRunning = true;
+    }
+
+    function pauseTimer() {
+        if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            isRunning = false;
+        }
+    }
+
+    function resetTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        isWork = true;
+        workSecs = parseInt(document.getElementById('workMin').value) * 60;
+        breakSecs = parseInt(document.getElementById('breakMin').value) * 60;
+        currentSecs = workSecs;
+        updateDisplay();
+        isRunning = false;
+    }
+
+    document.getElementById('startBtn').onclick = startTimer;
+    document.getElementById('pauseBtn').onclick = pauseTimer;
+    document.getElementById('resetBtn').onclick = resetTimer;
+    document.getElementById('workMin').addEventListener('change', resetTimer);
+    document.getElementById('breakMin').addEventListener('change', resetTimer);
+
+    // ---------- NOTES & EXPORT ----------
+    const notesArea = document.getElementById('sessionNotes');
+    function loadNotes() {
+        const saved = localStorage.getItem('pomodoro_notes');
+        if (saved) notesArea.value = saved;
+    }
+    notesArea.addEventListener('input', () => localStorage.setItem('pomodoro_notes', notesArea.value));
+    document.getElementById('saveNotesBtn').onclick = () => {
+        localStorage.setItem('pomodoro_notes', notesArea.value);
+        showToast("Notes saved");
+    };
+    document.getElementById('clearNotesBtn').onclick = () => {
+        notesArea.value = '';
+        localStorage.setItem('pomodoro_notes', '');
+        showToast("Notes cleared");
+    };
+    async function exportPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        doc.text("MCS Pomodoro Session Notes", 20, 20);
+        doc.text(`Date: ${new Date().toLocaleString()}`, 20, 30);
+        doc.text("Notes:", 20, 50);
+        const lines = notesArea.value.split('\n');
+        let y = 60;
+        lines.forEach(line => {
+            doc.text(line, 20, y);
+            y += 10;
+            if (y > 280) { doc.addPage(); y = 20; }
+        });
+        doc.save("pomodoro_notes.pdf");
+        showToast("PDF exported");
+    }
+    function exportDOC() {
+        const content = `MCS Pomodoro Session Notes\nDate: ${new Date().toLocaleString()}\n\n${notesArea.value}`;
+        const blob = new Blob([content], { type: 'application/msword' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = "pomodoro_notes.doc";
+        link.click();
+        showToast("DOC exported");
+    }
+    document.getElementById('exportPDFBtn').onclick = exportPDF;
+    document.getElementById('exportDocBtn').onclick = exportDOC;
+    loadNotes();
+
+    // ---------- VOICE RECORDING ----------
+    let mediaRecorder;
+    let audioChunks = [];
+    let isRecording = false;
+    let currentRecordingBlob = null;
+    const recordBtn = document.getElementById('recordBtn');
+    const stopRecordBtn = document.getElementById('stopRecordBtn');
+    const deleteRecordBtn = document.getElementById('deleteRecordBtn');
+    const recordingStatus = document.getElementById('recordingStatus');
+    const audioPlayback = document.getElementById('audioPlayback');
+
+    async function startRecording() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+            mediaRecorder.ondataavailable = event => audioChunks.push(event.data);
+            mediaRecorder.onstop = () => {
+                const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                currentRecordingBlob = audioBlob;
+                const audioUrl = URL.createObjectURL(audioBlob);
+                audioPlayback.src = audioUrl;
+                audioPlayback.style.display = 'block';
+                deleteRecordBtn.disabled = false;
+                showToast("Recording saved");
+                stream.getTracks().forEach(track => track.stop());
+            };
+            mediaRecorder.start();
+            isRecording = true;
+            recordBtn.disabled = true;
+            stopRecordBtn.disabled = false;
+            deleteRecordBtn.disabled = true;
+            recordingStatus.innerHTML = '<span class="recording-indicator"></span> Recording...';
+        } catch (err) {
+            alert("Microphone access denied. Please allow microphone to record.");
+        }
+    }
+
+    function stopRecording() {
+        if (mediaRecorder && isRecording) {
+            mediaRecorder.stop();
+            isRecording = false;
+            recordBtn.disabled = false;
+            stopRecordBtn.disabled = true;
+            recordingStatus.innerHTML = '';
+        }
+    }
+
+    function deleteRecording() {
+        audioPlayback.src = '';
+        audioPlayback.style.display = 'none';
+        currentRecordingBlob = null;
+        deleteRecordBtn.disabled = true;
+        showToast("Recording deleted");
+    }
+
+    recordBtn.onclick = startRecording;
+    stopRecordBtn.onclick = stopRecording;
+    deleteRecordBtn.onclick = deleteRecording;
+
+    // ---------- MUSIC PLAYER (25+ tracks – replace URLs with your MP3s) ----------
+    // Placeholder URLs (all point to free sample MP3s). You can replace each "url" with the path to your own downloaded MP3.
+    // To keep the code manageable, I create a template for 30 tracks. You can change the names and URLs as needed.
+    const trackList = [];
+    for (let i = 1; i <= 30; i++) {
+        trackList.push({
+            name: `Track ${i}`,
+            url: `https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${((i-1) % 5) + 1}.mp3`  // placeholder using free SoundHelix tracks (loops after 5)
+        });
+    }
+    // You can replace the above loop with your own list, e.g.:
+    // const trackList = [
+    //   { name: "My Lofi 1", url: "audio/lofi1.mp3" },
+    //   { name: "My Lofi 2", url: "audio/lofi2.mp3" },
+    //   ... (25+ entries)
+    // ];
+
+    let currentTrackIndex = 0;
+    const audioPlayer = document.getElementById('audioPlayer');
+    const playAudioBtn = document.getElementById('playAudioBtn');
+    const pauseAudioBtn = document.getElementById('pauseAudioBtn');
+    const stopAudioBtn = document.getElementById('stopAudioBtn');
+    const currentTrackNameSpan = document.getElementById('currentTrackName');
+    const playlistContainer = document.getElementById('playlistContainer');
+
+    function loadTrack(index) {
+        currentTrackIndex = index;
+        const track = trackList[index];
+        audioPlayer.src = track.url;
+        currentTrackNameSpan.innerText = track.name;
+    }
+    function playMusic() {
+        audioPlayer.play();
+    }
+    function pauseMusic() {
+        audioPlayer.pause();
+    }
+    function stopMusic() {
+        audioPlayer.pause();
+        audioPlayer.currentTime = 0;
+    }
+    playAudioBtn.onclick = playMusic;
+    pauseAudioBtn.onclick = pauseMusic;
+    stopAudioBtn.onclick = stopMusic;
+
+    // Display playlist as clickable buttons
+    trackList.forEach((track, idx) => {
+        const btn = document.createElement('span');
+        btn.className = 'music-item';
+        btn.innerText = track.name;
+        btn.onclick = () => {
+            loadTrack(idx);
+            playMusic();
+        };
+        playlistContainer.appendChild(btn);
+    });
+    loadTrack(0);
+
+    // Upload user's own music
+    const uploadMusicBtn = document.getElementById('uploadMusicBtn');
+    const musicUpload = document.getElementById('musicUpload');
+    uploadMusicBtn.onclick = () => musicUpload.click();
+    musicUpload.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file && file.type === 'audio/mpeg') {
+            const url = URL.createObjectURL(file);
+            audioPlayer.src = url;
+            currentTrackNameSpan.innerText = `User: ${file.name}`;
+            audioPlayer.play();
+            showToast(`Now playing: ${file.name}`);
+        } else {
+            alert("Please select an MP3 file.");
+        }
+    });
+
+    // ---------- THEMES & BACKGROUNDS ----------
+    const colorPresets = [
+        { name: "Default", bg: "var(--mcs-light-bg)", timerBg: "var(--mcs-white)" },
+        { name: "Ocean", bg: "#1E3A5F", timerBg: "#2C4C7C" },
+        { name: "Forest", bg: "#1E4A2F", timerBg: "#2C5A3F" },
+        { name: "Sunset", bg: "#5E2A2A", timerBg: "#7E3A3A" },
+        { name: "Midnight", bg: "#0A0F1A", timerBg: "#1A1F2A" },
+        { name: "Lavender", bg: "#3A2A5F", timerBg: "#4A3A7C" }
+    ];
+    const bgPresets = [
+        { name: "Library", url: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=400" },
+        { name: "Forest Path", url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400" },
+        { name: "Mountain Lake", url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400" },
+        { name: "Ocean Waves", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400" },
+        { name: "Coffee Shop", url: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400" },
+        { name: "Desert Night", url: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=400" },
+        { name: "Autumn Forest", url: "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?w=400" },
+        { name: "Night City", url: "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400" },
+        { name: "Tropical Beach", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400" },
+        { name: "Snow Mountains", url: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400" },
+        { name: "Green Hill", url: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400" },
+        { name: "Vintage Room", url: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=400" },
+        { name: "Starry Sky", url: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=400" },
+        { name: "Waterfall", url: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=400" },
+        { name: "Bamboo Garden", url: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=400" }
+    ];
+
+    let currentTheme = localStorage.getItem('pomodoro_theme') || "Default";
+    let currentBg = localStorage.getItem('pomodoro_bg') || "";
+
+    function applyTheme(themeName) {
+        const theme = colorPresets.find(t => t.name === themeName);
+        if (theme) {
+            document.getElementById('pomodoroCard').style.background = theme.timerBg;
+            document.body.style.background = theme.bg;
+        }
+        document.querySelectorAll('.theme-color').forEach(el => {
+            if (el.getAttribute('data-name') === themeName) el.classList.add('selected');
+            else el.classList.remove('selected');
+        });
+    }
+
+    function applyBg(bgUrl) {
+        if (bgUrl) {
+            document.getElementById('pomodoroCard').style.backgroundImage = `url(${bgUrl})`;
+            document.getElementById('pomodoroCard').style.backgroundSize = "cover";
+            document.getElementById('pomodoroCard').style.backgroundPosition = "center";
+        } else {
+            document.getElementById('pomodoroCard').style.backgroundImage = "none";
+        }
+        document.querySelectorAll('.bg-preview').forEach(el => {
+            if (el.getAttribute('data-url') === bgUrl) el.classList.add('selected');
+            else el.classList.remove('selected');
+        });
+    }
+
+    function renderThemes() {
+        const container = document.getElementById('colorThemes');
+        container.innerHTML = colorPresets.map(t => `
+            <div class="theme-color" data-name="${t.name}" style="background: ${t.timerBg};" title="${t.name}"></div>
+        `).join('');
+        document.querySelectorAll('.theme-color').forEach(el => {
+            el.addEventListener('click', () => {
+                const name = el.getAttribute('data-name');
+                currentTheme = name;
+                localStorage.setItem('pomodoro_theme', name);
+                applyTheme(name);
+            });
+        });
+        applyTheme(currentTheme);
+    }
+
+    function renderBgPresets() {
+        const container = document.getElementById('bgThemes');
+        container.innerHTML = bgPresets.map(bg => `
+            <img src="${bg.url}" class="bg-preview" data-url="${bg.url}" title="${bg.name}">
+        `).join('');
+        document.querySelectorAll('.bg-preview').forEach(el => {
+            el.addEventListener('click', () => {
+                const url = el.getAttribute('data-url');
+                currentBg = url;
+                localStorage.setItem('pomodoro_bg', url);
+                applyBg(url);
+            });
+        });
+        if (currentBg) applyBg(currentBg);
+    }
+
+    document.getElementById('customBgBtn').addEventListener('click', () => {
+        document.getElementById('bgUpload').click();
+    });
+    document.getElementById('bgUpload').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const imgUrl = ev.target.result;
+                currentBg = imgUrl;
+                localStorage.setItem('pomodoro_bg', imgUrl);
+                applyBg(imgUrl);
+                showToast("Background updated");
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    renderThemes();
+    renderBgPresets();
+
+    // ---------- TOAST ----------
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+</script>
+</body>
+</html>

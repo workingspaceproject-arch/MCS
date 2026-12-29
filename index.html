@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Meki Catholic School | Excellence in Faith & Knowledge</title>
+
+    <!-- SEO / Social -->
+    <meta name="description" content="Meki Catholic School — elite Catholic education, Grade 9–12, international standards with Ethiopian values. Transparent fees, book a campus tour, 98% university placement.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:title" content="Meki Catholic School">
+    <meta property="og:description" content="Forming Minds, Touching Hearts. Elite Catholic education in the Rift Valley.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mcsmeki.edu.et/">
+    <meta property="og:image" content="photo/p1.png">
+    <meta name="theme-color" content="#0A192F">
+    <link rel="canonical" href="https://mcsmeki.edu.et/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230A192F'/%3E%3Ctext x='50' y='68' font-size='52' font-family='serif' font-weight='900' text-anchor='middle' fill='%23F5B042'%3EM%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image"
+          href="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=70"
+          imagesrcset="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=70 1600w"
+          imagesizes="100vw">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-border: rgba(0,0,0,0.08);
+            --mcs-red: #B91C1C;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --radius-sm: 14px;
+            --radius-md: 24px;
+            --radius-lg: 32px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-white);
+            color: var(--mcs-navy);
+            overflow-x: hidden;
+            line-height: 1.5;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            --mcs-border: rgba(255,255,255,0.08);
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+
+        body.high-contrast {
+            --mcs-navy: #FFFFFF;
+            --mcs-white: #000000;
+            --mcs-light-bg: #0A0A0A;
+            --mcs-gray: #E2E8F0;
+            --mcs-gold: #FFD700;
+            --mcs-emerald: #00E676;
+            --mcs-border: rgba(255,215,0,0.4);
+            --mcs-red: #FF5252;
+            background: #000;
+            color: #fff;
+        }
+
+        /* ---------- Utilities ---------- */
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .sr-only {
+            position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+        }
+        .skip-link {
+            position: absolute; left: -9999px; top: 0; z-index: 9999;
+            background: var(--mcs-gold); color: var(--mcs-navy);
+            padding: 12px 24px; font-weight: 700; border-radius: 0 0 12px 0;
+        }
+        .skip-link:focus { left: 0; }
+        :focus-visible { outline: 3px solid var(--mcs-gold); outline-offset: 3px; border-radius: 4px; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; gap: 2rem; } }
+        .bg-muted { background: var(--mcs-light-bg); }
+        .icon-gold { color: var(--mcs-gold); }
+        .text-center { text-align: center; }
+
+        /* ---------- Navigation ---------- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: background 0.3s;
+            border-bottom: 1px solid var(--mcs-border);
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        body.high-contrast nav { background: #000; border-bottom: 2px solid var(--mcs-gold); }
+
+        .logo-area { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { height: 48px; width: 48px; border-radius: 12px; object-fit: cover; background: #F5B04220; }
+        .logo-text {
+            font-weight: 900; font-size: 1.3rem; letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--mcs-navy), var(--mcs-gold));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        body.high-contrast .logo-text { background: none; -webkit-text-fill-color: #FFD700; color: #FFD700; }
+
+        .nav-links { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; list-style: none; }
+        .nav-links a, .nav-links button.dropdown-toggle {
+            text-decoration: none; font-weight: 600; font-size: 0.82rem;
+            color: var(--mcs-navy); transition: color 0.2s;
+            background: none; border: none; cursor: pointer;
+            font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .nav-links a:hover, .nav-links button.dropdown-toggle:hover { color: var(--mcs-gold); }
+        .nav-links a[aria-current="page"] { color: var(--mcs-gold); text-decoration: underline; text-underline-offset: 6px; }
+
+        .nav-item { position: relative; }
+        .dropdown {
+            display: none; position: absolute; top: calc(100% + 12px); right: 0;
+            min-width: 200px; background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: var(--radius-sm); box-shadow: var(--shadow-md);
+            padding: 8px; list-style: none; z-index: 1001;
+        }
+        .nav-item.open .dropdown { display: block; }
+        .dropdown li a { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; font-size: 0.82rem; }
+        .dropdown li a:hover { background: var(--mcs-light-bg); }
+
+        .nav-cta {
+            background: linear-gradient(135deg, #F5B042, #E6A017);
+            color: #0A192F !important; padding: 8px 18px; border-radius: 40px;
+            font-weight: 800 !important; font-size: 0.8rem;
+            box-shadow: 0 4px 14px rgba(245,176,66,0.35);
+        }
+        body.high-contrast .nav-cta { background: #FFD700; color: #000 !important; }
+
+        .dark-toggle, .lang-select {
+            background: none; border: 1px solid var(--mcs-border);
+            font-size: 0.8rem; cursor: pointer; color: var(--mcs-navy);
+            padding: 6px 10px; border-radius: 10px; font-family: inherit; font-weight: 600;
+        }
+        .dark-toggle:hover { background: var(--mcs-light-bg); }
+
+        .menu-icon {
+            display: none; font-size: 1.6rem; cursor: pointer;
+            background: none; border: none; color: var(--mcs-navy); padding: 8px;
+        }
+
+        @media (max-width: 1100px) {
+            .nav-links {
+                position: fixed; top: 75px; left: -100%;
+                width: min(88%, 380px); height: calc(100vh - 75px);
+                background: var(--mcs-white); flex-direction: column;
+                align-items: stretch; padding: 1.5rem; transition: left 0.3s ease;
+                box-shadow: 5px 0 30px rgba(0,0,0,0.15); z-index: 999; gap: 0.4rem;
+                overflow-y: auto;
+            }
+            .nav-links.open { left: 0; }
+            .nav-links li { width: 100%; }
+            .nav-links a, .nav-links button.dropdown-toggle {
+                display: flex; width: 100%; padding: 12px 8px; font-size: 0.95rem;
+                justify-content: space-between;
+            }
+            .menu-icon { display: block; }
+            .dropdown { position: static; display: none; box-shadow: none; border: none; padding: 0 0 0 16px; min-width: 0; margin-top: 4px; }
+            .nav-item.open .dropdown { display: block; }
+            .logo-text { font-size: 1rem; }
+            .logo-img { height: 40px; width: 40px; }
+        }
+
+        /* ---------- Ticker ---------- */
+        .news-ticker { background: var(--mcs-navy); color: #fff; padding: 10px 0; overflow: hidden; white-space: nowrap; }
+        body.dark .news-ticker { background: #020617; }
+        body.high-contrast .news-ticker { background: #000; border-bottom: 2px solid var(--mcs-gold); }
+        .ticker-content { display: inline-block; padding-left: 100%; animation: ticker 32s linear infinite; font-size: 0.85rem; font-weight: 600; }
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+        /* ---------- Hero ---------- */
+        .hero-advanced {
+            min-height: 82vh; position: relative; display: flex; align-items: center;
+            text-align: center; color: #fff; padding: 4rem 0; overflow: hidden;
+        }
+        .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+        .hero-overlay {
+            position: absolute; inset: 0; z-index: -1;
+            background: linear-gradient(125deg, rgba(10,25,47,0.88), rgba(44,122,77,0.78));
+        }
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 6vw, 3.8rem);
+            font-weight: 900; line-height: 1.15;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .hero-gold { color: var(--mcs-gold); }
+        .hero-tagline { font-size: clamp(1rem, 2.5vw, 1.2rem); max-width: 640px; margin: 1rem auto 0; opacity: 0.95; }
+        .hero-stats { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+        .stat-item {
+            background: rgba(255,255,255,0.15); backdrop-filter: blur(6px);
+            padding: 0.8rem 1.5rem; border-radius: 40px; font-weight: 700; font-size: 0.85rem;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-group { margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+        /* ---------- Buttons ---------- */
+        .btn {
+            padding: 13px 30px; border-radius: 40px; font-weight: 800; font-family: inherit;
+            font-size: 0.92rem; transition: var(--transition); cursor: pointer;
+            display: inline-flex; align-items: center; gap: 8px; border: none; text-decoration: none;
+        }
+        .btn-primary { background: linear-gradient(135deg, #F5B042, #E6A017); color: #0A192F; box-shadow: 0 8px 20px rgba(245,176,66,0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(245,176,66,0.4); }
+        body.high-contrast .btn-primary { background: #FFD700; color: #000; }
+        .btn-outline-light { background: transparent; border: 2px solid #fff; color: #fff; }
+        .btn-outline-light:hover { background: #fff; color: #0A192F; }
+        .btn-ghost { background: var(--mcs-light-bg); color: var(--mcs-navy); border: 1px solid var(--mcs-border); }
+        .btn-ghost:hover { border-color: var(--mcs-gold); }
+
+        /* ---------- Sections ---------- */
+        .section { padding: 4.5rem 0; scroll-margin-top: 90px; }
+        .section-title { font-size: clamp(1.8rem, 4vw, 2.4rem); font-family: 'Playfair Display', serif; margin-bottom: 0.7rem; line-height: 1.2; }
+        .section-eyebrow { color: var(--mcs-emerald); letter-spacing: 2px; font-size: 0.78rem; font-weight: 700; margin-bottom: 0.5rem; }
+        body.high-contrast .section-eyebrow { color: var(--mcs-emerald); }
+        .section-lead { color: var(--mcs-gray); max-width: 680px; margin: 0 auto; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+
+        .card {
+            background: var(--mcs-white); border-radius: var(--radius-md); padding: 1.6rem;
+            transition: var(--transition); box-shadow: var(--shadow-sm);
+            border: 1px solid var(--mcs-border); text-decoration: none; color: inherit; display: block;
+        }
+        .card:hover, .card:focus-visible { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--mcs-gold); }
+        .card h3 { font-size: 1.1rem; margin: 0.8rem 0 0.4rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .card p { color: var(--mcs-gray); font-size: 0.88rem; }
+        .card .card-icon { font-size: 1.8rem; color: var(--mcs-gold); }
+        body.high-contrast .card .card-icon { color: #FFD700; }
+        .badge-secure { background: var(--mcs-gold); color: #0A192F; font-size: 0.58rem; padding: 2px 8px; border-radius: 20px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; }
+        .badge-verified { background: #dcfce7; color: #166534; font-size: 0.6rem; padding: 3px 9px; border-radius: 20px; font-weight: 800; letter-spacing: 0.3px; }
+        body.dark .badge-verified { background: #14532d; color: #bbf7d0; }
+        body.high-contrast .badge-verified { background: #00E676; color: #000; }
+
+        /* ---------- Counters ---------- */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; text-align: center; }
+        .counter-num { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; color: var(--mcs-gold); font-variant-numeric: tabular-nums; }
+        .stats-grid p { color: var(--mcs-gray); font-size: 0.88rem; font-weight: 600; }
+
+        /* ---------- Accreditation strip ---------- */
+        .accred-strip {
+            background: var(--mcs-white); border: 1px solid var(--mcs-border);
+            border-radius: var(--radius-md); padding: 1.8rem; margin-top: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .accred-strip h3 { font-size: 0.95rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px; }
+        .accred-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+        .accred-item { padding: 1rem; border: 1px solid var(--mcs-border); border-radius: var(--radius-sm); background: var(--mcs-light-bg); }
+        .accred-item strong { display: block; font-size: 0.9rem; margin-bottom: 2px; }
+        .accred-item span { font-size: 0.78rem; color: var(--mcs-gray); display: block; margin-bottom: 6px; }
+        .accred-item a { font-size: 0.75rem; color: var(--mcs-emerald); text-decoration: none; font-weight: 700; }
+        .accred-item a:hover { text-decoration: underline; }
+        body.high-contrast .accred-item a { color: #00E676; }
+        .accred-note { font-size: 0.72rem; color: var(--mcs-gray); margin-top: 1rem; font-style: italic; }
+
+        /* ---------- Media block ---------- */
+        .media-stack { display: grid; gap: 1.2rem; }
+        .video-container { border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); background: #000; }
+        .video-container video { width: 100%; display: block; }
+        .audio-container { background: var(--mcs-white); border: 1px solid var(--mcs-border); border-radius: 60px; padding: 0.7rem 1.2rem; display: flex; align-items: center; gap: 10px; }
+        .audio-container audio { width: 100%; }
+        .transcript { font-size: 0.82rem; color: var(--mcs-gray); margin-top: 0.5rem; }
+
+        /* ---------- Programs ---------- */
+        .program-card { display: flex; flex-direction: column; }
+        .program-card .meta { font-size: 0.75rem; color: var(--mcs-emerald); font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 4px; }
+        .program-card ul { list-style: none; margin-top: 0.8rem; }
+        .program-card ul li { font-size: 0.82rem; color: var(--mcs-gray); padding: 4px 0; display: flex; gap: 8px; }
+        .program-card ul li::before { content: '✓'; color: var(--mcs-emerald); font-weight: 900; }
+
+        /* ---------- Tables ---------- */
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; font-size: 0.88rem; background: var(--mcs-white); border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow-sm); }
+        .data-table th, .data-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--mcs-border); }
+        .data-table th { background: var(--mcs-navy); color: #fff; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        body.dark .data-table th { background: #1E293B; }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table td:last-child { font-weight: 700; color: var(--mcs-gold); }
+        .table-wrap { overflow-x: auto; }
+        .table-note { font-size: 0.75rem; color: var(--mcs-gray); margin-top: 0.8rem; font-style: italic; }
+
+        /* ---------- Admissions steps ---------- */
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 2rem; counter-reset: step; }
+        .step { background: var(--mcs-white); border: 1px solid var(--mcs-border); border-radius: var(--radius-md); padding: 1.4rem; position: relative; box-shadow: var(--shadow-sm); }
+        .step::before {
+            counter-increment: step; content: counter(step);
+            position: absolute; top: -14px; left: 16px;
+            background: var(--mcs-gold); color: #0A192F;
+            width: 30px; height: 30px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 0.85rem; box-shadow: 0 4px 10px rgba(245,176,66,0.4);
+        }
+        .step h4 { font-size: 0.95rem; margin-top: 6px; margin-bottom: 4px; }
+        .step p { font-size: 0.8rem; color: var(--mcs-gray); }
+        .step .dur { font-size: 0.7rem; color: var(--mcs-emerald); font-weight: 700; margin-top: 8px; display: block; }
+
+        /* ---------- FAQ ---------- */
+        .faq-item { background: var(--mcs-white); border: 1px solid var(--mcs-border); border-radius: var(--radius-sm); margin-bottom: 0.8rem; overflow: hidden; }
+        .faq-item summary {
+            padding: 16px 20px; cursor: pointer; font-weight: 700; font-size: 0.95rem;
+            list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after { content: '+'; font-size: 1.4rem; color: var(--mcs-gold); font-weight: 300; transition: transform 0.2s; }
+        .faq-item[open] summary::after { content: '−'; }
+        .faq-item .faq-a { padding: 0 20px 18px; font-size: 0.88rem; color: var(--mcs-gray); line-height: 1.6; }
+
+        /* ---------- Tour form ---------- */
+        .tour-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem; align-items: start; }
+        @media (max-width: 900px) { .tour-grid { grid-template-columns: 1fr; } }
+        .tour-form-card { background: var(--mcs-white); border: 1px solid var(--mcs-border); border-radius: var(--radius-md); padding: 1.8rem; box-shadow: var(--shadow-md); }
+        .slot-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+        .slot-chip { background: var(--mcs-light-bg); border: 1px solid var(--mcs-border); border-radius: 30px; padding: 6px 14px; font-size: 0.78rem; font-weight: 700; cursor: pointer; color: var(--mcs-navy); font-family: inherit; }
+        .slot-chip:hover, .slot-chip[aria-pressed="true"] { background: var(--mcs-gold); color: #0A192F; border-color: var(--mcs-gold); }
+
+        /* ---------- Key dates & testimonials ---------- */
+        .date-list { list-style: none; margin-top: 1rem; }
+        .date-list li { padding: 14px 0; border-bottom: 1px solid var(--mcs-border); display: flex; gap: 10px; align-items: baseline; }
+        .date-list li:last-child { border-bottom: none; }
+        .date-list strong { color: var(--mcs-navy); }
+        .date-list .date-emoji { font-size: 1.1rem; }
+
+        .testimonial-slider { background: var(--mcs-light-bg); border-radius: var(--radius-lg); padding: 2rem; text-align: center; border: 1px solid var(--mcs-border); }
+        .testimonial-card { max-width: 640px; margin: 0 auto; }
+        .testimonial-quote { font-size: 1.05rem; font-style: italic; line-height: 1.6; margin: 1rem 0; }
+        .testimonial-author { font-weight: 700; color: var(--mcs-gold); }
+        .testimonial-meta { font-size: 0.72rem; color: var(--mcs-gray); margin-top: 6px; display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
+        .slider-nav { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1rem; }
+        .slider-nav button { background: var(--mcs-white); border: 1px solid var(--mcs-border); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; color: var(--mcs-gold); font-size: 1rem; transition: var(--transition); }
+        .slider-nav button:hover { background: var(--mcs-gold); color: #fff; }
+
+        /* ---------- Modals ---------- */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 2000; display: none; justify-content: center; align-items: center; padding: 1rem; }
+        .modal-backdrop.open { display: flex; }
+        .modal { background: var(--mcs-white); color: var(--mcs-navy); max-width: 520px; width: 100%; border-radius: var(--radius-lg); padding: 2rem; position: relative; box-shadow: var(--shadow-md); max-height: 90vh; overflow-y: auto; }
+        body.high-contrast .modal { border: 2px solid var(--mcs-gold); }
+        .modal-close { position: absolute; right: 16px; top: 16px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--mcs-gray); width: 36px; height: 36px; border-radius: 50%; }
+        .modal-close:hover { background: var(--mcs-light-bg); }
+        .form-group { margin-bottom: 0.8rem; }
+        .form-group label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: var(--mcs-gray); }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 11px 15px; border-radius: 40px;
+            border: 1px solid var(--mcs-border); background: var(--mcs-light-bg);
+            color: var(--mcs-navy); font-family: inherit; font-size: 0.9rem;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--mcs-gold); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+        .consent { display: flex; gap: 8px; align-items: flex-start; font-size: 0.74rem; color: var(--mcs-gray); margin: 0.8rem 0; }
+        .consent input { width: auto; margin-top: 2px; }
+        .consent a { color: var(--mcs-gold); }
+
+        /* ---------- Accessibility toolbar ---------- */
+        .accessibility-toolbar {
+            position: fixed; left: 20px; bottom: 20px; background: var(--mcs-white);
+            border: 1px solid var(--mcs-border); border-radius: 50px; padding: 6px 12px;
+            display: flex; gap: 6px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); z-index: 1001;
+        }
+        .accessibility-toolbar button { background: none; border: none; font-size: 0.95rem; cursor: pointer; color: var(--mcs-navy); padding: 6px 8px; border-radius: 50%; font-family: inherit; font-weight: 700; }
+        .accessibility-toolbar button:hover { background: var(--mcs-light-bg); }
+        .accessibility-toolbar button[aria-pressed="true"] { background: var(--mcs-gold); color: #0A192F; }
+
+        /* ---------- Chat ---------- */
+        .chat-widget { position: fixed; bottom: 24px; right: 24px; z-index: 1100; }
+        .chat-fab { background: linear-gradient(135deg,#25D366,#128C7E); width: 58px; height: 58px; border-radius: 50%; border: none; color: #fff; font-size: 1.7rem; cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; }
+        .chat-menu { display: none; position: absolute; bottom: 70px; right: 0; width: 250px; background: var(--mcs-white); border: 1px solid var(--mcs-border); border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow-md); }
+        .chat-menu.open { display: block; }
+        .chat-menu-header { background: #075e54; color: #fff; padding: 12px 16px; font-weight: 700; font-size: 0.85rem; }
+        .chat-menu-body { padding: 8px; }
+        .chat-menu-body a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; text-decoration: none; color: var(--mcs-navy); border-radius: 10px; font-size: 0.85rem; font-weight: 600; }
+        .chat-menu-body a:hover { background: var(--mcs-light-bg); }
+
+        /* ---------- Footer ---------- */
+        footer { background: #0A192F; color: #cdd9f4; padding: 3rem 0 1.5rem; }
+        body.dark footer { background: #020617; }
+        body.high-contrast footer { background: #000; border-top: 2px solid var(--mcs-gold); color: #fff; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+        .footer-grid h3 { color: var(--mcs-gold); margin-bottom: 0.5rem; }
+        .footer-grid h4 { color: #fff; margin-bottom: 0.8rem; font-size: 0.95rem; }
+        .footer-grid p, .footer-grid li { font-size: 0.85rem; margin-bottom: 0.4rem; }
+        .footer-links { list-style: none; }
+        .footer-links a { color: #cdd9f4; text-decoration: none; }
+        .footer-links a:hover { color: var(--mcs-gold); }
+        .footer-bottom { text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; }
+        .footer-bottom a { color: #cdd9f4; }
+        .footer-map { width: 100%; border-radius: var(--radius-sm); max-height: 110px; object-fit: cover; margin-top: 0.5rem; }
+
+        /* ---------- Toast ---------- */
+        .toast {
+            position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+            background: var(--mcs-emerald); color: #fff; padding: 14px 24px; border-radius: 40px;
+            font-weight: 700; font-size: 0.88rem; box-shadow: var(--shadow-md);
+            opacity: 0; pointer-events: none; transition: all 0.35s ease; z-index: 3000;
+            display: flex; align-items: center; gap: 10px; max-width: 90vw;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast.error { background: var(--mcs-red); }
+
+        /* ---------- Reveal ---------- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+            .ticker-content { animation: none; padding-left: 0; }
+            .reveal { opacity: 1; transform: none; }
+        }
+
+        @media (max-width: 600px) {
+            .section { padding: 3rem 0; }
+            .accessibility-toolbar { left: 10px; bottom: 10px; padding: 4px 8px; }
+            .chat-widget { bottom: 74px; right: 10px; }
+            .chat-fab { width: 52px; height: 52px; font-size: 1.4rem; }
+            .accessibility-toolbar button { font-size: 0.82rem; padding: 4px 6px; }
+        }
+    </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+<div class="news-ticker" role="region" aria-label="Latest announcements">
+    <div class="ticker-content" id="tickerContent"></div>
+</div>
+
+<header>
+    <nav aria-label="Main navigation">
+        <a class="logo-area" href="index.html">
+            <img src="photo/Logo.jpg" alt="Meki Catholic School crest" class="logo-img"
+                 onerror="this.onerror=null;this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+            <span class="logo-text">MEKI CATHOLIC SCHOOL</span>
+        </a>
+        <button class="menu-icon" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+        <ul class="nav-links" id="navLinks"></ul>
+    </nav>
+</header>
+
+<main id="main">
+
+    <!-- HERO -->
+    <section class="hero-advanced">
+        <img class="hero-bg" alt=""
+             src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=70"
+             srcset="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=70 1600w"
+             sizes="100vw" width="1600" height="900" fetchpriority="high">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 id="heroTitle"></h1>
+                <p class="hero-tagline" id="heroTagline"></p>
+                <div class="hero-stats" id="heroStats"></div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" id="openAdmissionBtn">
+                        <i class="fas fa-pen-ruler" aria-hidden="true"></i> <span data-i18n="cta_register">Begin Registration</span>
+                    </button>
+                    <a class="btn btn-outline-light" href="#visit">
+                        <i class="fas fa-calendar-check" aria-hidden="true"></i> <span data-i18n="cta_tour">Book a Tour</span>
+                    </a>
+                    <a class="btn btn-outline-light" href="hub.html">
+                        <i class="fas fa-users" aria-hidden="true"></i> <span data-i18n="cta_hub">Student Hub</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COUNTERS -->
+    <section class="section">
+        <div class="container">
+            <div class="stats-grid reveal" id="countersGrid"></div>
+            <div class="accred-strip reveal" id="accredStrip"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT + MEDIA -->
+    <section class="section bg-muted">
+        <div class="container">
+            <div class="grid-2">
+                <div class="reveal">
+                    <p class="section-eyebrow" data-i18n="eyebrow_legacy">OUR LEGACY</p>
+                    <h2 class="section-title"><span data-i18n="about_title_1">Where Excellence</span> <span class="icon-gold" data-i18n="about_title_2">Meets Faith</span></h2>
+                    <p id="aboutText"></p>
+                    <a class="btn btn-primary" style="margin-top:1.5rem;" href="campus%20life.html">
+                        <span data-i18n="cta_tour_virtual">Virtual Tour</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="reveal media-stack">
+                    <div class="video-container">
+                        <video controls poster="photo/p1.png" preload="metadata">
+                            <source src="music/video.mp4" type="video/mp4">
+                            <track kind="captions" src="captions/campus-en.vtt" srclang="en" label="English" default>
+                            Your browser does not support video.
+                        </video>
+                    </div>
+                    <p class="transcript" id="videoTranscript"></p>
+                    <div class="audio-container">
+                        <i class="fas fa-headphones icon-gold" aria-hidden="true"></i>
+                        <audio controls preload="metadata" aria-label="School anthem">
+                            <source src="music/music.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="section" id="programs">
+        <div class="container">
+            <div class="reveal text-center">
+                <p class="section-eyebrow" data-i18n="eyebrow_programs">ACADEMICS</p>
+                <h2 class="section-title" data-i18n="programs_title">Programs & Pathways</h2>
+                <p class="section-lead" data-i18n="programs_lead">Grade 9–12 with international rigor, national examination mastery, and Catholic formation.</p>
+            </div>
+            <div class="grid-3 reveal" id="programsGrid"></div>
+        </div>
+    </section>
+
+    <!-- OUTCOMES -->
+    <section class="section bg-muted" id="outcomes">
+        <div class="container">
+            <div class="reveal text-center">
+                <p class="section-eyebrow" data-i18n="eyebrow_outcomes">RESULTS</p>
+                <h2 class="section-title" data-i18n="outcomes_title">Outcomes, Year by Year</h2>
+                <p class="section-lead" data-i18n="outcomes_lead">Published figures are drawn from the National Examination Centre and verified matriculation records.</p>
+            </div>
+            <div class="table-wrap reveal">
+                <table class="data-table" id="outcomesTable"></table>
+            </div>
+            <p class="table-note" id="outcomesNote"></p>
+        </div>
+    </section>
+
+    <!-- FEES -->
+    <section class="section" id="fees">
+        <div class="container">
+            <div class="reveal text-center">
+                <p class="section-eyebrow" data-i18n="eyebrow_fees">TRANSPARENCY</p>
+                <h2 class="section-title" data-i18n="fees_title">Fees for 2026/27</h2>
+                <p class="section-lead" data-i18n="fees_lead">Published in full so families can plan — no hidden charges.</p>
+            </div>
+            <div class="grid-2 reveal" style="align-items:start; margin-top:2rem;">
+                <div>
+                    <h3 style="font-size:1.05rem; margin-bottom:0.5rem;" data-i18n="fees_tuition">Tuition by grade (per term)</h3>
+                    <div class="table-wrap"><table class="data-table" id="feesTuitionTable"></table></div>
+                </div>
+                <div>
+                    <h3 style="font-size:1.05rem; margin-bottom:0.5rem;" data-i18n="fees_addons">Add-ons & one-time costs</h3>
+                    <div class="table-wrap"><table class="data-table" id="feesAddonsTable"></table></div>
+                </div>
+            </div>
+            <p class="table-note" id="feesNote"></p>
+        </div>
+    </section>
+
+    <!-- ADMISSIONS PROCESS -->
+    <section class="section bg-muted" id="process">
+        <div class="container">
+            <div class="reveal text-center">
+                <p class="section-eyebrow" data-i18n="eyebrow_process">ADMISSIONS</p>
+                <h2 class="section-title" data-i18n="process_title">How to Join MCS</h2>
+                <p class="section-lead" data-i18n="process_lead">Five steps, from first question to first day.</p>
+            </div>
+            <div class="steps reveal" id="stepsGrid"></div>
+            <div class="text-center" style="margin-top:2rem;">
+                <button class="btn btn-primary" id="openAdmissionBtn2">
+                    <i class="fas fa-pen-ruler" aria-hidden="true"></i> <span data-i18n="cta_register">Begin Registration</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOUR (VISIT US) -->
+    <section class="section" id="visit">
+        <div class="container">
+            <div class="tour-grid reveal">
+                <div>
+                    <p class="section-eyebrow" data-i18n="eyebrow_visit">VISIT US</p>
+                    <h2 class="section-title" data-i18n="visit_title">Book a Campus Tour</h2>
+                    <p data-i18n="visit_lead" style="color:var(--mcs-gray); margin-bottom:1rem;">See the labs, meet a teacher, walk the campus. Tours run Monday–Friday, 45 minutes.</p>
+                    <ul class="date-list">
+                        <li><span class="date-emoji">📍</span><span id="visitAddress"></span></li>
+                        <li><span class="date-emoji">🕐</span><span data-i18n="visit_hours">Mon–Fri · 08:00–16:30</span></li>
+                        <li><span class="date-emoji">📞</span><span id="visitPhone"></span></li>
+                    </ul>
+                </div>
+                <div class="tour-form-card">
+                    <form id="tourForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tourDate" data-i18n="tour_date">Preferred date</label>
+                                <input type="date" id="tourDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tourTime" data-i18n="tour_time">Time slot</label>
+                                <select id="tourTime" required></select>
+                            </div>
+                        </div>
+                        <div class="slot-chips" id="slotChips" role="group" aria-label="Quick slot selection"></div>
+                        <div class="form-row" style="margin-top:1rem;">
+                            <div class="form-group">
+                                <label for="tourName" data-i18n="tour_name">Parent/guardian name</label>
+                                <input type="text" id="tourName" required autocomplete="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="tourPhone" data-i18n="tour_phone">Phone</label>
+                                <input type="tel" id="tourPhone" required autocomplete="tel">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="tourEmail" data-i18n="tour_email">Email</label>
+                            <input type="email" id="tourEmail" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="tourGrade" data-i18n="tour_grade">Grade of interest</label>
+                            <select id="tourGrade" required></select>
+                        </div>
+                        <label class="consent">
+                            <input type="checkbox" id="tourConsent" required>
+                            <span><span data-i18n="consent_text">I consent to Meki Catholic School storing these details to arrange my visit.</span> <a href="#" class="privacy-open" data-i18n="privacy_link">Privacy Policy</a>.</span>
+                        </label>
+                        <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center;">
+                            <span data-i18n="tour_submit">Request Tour</span> <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIGITAL ECOSYSTEM -->
+    <section class="section bg-muted">
+        <div class="container">
+            <div class="reveal text-center">
+                <h2 class="section-title" data-i18n="ecosystem_title">Digital Ecosystem</h2>
+                <p class="section-lead" data-i18n="ecosystem_lead">Smart campus services accessible 24/7 for students, parents & staff.</p>
+            </div>
+            <div class="grid-3 reveal" id="servicesGrid"></div>
+        </div>
+    </section>
+
+    <!-- KEY DATES + TESTIMONIALS -->
+    <section class="section">
+        <div class="container">
+            <div class="grid-2 reveal">
+                <div>
+                    <h3><i class="fas fa-calendar-week icon-gold" aria-hidden="true"></i> <span data-i18n="dates_title">Key Academic Dates</span></h3>
+                    <ul class="date-list" id="keyDatesList"></ul>
+                    <a class="btn btn-primary" style="margin-top:1.5rem;" href="calendar.html">
+                        <span data-i18n="dates_full">Full Calendar</span> <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="testimonial-slider" aria-live="polite" aria-atomic="true">
+                    <h3 data-i18n="testimonials_title">What Our Community Says</h3>
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote" id="testimonialText"></p>
+                        <p class="testimonial-author" id="testimonialAuthor"></p>
+                        <p class="testimonial-meta" id="testimonialMeta"></p>
+                    </div>
+                    <div class="slider-nav">
+                        <button id="prevSlide" aria-label="Previous testimonial"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+                        <button id="nextSlide" aria-label="Next testimonial"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section bg-muted" id="faq">
+        <div class="container" style="max-width:860px;">
+            <div class="reveal text-center">
+                <p class="section-eyebrow" data-i18n="eyebrow_faq">QUESTIONS</p>
+                <h2 class="section-title" data-i18n="faq_title">Frequently Asked</h2>
+                <p class="section-lead" data-i18n="faq_lead">Everything families ask before they visit.</p>
+            </div>
+            <div id="faqList" style="margin-top:2rem;"></div>
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-grid" id="footerGrid"></div>
+        <div class="footer-bottom" id="footerBottom"></div>
+    </div>
+</footer>
+
+<!-- ADMISSION MODAL -->
+<div class="modal-backdrop" id="admissionModal" role="presentation">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modalDialog">
+        <button class="modal-close" id="modalClose" aria-label="Close registration dialog">&times;</button>
+        <h3 id="modalTitle" style="margin-bottom:0.5rem;" data-i18n="modal_title">📝 Pre-Registration 2026</h3>
+        <p style="font-size:0.85rem; color:var(--mcs-gray); margin-bottom:1rem;" data-i18n="modal_lead">Submitting saves your details locally and notifies the admissions team.</p>
+        <form id="admissionForm" novalidate>
+            <div class="form-group">
+                <label for="regName" data-i18n="form_name">Student Full Name</label>
+                <input type="text" id="regName" name="name" required autocomplete="name">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="regEmail" data-i18n="form_email">Parent Email</label>
+                    <input type="email" id="regEmail" name="email" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="regPhone" data-i18n="form_phone">Phone</label>
+                    <input type="tel" id="regPhone" name="phone" required autocomplete="tel">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="regGrade" data-i18n="form_grade">Grade Applying For</label>
+                <select id="regGrade" name="grade" required></select>
+            </div>
+            <label class="consent">
+                <input type="checkbox" id="regConsent" required>
+                <span><span data-i18n="consent_text">I consent to Meki Catholic School storing these details to contact me about admissions.</span> <a href="#" class="privacy-open" data-i18n="privacy_link">Privacy Policy</a>.</span>
+            </label>
+            <button class="btn btn-primary" type="submit" style="width:100%; justify-content:center;">
+                <span data-i18n="form_submit">Submit Interest</span> <i class="fas fa-paper-plane" aria-hidden="true"></i>
+            </button>
+        </form>
+        <p style="font-size:0.7rem; color:var(--mcs-gray); margin-top:1rem;" data-i18n="modal_footnote">*Our admissions team will contact you within 48 hours.</p>
+    </div>
+</div>
+
+<!-- PRIVACY MODAL -->
+<div class="modal-backdrop" id="privacyModal" role="presentation">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" id="privacyDialog">
+        <button class="modal-close" id="privacyClose" aria-label="Close privacy policy">&times;</button>
+        <h3 id="privacyTitle" style="margin-bottom:1rem;" data-i18n="privacy_title">Privacy Policy</h3>
+        <div id="privacyBody" style="font-size:0.88rem; color:var(--mcs-gray); line-height:1.7;"></div>
+    </div>
+</div>
+
+<!-- ADMISSIONS INBOX (local) -->
+<div class="modal-backdrop" id="inboxModal" role="presentation">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="inboxTitle" style="max-width:640px;">
+        <button class="modal-close" id="inboxClose" aria-label="Close admissions inbox">&times;</button>
+        <h3 id="inboxTitle" style="margin-bottom:0.4rem;">🔐 Admissions Data (this device)</h3>
+        <p style="font-size:0.8rem; color:var(--mcs-gray); margin-bottom:1rem;">
+            Registrations and tour requests saved in this browser's localStorage. Export to CSV and send to the admissions office.
+        </p>
+        <div id="inboxBody"></div>
+        <div style="display:flex; gap:0.6rem; margin-top:1rem; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="exportRegs"><i class="fas fa-download"></i> Export registrations (CSV)</button>
+            <button class="btn btn-ghost" id="exportTours"><i class="fas fa-download"></i> Export tours (CSV)</button>
+            <button class="btn btn-ghost" id="clearLocal"><i class="fas fa-trash"></i> Clear local data</button>
+        </div>
+    </div>
+</div>
+
+<!-- ACCESSIBILITY TOOLBAR -->
+<div class="accessibility-toolbar" role="toolbar" aria-label="Accessibility tools">
+    <button id="increaseFont" aria-label="Increase text size">A+</button>
+    <button id="decreaseFont" aria-label="Decrease text size">A−</button>
+    <button id="highContrast" aria-label="Toggle high contrast" aria-pressed="false">◐</button>
+</div>
+
+<!-- CHAT WIDGET -->
+<div class="chat-widget">
+    <button class="chat-fab" id="chatToggle" aria-label="Open support menu" aria-expanded="false" aria-controls="chatMenu">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </button>
+    <div class="chat-menu" id="chatMenu" role="menu">
+        <div class="chat-menu-header">MCS Support Hub</div>
+        <div class="chat-menu-body">
+            <a href="contact.html" role="menuitem"><i class="fas fa-phone-alt" aria-hidden="true"></i> Call Office</a>
+            <a href="contact%20support.html" role="menuitem"><i class="fas fa-envelope" aria-hidden="true"></i> Tech Help</a>
+            <a href="#" id="whatsappLink" role="menuitem"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   MCS DATA LAYER — single source of truth
+   ========================================================= */
+const MCS_DATA = {
+    school: {
+        name: 'Meki Catholic School',
+        shortName: 'MCS',
+        motto: 'Forming Minds, Touching Hearts',
+        founded: 2002,
+        phone: '+251-221-123456',
+        whatsapp: '+251911223344',
+        email: 'info@mcsmeki.edu.et',
+        location: 'Meki, East Shewa, Oromia, Ethiopia',
+        address: 'Meki Catholic Secretariat, Meki, Ethiopia',
+        hours: 'Mon–Fri · 08:00–16:30',
+        coordinates: { lat: 8.15, lng: 38.8167 }
+    },
+
+    stats: {
+        students: 1250,
+        universityPlacement: 98,
+        clubs: 35,
+        faculty: 40,
+        nationalities: 12,
+        examPassRate: 98.7
+    },
+
+    grades: ['Grade 9 (2026)', 'Grade 10', 'Grade 11', 'Grade 12'],
+    tourSlots: ['09:00', '10:30', '13:00', '14:30'],
+
+    ticker: [
+        '🎓 National Exam Results 2025: 98.7% Pass Rate',
+        '🏆 MCS Debate Team Wins Regional Title',
+        '📢 New STEM Lab Inaugurated',
+        '🕊️ Enrollment for 2026 Open'
+    ],
+
+    keyDates: [
+        { emoji: '📅', label: 'Grade 12 Mock Exams', date: 'May 10–20, 2026' },
+        { emoji: '🏫', label: 'New Student Orientation', date: 'September 2, 2026' },
+        { emoji: '🎓', label: 'Graduation Ceremony', date: 'June 28, 2026' }
+    ],
+
+    testimonials: [
+        { text: 'MCS shaped my future with academic rigor and strong values. The teachers are truly supportive!', author: 'Biruk D.', role: 'Alumnus, Harvard \'28', consentOn: '2024-09-12', verified: true },
+        { text: 'Inclusive community and top-notch STEM facilities. Proud MCS graduate!', author: 'Meron T.', role: 'Engineering Student', consentOn: '2024-10-03', verified: true },
+        { text: 'The spiritual foundation + international curriculum is unmatched. Best decision for our daughter.', author: 'Parents’ Council', role: 'Parent Representative', consentOn: '2025-01-20', verified: true }
+    ],
+
+    services: [
+        { icon: 'fa-book-open',        title: 'Digital Library+',     desc: 'E-books, past exam papers & research portals.',         href: 'library-gate.html' },
+        { icon: 'fa-chart-line',       title: 'Results Hub',          desc: 'Real-time grades, transcripts & analytics.',             href: 'results.html' },
+        { icon: 'fa-users-viewfinder', title: 'Diversity Dashboard',  desc: 'Interactive charts: regional & religious inclusion.',     href: 'stats.html' },
+        { icon: 'fa-calendar-check',   title: 'Student Hub',          desc: 'Exam schedules, national papers & community.',           href: 'hub.html' },
+        { icon: 'fa-laptop-code',      title: 'Staff Gateway',        desc: 'Grade management & analytics for teachers.',             href: 'faculty.html', badge: 'Secure' },
+        { icon: 'fa-calendar-alt',     title: 'Upcoming Events',      desc: 'Academic calendar, conferences & activities.',           href: 'calendar.html' }
+    ],
+
+    programs: [
+        { meta: 'Grade 9–10', title: 'Foundation Years', icon: 'fa-seedling', desc: 'Broad national curriculum with enrichment in English, mathematics, and the sciences.', highlights: ['National curriculum core', 'English mastery track', 'Guidance & pastoral care'], href: 'admissions.html' },
+        { meta: 'Grade 11–12', title: 'Senior School', icon: 'fa-graduation-cap', desc: 'National examination mastery plus university counselling and international pathways.', highlights: ['University counselling', 'Exam prep labs', 'Scholarship application support'], href: 'results.html' },
+        { meta: 'STEM', title: 'Science, Tech & Robotics', icon: 'fa-microchip', desc: 'New AI-ready labs, robotics club, and regional competition record.', highlights: ['AI-ready laboratories', 'Robotics & coding', 'Regional STEM fairs'], href: 'campus%20life.html' },
+        { meta: 'Arts & Sport', title: 'Arts, Music & Athletics', icon: 'fa-masks-theater', desc: 'Twelve sports codes, choir, drama, and visual arts studios.', highlights: ['12 sports codes', 'Choir & drama', 'Annual arts showcase'], href: 'campus%20life.html' },
+        { meta: 'Formation', title: 'Catholic Formation', icon: 'fa-dove', desc: 'Ethics, service, and pastoral care that respects every faith background.', highlights: ['Ethics & service learning', 'Interfaith dialogue', 'Pastoral counselling'], href: 'consultation.html' }
+    ],
+
+    outcomes: {
+        header: ['Year', 'Cohort', 'National Exam Pass', 'University Placement', 'Top Destinations'],
+        rows: [
+            ['2025', '142', '98.7%', '98%', 'AAU Medicine (4), AAU Engineering (12), Harvard (1)'],
+            ['2024', '138', '98.1%', '97%', 'AAU (18), Adama Science & Tech (9), International (6)'],
+            ['2023', '134', '97.6%', '96%', 'AAU (15), Jimma University (7), International (5)']
+        ],
+        note: 'Sources: Ethiopian National Examination Centre results; university matriculation records held by the Registrar. Figures verified for the 2025 academic year.'
+    },
+
+    fees: {
+        academicYear: '2026/27',
+        tuitionHeader: ['Grade', 'Per term (ETB)'],
+        tuition: [
+            ['Grade 9', '18,000'],
+            ['Grade 10', '19,500'],
+            ['Grade 11', '21,000'],
+            ['Grade 12', '23,000']
+        ],
+        addonsHeader: ['Item', 'Amount (ETB)', 'Note'],
+        addons: [
+            ['Registration fee', '2,000', 'One-time, non-refundable'],
+            ['School bus', '3,500', 'Per term, within Meki town'],
+            ['Lunch programme', '2,800', 'Per term, optional'],
+            ['Uniform set', '2,200', 'Per academic year']
+        ],
+        note: 'Fees are payable per term, due two weeks before term start. Merit and need-based scholarships up to 50% are available — apply by June 1. Contact admissions for the full schedule.'
+    },
+
+    admissionsSteps: [
+        { title: 'Inquire', desc: 'Submit the short form or call the office.', dur: '2 minutes' },
+        { title: 'Campus Tour', desc: 'Walk the labs, meet a teacher, see a class.', dur: '45 minutes' },
+        { title: 'Application', desc: 'Form + documents: transcripts, birth certificate, photo.', dur: '3 days' },
+        { title: 'Entrance Assessment', desc: 'English, mathematics, and a short interview.', dur: '90 minutes' },
+        { title: 'Offer & Enrollment', desc: 'Sign, pay deposit, and complete uniform fitting.', dur: '5 days' }
+    ],
+
+    /* ⚠ REPLACE with verified values before publishing */
+    accreditations: [
+        { name: 'Ethiopia Ministry of Education', body: 'License No. — pending confirmation', href: 'https://www.moe.gov.et/', verify: 'Verify with Ministry' },
+        { name: 'Meki Catholic Secretariat', body: 'Governing body — listed', href: 'https://catholicethiopia.org/', verify: 'View secretariat' },
+        { name: 'National Examination Centre', body: 'Registered examination centre', href: 'https://www.nae.gov.et/', verify: 'Check centre code' }
+    ],
+
+    faqs: [
+        { q: 'What grades does Meki Catholic School offer?', a: 'Grade 9 through Grade 12, with a planned expansion to Grade 8 for 2027.' },
+        { q: 'When is the application deadline?', a: 'Applications for the 2026/27 academic year are accepted until August 15, 2026. Early applications receive priority for scholarships.' },
+        { q: 'What are the fees?', a: 'Tuition ranges from 18,000 to 23,000 ETB per term depending on grade, plus optional add-ons. See the Fees section above for the full schedule.' },
+        { q: 'Do you offer scholarships?', a: 'Yes. Merit and need-based scholarships cover up to 50% of tuition. Applications open in April and close June 1.' },
+        { q: 'What curriculum do you follow?', a: 'The Ethiopian national curriculum, enriched with international-standard STEM, English mastery, and Catholic formation.' },
+        { q: 'Is the school open to all faiths?', a: 'Yes. Meki Catholic School welcomes students of every faith background. Catholic formation is offered as an ethos and ethics programme that respects all traditions.' },
+        { q: 'What languages of instruction are used?', a: 'English and Amharic are the primary languages of instruction, with Afaan Oromo supported in pastoral and community programmes.' },
+        { q: 'How do I book a campus tour?', a: 'Use the tour booking form above, or contact the admissions office by phone or WhatsApp. Tours run Monday–Friday, 45 minutes.' }
+    ],
+
+    privacy: [
+        { h: 'What we collect', p: 'Name, email, phone, grade of interest, and the message you send us. We do not collect payment data on this website.' },
+        { h: 'How it is used', p: 'Only to respond to your admission inquiry or to arrange a campus tour. We do not sell or share your data.' },
+        { h: 'Where it is stored', p: 'This demonstration stores submissions in your browser (localStorage) so the admissions office can export them. In production, data is stored on the school\'s secure admissions system.' },
+        { h: 'Children\'s data', p: 'We do not knowingly collect data from children under 13. All inquiries must be made by a parent or guardian.' },
+        { h: 'Your rights', p: 'You may request correction or deletion at any time by emailing ' + 'info@mcsmeki.edu.et' + '.' }
+    ],
+
+    videoTranscript: 'Campus tour: main gate, academic block, science labs, library, dining hall, and the chapel. Narrated by the principal.',
+
+    /* ⚠ File names with spaces are URL-encoded so they resolve. Rename at the file level when you can. */
+    nav: [
+        { key: 'nav_home', href: 'index.html', current: true },
+        { key: 'nav_admissions', href: 'admissions.html' },
+        { key: 'nav_events', href: 'calendar.html' },
+        { key: 'nav_news', href: 'news.html' },
+        { key: 'nav_guide', href: 'consultation.html' },
+        { key: 'nav_results', href: 'results.html' },
+        { key: 'nav_rules', href: 'conduct.html' },
+        { key: 'nav_portals', children: [
+            { key: 'nav_parent', href: 'parent-login.html', icon: 'fa-user' },
+            { key: 'nav_teacher', href: 'teacher-login.html', icon: 'fa-chalkboard-user' },
+            { key: 'nav_principal', href: 'Principal.html', icon: 'fa-user-tie' },
+            { key: 'nav_admin', href: 'admin%20login.html', icon: 'fa-shield-halved' }
+        ]}
+    ],
+
+    footerExplore: [
+        { key: 'footer_admissions', href: 'admissions.html' },
+        { key: 'footer_registration', href: 'registeration.html' },
+        { key: 'footer_news', href: 'news.html' },
+        { key: 'footer_conduct', href: 'conduct.html' },
+        { key: 'footer_fees', href: '#fees' },
+        { key: 'footer_faq', href: '#faq' }
+    ]
+};
+
+/* =========================================================
+   i18n — EN / አማርኛ / Oromoo
+   ========================================================= */
+const I18N = {
+    en: {
+        skip_link: 'Skip to main content',
+        nav_home: 'Home', nav_admissions: 'Admissions', nav_events: 'Events', nav_news: 'News',
+        nav_guide: 'Guide', nav_results: 'Results', nav_rules: 'Rules', nav_portals: 'Portals',
+        nav_parent: 'Parent', nav_teacher: 'Teacher', nav_principal: 'Principal', nav_admin: 'Admin',
+        nav_tour: 'Book a Tour',
+        cta_register: 'Begin Registration', cta_tour: 'Book a Tour', cta_hub: 'Student Hub', cta_tour_virtual: 'Virtual Tour',
+        hero_line1: 'Forming Minds,', hero_line2: 'Touching Hearts.',
+        hero_tagline: 'Elite Catholic education • Grade 9–12 • International standard & Ethiopian values',
+        eyebrow_legacy: 'OUR LEGACY',
+        about_title_1: 'Where Excellence', about_title_2: 'Meets Faith',
+        about_text: 'Meki Catholic School, under Meki Catholic Secretariat, empowers future leaders with a rigorous curriculum and moral compass. Our G+2 academic block houses AI-ready labs, a resource center, and pastoral care. We are recognized as a premier international school in the Rift Valley, fostering unity among diverse ethnic and religious backgrounds.',
+        eyebrow_programs: 'ACADEMICS', programs_title: 'Programs & Pathways',
+        programs_lead: 'Grade 9–12 with international rigor, national examination mastery, and Catholic formation.',
+        eyebrow_outcomes: 'RESULTS', outcomes_title: 'Outcomes, Year by Year',
+        outcomes_lead: 'Published figures are drawn from the National Examination Centre and verified matriculation records.',
+        eyebrow_fees: 'TRANSPARENCY', fees_title: 'Fees for 2026/27',
+        fees_lead: 'Published in full so families can plan — no hidden charges.',
+        fees_tuition: 'Tuition by grade (per term)', fees_addons: 'Add-ons & one-time costs',
+        eyebrow_process: 'ADMISSIONS', process_title: 'How to Join MCS',
+        process_lead: 'Five steps, from first question to first day.',
+        eyebrow_visit: 'VISIT US', visit_title: 'Book a Campus Tour',
+        visit_lead: 'See the labs, meet a teacher, walk the campus. Tours run Monday–Friday, 45 minutes.',
+        visit_hours: 'Mon–Fri · 08:00–16:30',
+        tour_date: 'Preferred date', tour_time: 'Time slot', tour_name: 'Parent/guardian name',
+        tour_phone: 'Phone', tour_email: 'Email', tour_grade: 'Grade of interest', tour_submit: 'Request Tour',
+        consent_text: 'I consent to Meki Catholic School storing these details to contact me about admissions.',
+        privacy_link: 'Privacy Policy', privacy_title: 'Privacy Policy',
+        ecosystem_title: 'Digital Ecosystem', ecosystem_lead: 'Smart campus services accessible 24/7 for students, parents & staff.',
+        dates_title: 'Key Academic Dates', dates_full: 'Full Calendar',
+        testimonials_title: 'What Our Community Says',
+        eyebrow_faq: 'QUESTIONS', faq_title: 'Frequently Asked', faq_lead: 'Everything families ask before they visit.',
+        modal_title: '📝 Pre-Registration 2026', modal_lead: 'Submitting saves your details locally and notifies the admissions team.',
+        form_name: 'Student Full Name', form_email: 'Parent Email', form_phone: 'Phone',
+        form_grade: 'Grade Applying For', form_submit: 'Submit Interest',
+        modal_footnote: '*Our admissions team will contact you within 48 hours.',
+        footer_admissions: 'Admissions', footer_registration: 'Registration', footer_news: 'News & Events',
+        footer_conduct: 'Code of Conduct', footer_fees: 'Fees', footer_faq: 'FAQ',
+        footer_explore: 'Explore', footer_location: 'Location', footer_contact: 'Contact', footer_about: 'About',
+        footer_inbox: 'Admissions data (local)', footer_privacy: 'Privacy Policy'
+    },
+    am: {
+        skip_link: 'ወደ ዋና ይዘት ዘልለው ይሂዱ',
+        nav_home: 'መነሻ', nav_admissions: 'ምዝገባ', nav_events: 'ክስተቶች', nav_news: 'ዜና',
+        nav_guide: 'መመሪያ', nav_results: 'ውጤቶች', nav_rules: 'ህጎች', nav_portals: 'ፖርታሎች',
+        nav_parent: 'ወላጅ', nav_teacher: 'መምህር', nav_principal: 'ርዕሰ መምህር', nav_admin: 'አስተዳዳሪ',
+        nav_tour: 'ጉብኝት ያዝ',
+        cta_register: 'ምዝገባ ጀምር', cta_tour: 'ጉብኝት ያዝ', cta_hub: 'የተማሪ ማዕከል', cta_tour_virtual: 'ምናባዊ ጉብኝት',
+        hero_line1: 'አእምሮን መቅረጽ፣', hero_line2: 'ልብን መንካት።',
+        hero_tagline: 'ምርጥ ካቶሊካዊ ትምህርት • 9ኛ–12ኛ ክፍል • ዓለም አቀፍ ደረጃ እና የኢትዮጵያ እሴቶች',
+        eyebrow_legacy: 'የእኛ ቅርስ',
+        about_title_1: 'ልህቀት', about_title_2: 'እምነትን በሚያገኝበት',
+        about_text: 'መኪ ካቶሊክ ትምህርት ቤት፣ በመኪ ካቶሊክ ጽ/ቤት ስር፣ ተማሪዎችን በጠንካራ ስርዓተ ትምህርት እና በሞራል እሴት ያበረታታል። ትምህርት ቤቱ ዘመናዊ ላቦራቶሪዎችን፣ የመረጃ ማዕከልን እና የነፍሳዊ እንክብካቤ አገልግሎትን ያካትታል።',
+        eyebrow_programs: 'ትምህርት', programs_title: 'ፕሮግራሞች እና መንገዶች',
+        programs_lead: 'ከ9ኛ እስከ 12ኛ ክፍል — ዓለም አቀፍ ጥራት፣ የብሔራዊ ፈተና ዝግጅት እና ካቶሊካዊ ስልጠና።',
+        eyebrow_outcomes: 'ውጤቶች', outcomes_title: 'ውጤቶች፣ በዓመት',
+        outcomes_lead: 'የታተሙ አኃዞች ከብሔራዊ ፈተና ማዕከል እና ከተረጋገጡ የምዝገባ መዝገቦች የተወሰዱ ናቸው።',
+        eyebrow_fees: 'ግልጽነት', fees_title: 'የ2026/27 ክፍያዎች',
+        fees_lead: 'ሙሉ በሙሉ ታትመዋል — ምንም የተደበቀ ክፍያ የለም።',
+        fees_tuition: 'የክፍል ክፍያ (በወር ሩብ ዓመት)', fees_addons: 'ተጨማሪ እና የአንድ ጊዜ ወጪዎች',
+        eyebrow_process: 'ምዝገባ', process_title: 'MCSን እንዴት መቀላቀል ይቻላል',
+        process_lead: 'አምስት ደረጃዎች፣ ከመጀመሪያ ጥያቄ እስከ መጀመሪያ ቀን።',
+        eyebrow_visit: 'ይጎብኙን', visit_title: 'የካምፓስ ጉብኝት ያዝ',
+        visit_lead: 'ላቦራቶሪዎችን ይመልከቱ፣ መምህርን ያግኙ፣ ካምፓሱን ይጎብኙ። ጉብኝቶች ከሰኞ እስከ ዓርብ፣ 45 ደቂቃ።',
+        visit_hours: 'ሰኞ–ዓርብ · 08:00–16:30',
+        tour_date: 'የተመረጠ ቀን', tour_time: 'የሰዓት ክፍተት', tour_name: 'የወላጅ/አሳዳጊ ስም',
+        tour_phone: 'ስልክ', tour_email: 'ኢሜይል', tour_grade: 'የሚፈለግ ክፍል', tour_submit: 'ጉብኝት ጠይቅ',
+        consent_text: 'መኪ ካቶሊክ ትምህርት ቤት ስለምዝገባ ለማግኘት ይህን መረጃ እንዲያከማች እፈቅዳለሁ።',
+        privacy_link: 'የግላዊነት መመሪያ', privacy_title: 'የግላዊነት መመሪያ',
+        ecosystem_title: 'ዲጂታል ሥነ-ምህዳር', ecosystem_lead: 'ለተማሪዎች፣ ለወላጆች እና ለሠራተኞች 24/7 የሚገኙ ዘመናዊ አገልግሎቶች።',
+        dates_title: 'ዋና የትምህርት ቀኖች', dates_full: 'ሙሉ የቀን መቁጠሪያ',
+        testimonials_title: 'ማህበረሰባችን ምን ይላል',
+        eyebrow_faq: 'ጥያቄዎች', faq_title: 'ተደጋጋሚ ጥያቄዎች', faq_lead: 'ቤተሰቦች ከመጎብኘታቸው በፊት የሚጠይቁት ሁሉ።',
+        modal_title: '📝 ቅድመ-ምዝገባ 2026', modal_lead: 'ማስገባት መረጃዎን በአካባቢው ያስቀምጣል እና የምዝገባ ቡድኑን ያሳውቃል።',
+        form_name: 'የተማሪ ሙሉ ስም', form_email: 'የወላጅ ኢሜይል', form_phone: 'ስልክ',
+        form_grade: 'የሚያመለክቱበት ክፍል', form_submit: 'ፍላጎት አስገባ',
+        modal_footnote: '*የምዝገባ ቡድናችን በ48 ሰዓት ውስጥ ያገኝዎታል።',
+        footer_admissions: 'ምዝገባ', footer_registration: 'ምዝገባ ማድረግ', footer_news: 'ዜና እና ክስተቶች',
+        footer_conduct: 'የምግባር ደንብ', footer_fees: 'ክፍያዎች', footer_faq: 'ጥያቄዎች',
+        footer_explore: 'ያስሱ', footer_location: 'አድራሻ', footer_contact: 'አግኙን', footer_about: 'ስለ እኛ',
+        footer_inbox: 'የምዝገባ መረጃ (አካባቢያዊ)', footer_privacy: 'የግላዊነት መመሪያ'
+    },
+    om: {
+        skip_link: 'Gara qabiyyee ijoo darbi',
+        nav_home: 'Fuula Duraa', nav_admissions: 'Galmee', nav_events: 'Taateewwan', nav_news: 'Oduu',
+        nav_guide: 'Qajeelfama', nav_results: 'Bu\'aa', nav_rules: 'Seera', nav_portals: 'Portaalota',
+        nav_parent: 'Maatii', nav_teacher: 'Barsiisaa', nav_principal: 'Imaana', nav_admin: 'Bulchaa',
+        nav_tour: 'Daawwannaa Qabadhu',
+        cta_register: 'Galmee Jalqabi', cta_tour: 'Daawwannaa Qabadhu', cta_hub: 'Giddu-gala Barataa', cta_tour_virtual: 'Daawwannaa Virtual',
+        hero_line1: 'Yaada Qopheessuu,', hero_line2: 'Onnee Tuquu.',
+        hero_tagline: 'Barnoota Katolikaa Filatamaa • Kutaa 9–12 • Sadarkaa Idil-addunyaa fi Duudhaalee Itoophiyaa',
+        eyebrow_legacy: 'SEENAA KEENYA',
+        about_title_1: 'Guddina', about_title_2: 'Amantaa Waliin',
+        about_text: 'Manni Barumsaa Katolikaa Meki, waajjira Katolikaa Meki jalatti, barattoota duudhaalee cimaa fi naamusaa waliin guddiffama. Istaadhiyamni keenya laaboraatorii ammayyaa, giddu-gala odeeffannoo, fi kunuunsa hafuuraa of keessatti qabata.',
+        eyebrow_programs: 'BARNOOTA', programs_title: 'Sagantaa fi Daandii',
+        programs_lead: 'Kutaa 9–12 sadarkaa idil-addunyaa, qophii qormaata biyoolessaa, fi barnoota Katolikaa waliin.',
+        eyebrow_outcomes: 'BU\'AA', outcomes_title: 'Bu\'aa, Waggaa Waggaan',
+        outcomes_lead: 'Lakkoofsi maxxanfame Giddu-gala Qormaata Biyoolessaa fi galmee mirkanaa\'e irraa fudhatame.',
+        eyebrow_fees: 'IFTOOMINA', fees_title: 'Kaffaltii 2026/27',
+        fees_lead: 'Guutummaatti maxxanfame — kaffaltii dhokataa hin qabu.',
+        fees_tuition: 'Kaffaltii kutaa (kurmaana tokkoof)', fees_addons: 'Dabalataa fi kaffaltii yeroo tokkoo',
+        eyebrow_process: 'GALMEE', process_title: 'Akkamitti MCS Makamu',
+        process_lead: 'Tarkaanfii shan, gaaffii duraa irraa hanga guyyaa duraatti.',
+        eyebrow_visit: 'NU DAAWWADHAA', visit_title: 'Daawwannaa Kaampasii Qabadhu',
+        visit_lead: 'Laaboraatorii ilaali, barsiisaa wal argi, kaampasii deemi. Daawwannaan Wiixata–Jimaata, daqiiqaa 45.',
+        visit_hours: 'Wiixata–Jimaata · 08:00–16:30',
+        tour_date: 'Guyyaa filatame', tour_time: 'Yeroo', tour_name: 'Maqaa maatii/eegduu',
+        tour_phone: 'Bilbila', tour_email: 'Imeelii', tour_grade: 'Kutaa barbaadame', tour_submit: 'Daawwannaa Gaafadhu',
+        consent_text: 'Manni Barumsaa Katolikaa Meki odeeffannoo kana galmee keessan ilaaluuf kuusuuf nan hayyama.',
+        privacy_link: 'Imaammata Dhuunfaa', privacy_title: 'Imaammata Dhuunfaa',
+        ecosystem_title: 'Ecosystem Dijitaalaa', ecosystem_lead: 'Tajaajila kaampasii ammayyaa barattoota, maatii fi hojjettootaaf 24/7.',
+        dates_title: 'Guyyoota Barumsaa Ijoo', dates_full: 'Kalaandarii Guutuu',
+        testimonials_title: 'Hawaasni Keenya Maal Jedha',
+        eyebrow_faq: 'GAAFFII', faq_title: 'Gaaffii Yeroo Baay\'ee Gaafatamu', faq_lead: 'Wanti maatiin dura daawwannaa gaafatan hunda.',
+        modal_title: '📝 Galmee Duraa 2026', modal_lead: 'Galchuun odeeffannoo keessan naannoo keessatti kuusa, gareen galmee beeksisa.',
+        form_name: 'Maqaa Guutuu Barataa', form_email: 'Imeelii Maatii', form_phone: 'Bilbila',
+        form_grade: 'Kutaa Iyyatame', form_submit: 'Fedhii Galchi',
+        modal_footnote: '*Gareen galmee keenya sa\'aatii 48 keessatti isin qunnama.',
+        footer_admissions: 'Galmee', footer_registration: 'Galmeessuu', footer_news: 'Oduu fi Taateewwan',
+        footer_conduct: 'Seera Amalaa', footer_fees: 'Kaffaltii', footer_faq: 'Gaaffii',
+        footer_explore: 'Sakatta\'i', footer_location: 'Bakka', footer_contact: 'Quunnamtii', footer_about: 'Waa\'ee Keenya',
+        footer_inbox: 'Ragaa galmee (naannoo)', footer_privacy: 'Imaammata Dhuunfaa'
+    }
+};
+
+/* =========================================================
+   Local store
+   ========================================================= */
+const store = {
+    get(key, fallback) {
+        try { const raw = localStorage.getItem('mcs:' + key); return raw === null ? fallback : JSON.parse(raw); }
+        catch { return fallback; }
+    },
+    set(key, value) { try { localStorage.setItem('mcs:' + key, JSON.stringify(value)); } catch {} },
+    push(key, item) {
+        const arr = this.get(key, []);
+        arr.push({ ...item, savedAt: new Date().toISOString() });
+        this.set(key, arr);
+        return arr;
+    }
+};
+
+/* =========================================================
+   Helpers
+   ========================================================= */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+let currentLang = store.get('lang', 'en');
+
+function t(key) {
+    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+}
+
+function toast(msg, isError = false) {
+    const el = $('#toast');
+    el.innerHTML = '<i class="fas ' + (isError ? 'fa-exclamation-circle' : 'fa-check-circle') + '" aria-hidden="true"></i> ' + msg;
+    el.classList.toggle('error', isError);
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 3400);
+}
+
+function escapeHTML(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+/* =========================================================
+   Renderers
+   ========================================================= */
+function renderTicker() {
+    $('#tickerContent').textContent = MCS_DATA.ticker.join('   •   ');
+}
+
+function renderNav() {
+    const ul = $('#navLinks');
+    ul.innerHTML = '';
+
+    MCS_DATA.nav.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'nav-item';
+
+        if (item.children) {
+            const btn = document.createElement('button');
+            btn.className = 'dropdown-toggle';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-haspopup', 'true');
+            btn.innerHTML = `${t(item.key)} <i class="fas fa-chevron-down" aria-hidden="true" style="font-size:0.7rem;"></i>`;
+            const sub = document.createElement('ul');
+            sub.className = 'dropdown';
+            item.children.forEach(c => {
+                const sli = document.createElement('li');
+                sli.innerHTML = `<a href="${c.href}"><i class="fas ${c.icon}" aria-hidden="true"></i> ${t(c.key)}</a>`;
+                sub.appendChild(sli);
+            });
+            btn.addEventListener('click', e => {
+                e.stopPropagation();
+                const open = li.classList.toggle('open');
+                btn.setAttribute('aria-expanded', String(open));
+            });
+            li.appendChild(btn);
+            li.appendChild(sub);
+        } else {
+            const a = document.createElement('a');
+            a.href = item.href;
+            a.textContent = t(item.key);
+            if (item.current) a.setAttribute('aria-current', 'page');
+            li.appendChild(a);
+        }
+        ul.appendChild(li);
+    });
+
+    // Primary CTA in nav
+    const ctaLi = document.createElement('li');
+    ctaLi.innerHTML = `<a href="#visit" class="nav-cta"><i class="fas fa-calendar-check" aria-hidden="true"></i> ${t('nav_tour')}</a>`;
+    ul.appendChild(ctaLi);
+
+    // Language select
+    const langLi = document.createElement('li');
+    langLi.innerHTML = `
+        <select class="lang-select" id="langSelect" aria-label="Language">
+            <option value="en" ${currentLang === 'en' ? 'selected' : ''}>EN</option>
+            <option value="am" ${currentLang === 'am' ? 'selected' : ''}>አማ</option>
+            <option value="om" ${currentLang === 'om' ? 'selected' : ''}>OM</option>
+        </select>`;
+    ul.appendChild(langLi);
+    langLi.querySelector('select').addEventListener('change', e => applyLang(e.target.value));
+
+    // Dark toggle
+    const darkLi = document.createElement('li');
+    const isDark = document.body.classList.contains('dark');
+    darkLi.innerHTML = `<button class="dark-toggle" id="darkModeToggle" aria-label="Toggle dark mode" aria-pressed="${isDark}">
+                            <i class="fas ${isDark ? 'fa-sun' : 'fa-moon'}" aria-hidden="true"></i>
+                        </button>`;
+    ul.appendChild(darkLi);
+    darkLi.querySelector('button').addEventListener('click', () => {
+        const on = document.body.classList.toggle('dark');
+        store.set('dark', on);
+        darkLi.querySelector('i').className = on ? 'fas fa-sun' : 'fas fa-moon';
+        darkLi.querySelector('button').setAttribute('aria-pressed', String(on));
+    });
+}
+
+function renderHero() {
+    $('#heroTitle').innerHTML = `${t('hero_line1')}<br><span class="hero-gold">${t('hero_line2')}</span>`;
+    $('#heroTagline').textContent = t('hero_tagline');
+    const stats = [
+        { icon: 'fa-graduation-cap',  text: `${MCS_DATA.stats.universityPlacement}% University Placement` },
+        { icon: 'fa-chalkboard-user', text: `${MCS_DATA.stats.faculty}+ Expert Faculty` },
+        { icon: 'fa-globe-africa',    text: `${MCS_DATA.stats.nationalities}+ Nationalities` }
+    ];
+    $('#heroStats').innerHTML = stats.map(s =>
+        `<div class="stat-item"><i class="fas ${s.icon}" aria-hidden="true"></i> ${s.text}</div>`
+    ).join('');
+}
+
+function renderCounters() {
+    const years = new Date().getFullYear() - MCS_DATA.school.founded;
+    const items = [
+        { target: MCS_DATA.stats.students,            label: 'Enrolled Students' },
+        { target: MCS_DATA.stats.universityPlacement, label: '% University Placement' },
+        { target: MCS_DATA.stats.clubs,               label: 'Extracurricular Clubs' },
+        { target: years,                              label: 'Years of Excellence' }
+    ];
+    $('#countersGrid').innerHTML = items.map(i => `
+        <div>
+            <div class="counter-num" data-target="${i.target}">0</div>
+            <p>${i.label}</p>
+        </div>`).join('');
+}
+
+function renderAccreditations() {
+    const items = MCS_DATA.accreditations.map(a => `
+        <div class="accred-item">
+            <strong>${escapeHTML(a.name)}</strong>
+            <span>${escapeHTML(a.body)}</span>
+            <a href="${a.href}" target="_blank" rel="noopener noreferrer">${escapeHTML(a.verify)} →</a>
+        </div>`).join('');
+    $('#accredStrip').innerHTML = `
+        <h3><i class="fas fa-certificate icon-gold" aria-hidden="true"></i> Accreditations & Verification</h3>
+        <div class="accred-grid">${items}</div>
+        <p class="accred-note">Every claim above links to the issuing body. Verify any licence number directly with the body listed.</p>`;
+}
+
+function renderAbout() {
+    $('#aboutText').textContent = t('about_text');
+    $('#videoTranscript').textContent = MCS_DATA.videoTranscript;
+}
+
+function renderPrograms() {
+    $('#programsGrid').innerHTML = MCS_DATA.programs.map(p => `
+        <a class="card program-card" href="${p.href}">
+            <span class="meta">${escapeHTML(p.meta)}</span>
+            <i class="fas ${p.icon} card-icon" aria-hidden="true"></i>
+            <h3>${escapeHTML(p.title)}</h3>
+            <p>${escapeHTML(p.desc)}</p>
+            <ul>${p.highlights.map(h => `<li>${escapeHTML(h)}</li>`).join('')}</ul>
+        </a>`).join('');
+}
+
+function renderOutcomes() {
+    const o = MCS_DATA.outcomes;
+    const table = $('#outcomesTable');
+    table.innerHTML = `
+        <thead><tr>${o.header.map(h => `<th>${escapeHTML(h)}</th>`).join('')}</tr></thead>
+        <tbody>${o.rows.map(r => `<tr>${r.map(c => `<td>${escapeHTML(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    $('#outcomesNote').textContent = o.note;
+}
+
+function renderFees() {
+    const f = MCS_DATA.fees;
+    $('#feesTuitionTable').innerHTML = `
+        <thead><tr>${f.tuitionHeader.map(h => `<th>${escapeHTML(h)}</th>`).join('')}</tr></thead>
+        <tbody>${f.tuition.map(r => `<tr>${r.map(c => `<td>${escapeHTML(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    $('#feesAddonsTable').innerHTML = `
+        <thead><tr>${f.addonsHeader.map(h => `<th>${escapeHTML(h)}</th>`).join('')}</tr></thead>
+        <tbody>${f.addons.map(r => `<tr>${r.map(c => `<td>${escapeHTML(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    $('#feesNote').textContent = f.note;
+}
+
+function renderSteps() {
+    $('#stepsGrid').innerHTML = MCS_DATA.admissionsSteps.map(s => `
+        <div class="step">
+            <h4>${escapeHTML(s.title)}</h4>
+            <p>${escapeHTML(s.desc)}</p>
+            <span class="dur">${escapeHTML(s.dur)}</span>
+        </div>`).join('');
+}
+
+function renderVisit() {
+    $('#visitAddress').textContent = MCS_DATA.school.address;
+    $('#visitPhone').textContent = MCS_DATA.school.phone;
+
+    // populate time select
+    const sel = $('#tourTime');
+    sel.innerHTML = MCS_DATA.tourSlots.map(s => `<option value="${s}">${s}</option>`).join('');
+
+    // grade select
+    const gsel = $('#tourGrade');
+    gsel.innerHTML = MCS_DATA.grades.map(g => `<option value="${g}">${g}</option>`).join('');
+
+    // slot chips
+    $('#slotChips').innerHTML = MCS_DATA.tourSlots.map(s =>
+        `<button type="button" class="slot-chip" data-slot="${s}" aria-pressed="false">${s}</button>`
+    ).join('');
+
+    // date min = today
+    const today = new Date().toISOString().split('T')[0];
+    $('#tourDate').min = today;
+    const max = new Date(); max.setDate(max.getDate() + 60);
+    $('#tourDate').max = max.toISOString().split('T')[0];
+}
+
+function renderServices() {
+    $('#servicesGrid').innerHTML = MCS_DATA.services.map(s => `
+        <a class="card" href="${s.href}">
+            <i class="fas ${s.icon} card-icon" aria-hidden="true"></i>
+            <h3>${escapeHTML(s.title)} ${s.badge ? `<span class="badge-secure">${escapeHTML(s.badge)}</span>` : ''}</h3>
+            <p>${escapeHTML(s.desc)}</p>
+        </a>`).join('');
+}
+
+function renderKeyDates() {
+    $('#keyDatesList').innerHTML = MCS_DATA.keyDates.map(d => `
+        <li>
+            <span class="date-emoji" aria-hidden="true">${d.emoji}</span>
+            <span><strong>${escapeHTML(d.label)}:</strong> ${escapeHTML(d.date)}</span>
+        </li>`).join('');
+}
+
+function renderTestimonial() {
+    const list = MCS_DATA.testimonials;
+    const tst = list[testimonialIdx % list.length];
+    $('#testimonialText').textContent = `“${tst.text}”`;
+    $('#testimonialAuthor').textContent = `— ${tst.author}`;
+    const meta = $('#testimonialMeta');
+    meta.innerHTML = '';
+    const role = document.createElement('span');
+    role.textContent = tst.role;
+    meta.appendChild(role);
+    if (tst.verified) {
+        const badge = document.createElement('span');
+        badge.className = 'badge-verified';
+        badge.textContent = '✓ Consent on file · ' + tst.consentOn;
+        meta.appendChild(badge);
+    }
+}
+
+function renderFaq() {
+    $('#faqList').innerHTML = MCS_DATA.faqs.map((f, i) => `
+        <details class="faq-item" ${i === 0 ? 'open' : ''}>
+            <summary>${escapeHTML(f.q)}</summary>
+            <div class="faq-a">${escapeHTML(f.a)}</div>
+        </details>`).join('');
+}
+
+function renderPrivacy() {
+    $('#privacyBody').innerHTML = MCS_DATA.privacy.map(sec =>
+        `<h4 style="margin:1rem 0 0.3rem; color:var(--mcs-navy);">${escapeHTML(sec.h)}</h4><p>${escapeHTML(sec.p)}</p>`
+    ).join('');
+}
+
+function renderFooter() {
+    const s = MCS_DATA.school;
+    $('#footerGrid').innerHTML = `
+        <div>
+            <h3>${escapeHTML(s.shortName)} ${escapeHTML(s.name.split(' ').slice(-1)[0].toUpperCase())}</h3>
+            <p>${escapeHTML(s.motto)} since ${s.founded}</p>
+        </div>
+        <div>
+            <h4>${t('footer_explore')}</h4>
+            <ul class="footer-links">
+                ${MCS_DATA.footerExplore.map(l => `<li><a href="${l.href}">${t(l.key)}</a></li>`).join('')}
+            </ul>
+        </div>
+        <div>
+            <h4>${t('footer_location')}</h4>
+            <p>${escapeHTML(s.location)}</p>
+            <img src="photo/location.jpg" alt="Map preview of Meki Catholic School campus"
+                 class="footer-map" loading="lazy"
+                 onerror="this.onerror=null;this.src='https://placehold.co/400x150/2C7A4D/white?text=Meki+Campus'">
+        </div>
+        <div>
+            <h4>${t('footer_contact')}</h4>
+            <p><i class="fas fa-phone-alt" aria-hidden="true"></i> ${escapeHTML(s.phone)}</p>
+            <p><i class="fas fa-envelope" aria-hidden="true"></i> ${escapeHTML(s.email)}</p>
+            <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${escapeHTML(s.address)}</p>
+        </div>`;
+    $('#footerBottom').innerHTML = `
+        &copy; ${new Date().getFullYear()} ${escapeHTML(s.name)} – International Standards, Ethiopian Heart. ·
+        <a href="#" class="privacy-open">${t('footer_privacy')}</a> ·
+        <a href="#" id="openInbox">${t('footer_inbox')}</a>`;
+    $('#openInbox').addEventListener('click', e => { e.preventDefault(); openInbox(); });
+}
+
+/* =========================================================
+   Language switching
+   ========================================================= */
+function applyStaticI18n() {
+    $$('[data-i18n]').forEach(el => {
+        const val = t(el.dataset.i18n);
+        if (val) el.textContent = val;
+    });
+}
+
+function renderAll() {
+    renderTicker();
+    renderNav();
+    renderHero();
+    renderCounters();
+    renderAccreditations();
+    renderAbout();
+    renderPrograms();
+    renderOutcomes();
+    renderFees();
+    renderSteps();
+    renderVisit();
+    renderServices();
+    renderKeyDates();
+    renderTestimonial();
+    renderFaq();
+    renderPrivacy();
+    renderFooter();
+    applyStaticI18n();
+    setupObservers();
+    injectSchema();
+}
+
+function applyLang(lang) {
+    if (!I18N[lang]) lang = 'en';
+    currentLang = lang;
+    store.set('lang', lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = 'ltr'; // am & om are LTR; add rtl if Arabic/Hebrew is added
+    renderAll();
+}
+
+/* =========================================================
+   Observers (reveal + counters)
+   ========================================================= */
+let revealIO, counterIO;
+function setupObservers() {
+    if (revealIO) revealIO.disconnect();
+    if (counterIO) counterIO.disconnect();
+
+    if (!('IntersectionObserver' in window)) {
+        $$('.reveal').forEach(r => r.classList.add('active'));
+        animateCounters();
+        return;
+    }
+    revealIO = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('active'); revealIO.unobserve(e.target); }
+        });
+    }, { threshold: 0.15 });
+    $$('.reveal').forEach(r => revealIO.observe(r));
+
+    counterIO = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) { animateCounters(); counterIO.disconnect(); }
+    }, { threshold: 0.4 });
+    const grid = $('#countersGrid');
+    if (grid) counterIO.observe(grid);
+}
+
+function animateCounters() {
+    $$('.counter-num').forEach(counter => {
+        const target = +counter.dataset.target || 0;
+        let count = 0;
+        const step = Math.max(1, target / 50);
+        const tick = () => {
+            count = Math.min(target, count + step);
+            counter.textContent = Math.ceil(count);
+            if (count < target) requestAnimationFrame(tick);
+            else counter.textContent = target;
+        };
+        tick();
+    });
+}
+
+/* =========================================================
+   Modal handling
+   ========================================================= */
+function openModal(id) {
+    const m = document.getElementById(id);
+    if (!m) return;
+    m.classList.add('open');
+    m._lastFocused = document.activeElement;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+        const first = m.querySelector('input, select, button');
+        if (first) first.focus();
+    }, 50);
+}
+
+function closeModal(id) {
+    const m = document.getElementById(id);
+    if (!m) return;
+    m.classList.remove('open');
+    document.body.style.overflow = '';
+    if (m._lastFocused && m._lastFocused.focus) m._lastFocused.focus();
+}
+
+function trapFocus(e, dialog) {
+    if (e.key !== 'Tab') return;
+    const focusables = dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
+/* =========================================================
+   Forms
+   ========================================================= */
+function handleAdmissionSubmit(e) {
+    e.preventDefault();
+    const name = $('#regName').value.trim();
+    const email = $('#regEmail').value.trim();
+    const phone = $('#regPhone').value.trim();
+    const grade = $('#regGrade').value;
+    const consent = $('#regConsent').checked;
+
+    if (!name || !email || !phone) { toast('Please fill name, email and phone', true); return; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { toast('Please enter a valid email', true); return; }
+    if (!consent) { toast('Please accept the consent checkbox', true); return; }
+
+    store.push('registrations', { name, email, phone, grade });
+    const total = store.get('registrations', []).length;
+    toast(`Thanks ${name}! Registration saved (${total} total).`);
+    e.target.reset();
+    closeModal('admissionModal');
+}
+
+function handleTourSubmit(e) {
+    e.preventDefault();
+    const date = $('#tourDate').value;
+    const time = $('#tourTime').value;
+    const name = $('#tourName').value.trim();
+    const phone = $('#tourPhone').value.trim();
+    const email = $('#tourEmail').value.trim();
+    const grade = $('#tourGrade').value;
+    const consent = $('#tourConsent').checked;
+
+    if (!date || !time || !name || !phone || !email) { toast('Please complete all tour fields', true); return; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { toast('Please enter a valid email', true); return; }
+    if (!consent) { toast('Please accept the consent checkbox', true); return; }
+
+    store.push('tours', { date, time, name, phone, email, grade });
+    const total = store.get('tours', []).length;
+    toast(`Tour requested for ${date} at ${time}. (${total} total saved)`);
+    e.target.reset();
+}
+
+/* =========================================================
+   Admissions inbox (local)
+   ========================================================= */
+function openInbox() {
+    const regs = store.get('registrations', []);
+    const tours = store.get('tours', []);
+    $('#inboxBody').innerHTML = `
+        <p style="font-size:0.85rem; margin-bottom:0.5rem;"><strong>Registrations:</strong> ${regs.length}</p>
+        <p style="font-size:0.85rem; margin-bottom:0.5rem;"><strong>Tour requests:</strong> ${tours.length}</p>
+        <p style="font-size:0.75rem; color:var(--mcs-gray);">Stored in this browser only. Export CSV and send to admissions.</p>`;
+    openModal('inboxModal');
+}
+
+function exportCSV(key, filename) {
+    const rows = store.get(key, []);
+    if (!rows.length) { toast('No data to export', true); return; }
+    const headers = Object.keys(rows[0]);
+    const csv = [headers.join(',')]
+        .concat(rows.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(',')))
+        .join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+    toast(`Exported ${rows.length} rows`);
+}
+
+/* =========================================================
+   Accessibility + theme
+   ========================================================= */
+function initThemeAndA11y() {
+    if (store.get('dark', false)) document.body.classList.add('dark');
+
+    let fontSize = store.get('fontSize', 100);
+    document.body.style.fontSize = fontSize + '%';
+    $('#increaseFont').addEventListener('click', () => { if (fontSize < 130) { fontSize += 10; applyFont(); } });
+    $('#decreaseFont').addEventListener('click', () => { if (fontSize > 80) { fontSize -= 10; applyFont(); } });
+    function applyFont() { document.body.style.fontSize = fontSize + '%'; store.set('fontSize', fontSize); }
+
+    const hcBtn = $('#highContrast');
+    if (store.get('highContrast', false)) { document.body.classList.add('high-contrast'); hcBtn.setAttribute('aria-pressed', 'true'); }
+    hcBtn.addEventListener('click', () => {
+        const on = document.body.classList.toggle('high-contrast');
+        hcBtn.setAttribute('aria-pressed', String(on));
+        store.set('highContrast', on);
+    });
+}
+
+/* =========================================================
+   Chat
+   ========================================================= */
+function initChat() {
+    const btn = $('#chatToggle');
+    const menu = $('#chatMenu');
+    btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(open));
+    });
+    $('#whatsappLink').addEventListener('click', e => {
+        e.preventDefault();
+        window.location.href = 'https://wa.me/' + MCS_DATA.school.whatsapp.replace(/[^0-9]/g, '');
+    });
+}
+
+/* =========================================================
+   Structured data (JSON-LD)
+   ========================================================= */
+function injectSchema() {
+    $$('[data-schema]').forEach(n => n.remove());
+
+    const school = {
+        '@context': 'https://schema.org',
+        '@type': 'School',
+        name: MCS_DATA.school.name,
+        url: 'https://mcsmeki.edu.et/',
+        telephone: MCS_DATA.school.phone,
+        email: MCS_DATA.school.email,
+        foundingDate: String(MCS_DATA.school.founded),
+        address: {
+            '@type': 'PostalAddress',
+            streetAddress: MCS_DATA.school.address,
+            addressLocality: 'Meki',
+            addressRegion: 'East Shewa, Oromia',
+            addressCountry: 'ET'
+        },
+        geo: { '@type': 'GeoCoordinates', latitude: MCS_DATA.school.coordinates.lat, longitude: MCS_DATA.school.coordinates.lng }
+    };
+    addSchema(school);
+
+    const faq = {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: MCS_DATA.faqs.map(f => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a }
+        }))
+    };
+    addSchema(faq);
+
+    MCS_DATA.keyDates.forEach(d => {
+        addSchema({
+            '@context': 'https://schema.org',
+            '@type': 'Event',
+            name: d.label,
+            startDate: d.date,
+            location: { '@type': 'Place', name: MCS_DATA.school.name, address: MCS_DATA.school.address }
+        });
+    });
+}
+
+function addSchema(obj) {
+    const s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.setAttribute('data-schema', 'true');
+    s.textContent = JSON.stringify(obj);
+    document.head.appendChild(s);
+}
+
+/* =========================================================
+   Boot
+   ========================================================= */
+function boot() {
+    initThemeAndA11y();
+    initChat();
+
+    // mobile nav
+    const menuToggle = $('#menuToggle');
+    const navLinks = $('#navLinks');
+    menuToggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.querySelector('i').className = open ? 'fas fa-times' : 'fas fa-bars';
+    });
+
+    // outside-click closes dropdowns
+    document.addEventListener('click', () => {
+        $$('.nav-item.open').forEach(n => {
+            n.classList.remove('open');
+            const btn = n.querySelector('.dropdown-toggle');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    // modal wiring
+    $('#openAdmissionBtn').addEventListener('click', () => openModal('admissionModal'));
+    $('#openAdmissionBtn2').addEventListener('click', () => openModal('admissionModal'));
+    $('#modalClose').addEventListener('click', () => closeModal('admissionModal'));
+    $('#admissionModal').addEventListener('click', e => { if (e.target === $('#admissionModal')) closeModal('admissionModal'); });
+    $('#modalDialog').addEventListener('keydown', e => trapFocus(e, $('#modalDialog')));
+    $('#admissionForm').addEventListener('submit', handleAdmissionSubmit);
+
+    $('#privacyClose').addEventListener('click', () => closeModal('privacyModal'));
+    $('#privacyModal').addEventListener('click', e => { if (e.target === $('#privacyModal')) closeModal('privacyModal'); });
+    $('#privacyDialog').addEventListener('keydown', e => trapFocus(e, $('#privacyDialog')));
+    document.addEventListener('click', e => {
+        if (e.target.classList && e.target.classList.contains('privacy-open')) {
+            e.preventDefault();
+            openModal('privacyModal');
+        }
+    });
+
+    $('#inboxClose').addEventListener('click', () => closeModal('inboxModal'));
+    $('#inboxModal').addEventListener('click', e => { if (e.target === $('#inboxModal')) closeModal('inboxModal'); });
+    $('#exportRegs').addEventListener('click', () => exportCSV('registrations', 'mcs-registrations.csv'));
+    $('#exportTours').addEventListener('click', () => exportCSV('tours', 'mcs-tours.csv'));
+    $('#clearLocal').addEventListener('click', () => {
+        if (confirm('Clear all saved registrations and tours on this device?')) {
+            store.set('registrations', []);
+            store.set('tours', []);
+            openInbox();
+            toast('Local data cleared');
+        }
+    });
+
+    // Escape closes any open modal
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            ['admissionModal','privacyModal','inboxModal'].forEach(id => {
+                const m = document.getElementById(id);
+                if (m && m.classList.contains('open')) closeModal(id);
+            });
+        }
+    });
+
+    // testimonial controls
+    $('#prevSlide').addEventListener('click', () => {
+        testimonialIdx = (testimonialIdx - 1 + MCS_DATA.testimonials.length) % MCS_DATA.testimonials.length;
+        renderTestimonial();
+    });
+    $('#nextSlide').addEventListener('click', () => {
+        testimonialIdx = (testimonialIdx + 1) % MCS_DATA.testimonials.length;
+        renderTestimonial();
+    });
+
+    // tour form + chips (delegated)
+    document.addEventListener('click', e => {
+        const chip = e.target.closest('.slot-chip');
+        if (chip) {
+            const slot = chip.dataset.slot;
+            $('#tourTime').value = slot;
+            $$('.slot-chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+        }
+    });
+    const tourForm = $('#tourForm');
+    if (tourForm) tourForm.addEventListener('submit', handleTourSubmit);
+
+    // boot render
+    applyLang(currentLang);
+}
+
+/* =========================================================
+   Testimonial index (declared before boot)
+   ========================================================= */
+let testimonialIdx = 0;
+
+document.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>

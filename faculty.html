@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Faculty Portal | Secure Staff Gateway</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-white);
+            color: var(--mcs-navy);
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .card, body.dark .tool-card, body.dark .faq-section, body.dark .activity-log {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 48px;
+            width: auto;
+            border-radius: 12px;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0A192F, #F5B042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--mcs-navy);
+        }
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--mcs-navy);
+        }
+        /* Login overlay */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+        .login-card {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+        .login-card input {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+        }
+        .login-btn {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .auth-badge {
+            background: var(--mcs-gold);
+            color: #0A192F;
+            padding: 4px 12px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+        /* Faculty Dashboard */
+        .teacher-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .tool-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border-left: 6px solid var(--mcs-gold);
+        }
+        .tool-card h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.5rem;
+        }
+        .action-link {
+            display: inline-block;
+            margin-top: 1rem;
+            font-weight: 800;
+            color: var(--mcs-emerald);
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .faq-section {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        .faq-item {
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 1rem 0;
+            cursor: pointer;
+        }
+        .faq-question {
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            margin-top: 0.8rem;
+        }
+        .activity-log {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .log-entry {
+            font-size: 0.8rem;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .logout-btn {
+            background: none;
+            border: 1px solid var(--mcs-gold);
+            padding: 6px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .hidden { display: none; }
+        .grade-input, .attendance-list {
+            margin-top: 1rem;
+        }
+        .submit-grade, .mark-attendance {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        select, input[type="number"] {
+            background: var(--mcs-light-bg);
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 40px;
+            padding: 8px 12px;
+            width: 100%;
+        }
+        .real-time-badge {
+            font-size: 0.7rem;
+            color: var(--mcs-gold);
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="photo/Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">FACULTY SECURE GATEWAY</span>
+    </div>
+    <div class="nav-links">
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+        <button id="logoutBtn" class="logout-btn hidden">Logout <i class="fas fa-sign-out-alt"></i></button>
+    </div>
+</nav>
+
+<div id="appContainer">
+    <!-- Login Section -->
+    <div id="loginSection" class="container login-container">
+        <div class="login-card">
+            <i class="fas fa-chalkboard-user" style="font-size: 3rem; color: var(--mcs-gold);"></i>
+            <h2>Staff Authentication</h2>
+            <p style="font-size: 0.8rem;">Enter your secure credentials</p>
+            <input type="text" id="staffId" placeholder="Staff ID (e.g., MCS2026)" autocomplete="off">
+            <input type="password" id="staffPin" placeholder="PIN (1234 for demo)">
+            <button class="login-btn" id="doLogin"><i class="fas fa-key"></i> Access Portal</button>
+            <p style="margin-top: 1rem; font-size: 0.7rem;">Demo: ID = `teacher` , PIN = `1234`</p>
+        </div>
+    </div>
+
+    <!-- Faculty Dashboard (hidden until login) -->
+    <div id="dashboardSection" class="hidden">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin: 1rem 0;">
+                <h2><i class="fas fa-chalkboard"></i> Welcome, <span id="teacherName">Faculty</span> <span class="real-time-badge"><i class="fas fa-circle" style="font-size: 0.5rem; color: #10b981;"></i> Secure Session Active</span></h2>
+                <div class="auth-badge"><i class="fas fa-id-card"></i> STAFF PORTAL</div>
+            </div>
+
+            <!-- Teacher Toolkit Grid -->
+            <div class="teacher-grid">
+                <div class="tool-card">
+                    <h3><i class="fas fa-calendar-check"></i> Attendance Ledger</h3>
+                    <p>Mark daily attendance for your assigned section.</p>
+                    <div class="attendance-list">
+                        <select id="attendanceGrade">
+                            <option value="Grade 9">Grade 9</option>
+                            <option value="Grade 10">Grade 10</option>
+                            <option value="Grade 11">Grade 11</option>
+                            <option value="Grade 12">Grade 12</option>
+                        </select>
+                        <div id="attendanceStudents"></div>
+                        <button class="mark-attendance" id="markAttendanceBtn">Submit Attendance</button>
+                    </div>
+                </div>
+                <div class="tool-card">
+                    <h3><i class="fas fa-edit"></i> Grade Input (E-Grade)</h3>
+                    <p>Upload quiz & exam scores per student.</p>
+                    <div class="grade-input">
+                        <select id="gradeSubject">
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="English">English</option>
+                        </select>
+                        <input type="text" id="studentName" placeholder="Student Name">
+                        <input type="number" id="studentScore" placeholder="Score (0-100)">
+                        <button class="submit-grade" id="submitGradeBtn">Record Grade</button>
+                    </div>
+                </div>
+                <div class="tool-card">
+                    <h3><i class="fas fa-upload"></i> Resource Upload</h3>
+                    <p>Post lecture notes / worksheets to Student Hub.</p>
+                    <input type="text" id="resourceTitle" placeholder="Resource Title">
+                    <textarea id="resourceDesc" rows="2" placeholder="Description / Link"></textarea>
+                    <button class="submit-grade" id="uploadResourceBtn">Publish to Hub</button>
+                    <div id="uploadStatus" style="margin-top: 8px; font-size:0.7rem;"></div>
+                </div>
+            </div>
+
+            <!-- FAQ Section (Faculty Support) -->
+            <div class="faq-section">
+                <h3><i class="fas fa-question-circle"></i> Faculty Support & Policies</h3>
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">How to submit final grades? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">All final grades must be entered via E-Grade system by the 15th of each month. The system auto-generates transcripts.</div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">What is the substitute teaching policy? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">In case of absence, notify the admin office 2 hours prior. Substitute assignments are coordinated by the VP.</div>
+                </div>
+                <div class="faq-item" onclick="this.classList.toggle('active')">
+                    <div class="faq-question">How to request teaching materials? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Use the "Resource Request" tab in the staff dashboard; approvals within 48 hours.</div>
+                </div>
+            </div>
+
+            <!-- Real-time Activity Log -->
+            <div class="activity-log">
+                <h4><i class="fas fa-history"></i> Recent Faculty Actions (Real-time)</h4>
+                <div id="activityLogList"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Meki Catholic School – Secure Faculty Portal | <i class="fas fa-lock"></i> Restricted Access</p>
+    </div>
+</footer>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+</div>
+
+<script>
+    // ---------- AUTHENTICATION (mock) ----------
+    let isLoggedIn = false;
+    let currentTeacher = null;
+
+    const loginSection = document.getElementById('loginSection');
+    const dashboardSection = document.getElementById('dashboardSection');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    // Sample student lists for attendance (demo)
+    const studentRoster = {
+        "Grade 9": ["Abebe Alemu", "Birtukan Tsegaye", "Chaltu Hassen", "Dawit Mekonnen"],
+        "Grade 10": ["Eden Getachew", "Fikadu Tesfaye", "Genet Assefa", "Henok Desta"],
+        "Grade 11": ["Ibrahim Jemal", "Kidist Lemma", "Lidetu Abate", "Meron Tekle"],
+        "Grade 12": ["Natnael Asfaw", "Oliyad Kebede", "Rediet Zerfu", "Selamawit Mulu"]
+    };
+
+    // Load attendance from localStorage (simulate faculty records)
+    let attendanceRecords = JSON.parse(localStorage.getItem('mcs_attendance')) || {};
+    let gradeRecords = JSON.parse(localStorage.getItem('mcs_grades')) || [];
+    let activityLog = JSON.parse(localStorage.getItem('mcs_activity')) || [];
+
+    function addActivityLog(action) {
+        const entry = { time: new Date().toLocaleTimeString(), action: action, teacher: currentTeacher?.name || "Faculty" };
+        activityLog.unshift(entry);
+        if (activityLog.length > 20) activityLog.pop();
+        localStorage.setItem('mcs_activity', JSON.stringify(activityLog));
+        renderActivityLog();
+    }
+
+    function renderActivityLog() {
+        const logDiv = document.getElementById('activityLogList');
+        if (!logDiv) return;
+        logDiv.innerHTML = activityLog.map(log => `<div class="log-entry">[${log.time}] ${log.action}</div>`).join('');
+        if (activityLog.length === 0) logDiv.innerHTML = '<div class="log-entry">No recent actions.</div>';
+    }
+
+    // Attendance UI builder
+    function buildAttendanceUI() {
+        const grade = document.getElementById('attendanceGrade').value;
+        const container = document.getElementById('attendanceStudents');
+        const students = studentRoster[grade] || [];
+        const todayKey = new Date().toISOString().slice(0,10);
+        const stored = attendanceRecords[grade]?.[todayKey] || {};
+        container.innerHTML = students.map(s => `
+            <div style="display: flex; align-items: center; gap: 10px; margin: 8px 0;">
+                <span style="flex:1;">${s}</span>
+                <label><input type="radio" name="att_${s}" value="Present" ${stored[s] === 'Present' ? 'checked' : ''}> Present</label>
+                <label><input type="radio" name="att_${s}" value="Absent" ${stored[s] === 'Absent' ? 'checked' : ''}> Absent</label>
+            </div>
+        `).join('');
+    }
+
+    function submitAttendance() {
+        const grade = document.getElementById('attendanceGrade').value;
+        const students = studentRoster[grade] || [];
+        const todayKey = new Date().toISOString().slice(0,10);
+        if (!attendanceRecords[grade]) attendanceRecords[grade] = {};
+        if (!attendanceRecords[grade][todayKey]) attendanceRecords[grade][todayKey] = {};
+        students.forEach(s => {
+            const selected = document.querySelector(`input[name="att_${s}"]:checked`);
+            if (selected) attendanceRecords[grade][todayKey][s] = selected.value;
+        });
+        localStorage.setItem('mcs_attendance', JSON.stringify(attendanceRecords));
+        addActivityLog(`📋 Marked attendance for ${grade} (${todayKey})`);
+        alert("Attendance saved successfully!");
+        buildAttendanceUI(); // refresh UI
+    }
+
+    function submitGrade() {
+        const subject = document.getElementById('gradeSubject').value;
+        const studentName = document.getElementById('studentName').value.trim();
+        const score = parseInt(document.getElementById('studentScore').value);
+        if (!studentName || isNaN(score) || score < 0 || score > 100) {
+            alert("Please enter valid student name and score (0-100)");
+            return;
+        }
+        const gradeEntry = { subject, studentName, score, date: new Date().toLocaleString(), teacher: currentTeacher?.name };
+        gradeRecords.push(gradeEntry);
+        localStorage.setItem('mcs_grades', JSON.stringify(gradeRecords));
+        addActivityLog(`📝 Recorded grade for ${studentName} (${subject}): ${score}`);
+        document.getElementById('studentName').value = '';
+        document.getElementById('studentScore').value = '';
+        alert("Grade recorded!");
+    }
+
+    function uploadResource() {
+        const title = document.getElementById('resourceTitle').value.trim();
+        const desc = document.getElementById('resourceDesc').value.trim();
+        if (!title) {
+            alert("Please enter a resource title");
+            return;
+        }
+        // Simulate publishing to hub
+        addActivityLog(`📤 Uploaded resource: "${title}"`);
+        document.getElementById('resourceTitle').value = '';
+        document.getElementById('resourceDesc').value = '';
+        document.getElementById('uploadStatus').innerHTML = `<span style="color: var(--mcs-emerald);">✅ Resource published to Student Hub!</span>`;
+        setTimeout(() => document.getElementById('uploadStatus').innerHTML = '', 3000);
+        alert("Resource published successfully!");
+    }
+
+    // Login logic
+    document.getElementById('doLogin').addEventListener('click', () => {
+        const id = document.getElementById('staffId').value.trim();
+        const pin = document.getElementById('staffPin').value.trim();
+        // Demo: accept any ID with PIN 1234 OR teacher/1234
+        if ((id === "teacher" && pin === "1234") || (id !== "" && pin === "1234")) {
+            isLoggedIn = true;
+            currentTeacher = { name: id, id: id };
+            localStorage.setItem('mcs_faculty_session', JSON.stringify({ loggedIn: true, teacher: currentTeacher }));
+            loginSection.classList.add('hidden');
+            dashboardSection.classList.remove('hidden');
+            logoutBtn.classList.remove('hidden');
+            document.getElementById('teacherName').innerText = id;
+            addActivityLog(`🔐 Faculty login successful`);
+            // load initial attendance view
+            buildAttendanceUI();
+            renderActivityLog();
+        } else {
+            alert("Invalid credentials. Use ID: teacher , PIN: 1234");
+        }
+    });
+
+    // Logout
+    logoutBtn.addEventListener('click', () => {
+        isLoggedIn = false;
+        currentTeacher = null;
+        localStorage.removeItem('mcs_faculty_session');
+        loginSection.classList.remove('hidden');
+        dashboardSection.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        addActivityLog(`🚪 Faculty logout`);
+        // clear forms
+        document.getElementById('staffId').value = '';
+        document.getElementById('staffPin').value = '';
+    });
+
+    // Event listeners for dashboard tools
+    document.getElementById('attendanceGrade')?.addEventListener('change', buildAttendanceUI);
+    document.getElementById('markAttendanceBtn')?.addEventListener('click', submitAttendance);
+    document.getElementById('submitGradeBtn')?.addEventListener('click', submitGrade);
+    document.getElementById('uploadResourceBtn')?.addEventListener('click', uploadResource);
+
+    // Check saved session
+    const savedSession = localStorage.getItem('mcs_faculty_session');
+    if (savedSession) {
+        try {
+            const session = JSON.parse(savedSession);
+            if (session.loggedIn) {
+                isLoggedIn = true;
+                currentTeacher = session.teacher;
+                loginSection.classList.add('hidden');
+                dashboardSection.classList.remove('hidden');
+                logoutBtn.classList.remove('hidden');
+                document.getElementById('teacherName').innerText = currentTeacher.name;
+                buildAttendanceUI();
+                renderActivityLog();
+            }
+        } catch(e) {}
+    }
+
+    // Dark mode, accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont')?.addEventListener('click', () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } });
+    document.getElementById('decreaseFont')?.addEventListener('click', () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } });
+    document.getElementById('highContrast')?.addEventListener('click', () => {
+        document.body.style.filter = document.body.style.filter === 'contrast(1.5)' ? 'none' : 'contrast(1.5)';
+    });
+</script>
+</body>
+</html>

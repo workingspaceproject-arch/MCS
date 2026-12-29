@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Virtual Campus | 360° Tour & Memories</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-white);
+            color: var(--mcs-navy);
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .card, body.dark .hotspot-card, body.dark .gallery-item {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 48px;
+            width: auto;
+            border-radius: 12px;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0A192F, #F5B042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--mcs-navy);
+            transition: 0.2s;
+        }
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--mcs-navy);
+        }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links { position: fixed; top: 75px; left: -100%; width: 80%; height: calc(100vh - 75px); background: var(--mcs-white); flex-direction: column; align-items: flex-start; padding: 2rem; transition: 0.3s; z-index: 999; gap: 1.5rem; }
+            .nav-links.open { left: 0; }
+            .menu-icon { display: block; }
+        }
+
+        /* hero */
+        .hero-virtual {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            padding: 3rem 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        /* interactive map section */
+        .map-container {
+            background: var(--mcs-light-bg);
+            border-radius: 32px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+        .campus-map {
+            background: url('https://placehold.co/1200x500/2C7A4D/white?text=Campus+Map+Preview') center/cover no-repeat;
+            border-radius: 24px;
+            min-height: 400px;
+            position: relative;
+            cursor: pointer;
+        }
+        .hotspot {
+            position: absolute;
+            background: var(--mcs-gold);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 0 2px white;
+            transition: 0.2s;
+            font-weight: bold;
+            color: #0A192F;
+        }
+        .hotspot:hover { transform: scale(1.1); background: white; }
+        .hotspot-tooltip {
+            position: absolute;
+            bottom: 40px;
+            left: -40px;
+            background: var(--mcs-white);
+            color: var(--mcs-navy);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            box-shadow: var(--shadow-sm);
+            display: none;
+        }
+        .hotspot:hover .hotspot-tooltip { display: block; }
+
+        /* gallery filters */
+        .filter-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        .filter-btn {
+            background: var(--mcs-light-bg);
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .filter-btn.active {
+            background: var(--mcs-gold);
+            color: #0A192F;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .gallery-item {
+            background: var(--mcs-white);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+        .gallery-item:hover { transform: translateY(-5px); }
+        .gallery-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .gallery-caption {
+            padding: 1rem;
+            font-weight: 600;
+        }
+
+        /* 360 view modal */
+        .modal-360 {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content-360 {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            width: 90%;
+            max-width: 800px;
+            padding: 1rem;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        iframe {
+            width: 100%;
+            height: 400px;
+            border-radius: 20px;
+        }
+
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.6s;
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">MEKI CATHOLIC SCHOOL</span>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="calendar.html">EVENTS</a>
+        <a href="admin login.html">ADMIN</a>
+        <a href="resultsx.html">RESULTS</a>
+        <a href="news.html">NEWS</a>
+        <a href="conduct.html">RULES</a>
+        <a href="Principal.html">PRINCIPAL</a>
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<section class="hero-virtual reveal">
+    <div class="container">
+        <h1 style="font-family: 'Playfair Display'; font-size: 2.8rem;"><i class="fas fa-vr-cardboard"></i> Virtual Campus Experience</h1>
+        <p>Explore our facilities • 360° views • Interactive map • Living memories</p>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Interactive Campus Map -->
+    <div class="map-container reveal">
+        <h2><i class="fas fa-map-marked-alt"></i> Interactive Campus Map</h2>
+        <p>Click on hotspots to discover key locations</p>
+        <div class="campus-map" id="campusMap" style="position: relative; background-image: url('https://placehold.co/1200x500/1E5631/white?text=MCS+Campus+Aerial'); background-size: cover; background-position: center;">
+            <div class="hotspot" style="top: 30%; left: 20%;" onclick="showLocationDetail('G+2 Academic Block', 'State-of-the-art classrooms, science labs, and admin offices.')">
+                <i class="fas fa-school"></i>
+                <div class="hotspot-tooltip">G+2 Block</div>
+            </div>
+            <div class="hotspot" style="top: 55%; left: 60%;" onclick="showLocationDetail('Chapel & Pastoral Center', 'Spiritual heart of MCS, daily mass and reflection.')">
+                <i class="fas fa-church"></i>
+                <div class="hotspot-tooltip">Chapel</div>
+            </div>
+            <div class="hotspot" style="top: 70%; left: 40%;" onclick="showLocationDetail('Sports Complex', 'Football pitch, basketball courts, athletics track.')">
+                <i class="fas fa-futbol"></i>
+                <div class="hotspot-tooltip">Sports Ground</div>
+            </div>
+            <div class="hotspot" style="top: 45%; left: 75%;" onclick="showLocationDetail('Digital Library', 'E-learning center, reading zones, group study pods.')">
+                <i class="fas fa-book-open"></i>
+                <div class="hotspot-tooltip">Library</div>
+            </div>
+        </div>
+        <p style="font-size:0.75rem; margin-top:10px;"><i class="fas fa-hand-pointer"></i> Hover over dots, click for info</p>
+    </div>
+
+    <!-- 360° Virtual Tour Button -->
+    <div style="text-align: center; margin: 2rem 0;" class="reveal">
+        <button id="open360Btn" class="filter-btn" style="background: var(--mcs-gold);"><i class="fas fa-street-view"></i> Launch 360° Panorama Tour</button>
+    </div>
+
+    <!-- Photo Gallery with real campus images -->
+    <div class="reveal">
+        <h2><i class="fas fa-camera-retro"></i> Campus Gallery & Memories</h2>
+        <div class="filter-nav" id="filterContainer">
+            <button class="filter-btn active" data-cat="all">All</button>
+            <button class="filter-btn" data-cat="acad">Academics</button>
+            <button class="filter-btn" data-cat="sports">Sports</button>
+            <button class="filter-btn" data-cat="ceremony">Ceremonies</button>
+            <button class="filter-btn" data-cat="life">Student Life</button>
+        </div>
+        <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+</div>
+
+<!-- 360 Modal -->
+<div id="modal360" class="modal-360">
+    <div class="modal-content-360">
+        <span class="close-modal" onclick="close360Modal()">&times;</span>
+        <h3>360° Campus View</h3>
+        <iframe src="https://www.youtube.com/embed/5yCPu56AwBs?autoplay=0" title="360 Virtual Tour" frameborder="0" allowfullscreen></iframe>
+        <p style="margin-top:10px;">Experience the G+2 Block, Library and Rift Valley backdrop.</p>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Meki Catholic School – Immersive Campus Experience | <i class="fas fa-map-pin"></i> Meki, Oromia, Ethiopia</p>
+    </div>
+</footer>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+</div>
+
+<script>
+    // ---------- GALLERY DATA (realistic images) ----------
+    const galleryItems = [
+        { cat: 'acad', am: 'ዋናው የትምህርት ህንፃ', en: 'G+2 Academic Block', img: 'G+2.jpg' },
+        { cat: 'acad', am: 'የሳይንስ ላብራቶሪ', en: 'Physics & Chemistry Lab', img: 'laboratory.jpg' },
+        { cat: 'acad', am: 'የቴክኖሎጂ ማዕከል', en: 'Computer & AI Hub', img: 'computer_lab.jpg' },
+        { cat: 'acad', am: 'ቤተ-መጽሐፍት', en: 'Digital Library', img: 'library.jpg' },
+        { cat: 'sports', am: 'የኤም.ሲ.ኤስ እግር ኳስ', en: 'Football Team Champions', img: 'football team.jpg' },
+        { cat: 'sports', am: 'ቮሊቦል ውድድር', en: 'Staff vs Students', img: 'volleyball.jpg' },
+        { cat: 'sports', am: 'ቅርጫት ኳስ መድረክ', en: 'Basketball Courts', img: 'basketball.jpg' },
+        { cat: 'ceremony', am: 'የጠዋት ሰልፍ', en: 'Flag Ceremony', img: 'unnamed.jpg' },
+        { cat: 'ceremony', am: 'የምረቃ ሥነ-ሥርዓት', en: 'Graduation 2026', img: 'sddefault.jpg' },
+        { cat: 'ceremony', am: 'መንፈሳዊ ሕይወት', en: 'Chapel Service', img: 'chapel.jpg' },
+        { cat: 'life', am: 'የጓደኝነት ጊዜ', en: 'Break Time Fun', img: 'images (3).jpeg' },
+        { cat: 'life', am: 'ስፖርት ቀን', en: 'Sports Day Celebration', img: 'sunset.jpg' }
+    ];
+
+    let currentCategory = 'all';
+
+    function renderGallery() {
+        const container = document.getElementById('galleryGrid');
+        let filtered = currentCategory === 'all' ? galleryItems : galleryItems.filter(i => i.cat === currentCategory);
+        if (filtered.length === 0) {
+            container.innerHTML = '<div style="grid-column:1/-1; text-align:center;">No images in this category.</div>';
+            return;
+        }
+        container.innerHTML = filtered.map(item => `
+            <div class="gallery-item" onclick="openLightbox('${item.img}', '${item.en} | ${item.am}')">
+                <img src="${item.img}" class="gallery-img" alt="${item.en}" onerror="this.src='https://placehold.co/400x300/2C7A4D/white?text=MCS+${item.en}'">
+                <div class="gallery-caption">
+                    <span style="color: var(--mcs-gold); font-weight:800;">${item.am}</span><br>
+                    <span style="font-size:0.8rem;">${item.en}</span>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    window.openLightbox = (imgSrc, title) => {
+        const modal = document.createElement('div');
+        modal.style.position = 'fixed';
+        modal.style.top = '0'; modal.style.left = '0';
+        modal.style.width = '100%'; modal.style.height = '100%';
+        modal.style.background = 'rgba(0,0,0,0.9)';
+        modal.style.zIndex = '3000';
+        modal.style.display = 'flex';
+        modal.style.alignItems = 'center';
+        modal.style.justifyContent = 'center';
+        modal.style.flexDirection = 'column';
+        modal.innerHTML = `
+            <div style="background: var(--mcs-white); border-radius: 28px; max-width: 80%; padding: 1rem;">
+                <span style="float:right; font-size:2rem; cursor:pointer;" onclick="this.parentElement.parentElement.remove()">&times;</span>
+                <img src="${imgSrc}" style="max-width:100%; max-height:70vh; border-radius:20px;" onerror="this.src='https://placehold.co/800x500/0A192F/F5B042?text=Image+not+found'">
+                <p style="margin-top:1rem; text-align:center;">${title}</p>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        modal.onclick = (e) => { if(e.target === modal) modal.remove(); };
+    };
+
+    // filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentCategory = btn.getAttribute('data-cat');
+            renderGallery();
+        });
+    });
+
+    // location info alert
+    function showLocationDetail(title, desc) {
+        alert(`📍 ${title}\n\n${desc}\n\nVisit during open house or schedule a virtual meeting.`);
+    }
+    window.showLocationDetail = showLocationDetail;
+
+    // 360 modal
+    const open360Btn = document.getElementById('open360Btn');
+    const modal360 = document.getElementById('modal360');
+    function close360Modal() { modal360.style.display = 'none'; }
+    open360Btn.addEventListener('click', () => { modal360.style.display = 'flex'; });
+    modal360.addEventListener('click', (e) => { if(e.target === modal360) close360Modal(); });
+    window.close360Modal = close360Modal;
+
+    // Dark mode
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    // Accessibility
+    let currentFont = 100;
+    document.getElementById('increaseFont')?.addEventListener('click', () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } });
+    document.getElementById('decreaseFont')?.addEventListener('click', () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } });
+    document.getElementById('highContrast')?.addEventListener('click', () => {
+        document.body.style.filter = document.body.style.filter === 'contrast(1.5)' ? 'none' : 'contrast(1.5)';
+    });
+
+    // mobile menu
+    document.getElementById('menuToggle')?.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.15 });
+    reveals.forEach(r => observer.observe(r));
+
+    renderGallery();
+</script>
+</body>
+</html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Global Registration | Join Our Community</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-red: #e05a5a;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9eef3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            transition: background 0.3s;
+        }
+        body.dark {
+            background: #0A192F;
+        }
+        body.dark .card, body.dark .modal-content {
+            background: #1E293B;
+            color: #F1F5F9;
+        }
+        .container {
+            max-width: 700px;
+            width: 100%;
+        }
+        .card {
+            background: var(--mcs-white);
+            border-radius: 48px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: background 0.3s;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .logo img {
+            height: 60px;
+            border-radius: 16px;
+        }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .sub {
+            text-align: center;
+            color: var(--mcs-gray);
+            margin-bottom: 1.5rem;
+        }
+        /* Progress Steps */
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+        .step {
+            background: var(--mcs-white);
+            border: 2px solid #e2e8f0;
+            border-radius: 60px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            position: relative;
+            z-index: 2;
+            background: var(--mcs-white);
+            transition: 0.3s;
+        }
+        .step.active {
+            border-color: var(--mcs-gold);
+            background: var(--mcs-gold);
+            color: #0A192F;
+        }
+        .step.completed {
+            border-color: var(--mcs-emerald);
+            background: var(--mcs-emerald);
+            color: white;
+        }
+        /* Form sections */
+        .form-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .form-section.active-section {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        label {
+            font-weight: 700;
+            font-size: 0.75rem;
+            display: block;
+            margin-bottom: 4px;
+            color: var(--mcs-gray);
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        input:focus {
+            border-color: var(--mcs-gold);
+            outline: none;
+        }
+        .password-strength {
+            margin-top: 6px;
+            font-size: 0.7rem;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .strength-bar {
+            flex: 1;
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+        .strength-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+        .check-message {
+            font-size: 0.7rem;
+            margin-top: 4px;
+        }
+        .error-text {
+            color: var(--mcs-red);
+            font-size: 0.7rem;
+            margin-top: 4px;
+        }
+        .flex-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--mcs-emerald);
+            color: white;
+        }
+        .btn-secondary {
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+        }
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-2px);
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+        @media (max-width: 550px) {
+            .card { padding: 1.5rem; }
+            .flex-buttons { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <div class="logo">
+            <img src="photo/Logo.jpg" alt="MCS Logo" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        </div>
+        <h2>Become Part of MCS</h2>
+        <div class="sub">Register for admission updates & account access</div>
+
+        <!-- Steps -->
+        <div class="steps">
+            <div class="step active" data-step="1">1</div>
+            <div class="step" data-step="2">2</div>
+            <div class="step" data-step="3">3</div>
+        </div>
+
+        <!-- Form Sections -->
+        <form id="registrationForm">
+            <!-- Step 1: Personal Information -->
+            <div class="form-section active-section" data-section="1">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="fullName" placeholder="e.g., Samuel Tesfaye" required>
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth *</label>
+                    <input type="date" id="dob" required>
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="gender">
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Non-binary</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Nationality *</label>
+                    <input type="text" id="nationality" placeholder="Ethiopian" required>
+                </div>
+            </div>
+
+            <!-- Step 2: Account & Contact -->
+            <div class="form-section" data-section="2">
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="email" placeholder="student@example.com" required>
+                    <div id="emailError" class="error-text"></div>
+                </div>
+                <div class="form-group">
+                    <label>Username *</label>
+                    <input type="text" id="username" placeholder="Choose a username" required>
+                    <div id="usernameError" class="error-text"></div>
+                    <div id="usernameCheck" class="check-message"></div>
+                </div>
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" id="password" required>
+                    <div class="password-strength">
+                        <span>Strength:</span>
+                        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                        <span id="strengthText">Weak</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password *</label>
+                    <input type="password" id="confirmPassword" required>
+                    <div id="passwordMatchError" class="error-text"></div>
+                </div>
+                <div class="form-group">
+                    <label>Parent/Guardian Phone *</label>
+                    <input type="tel" id="phone" placeholder="+251 9xxxxxxxx" required>
+                </div>
+            </div>
+
+            <!-- Step 3: Academic Interest & Preferences -->
+            <div class="form-section" data-section="3">
+                <div class="form-group">
+                    <label>Applying for Grade *</label>
+                    <select id="applyingGrade">
+                        <option>9</option>
+                        <option>10</option>
+                        <option>11</option>
+                        <option>12</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Stream (if Grade 11/12)</label>
+                    <select id="stream">
+                        <option value="">Not Applicable</option>
+                        <option>Natural Science</option>
+                        <option>Social Science</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Previous School</label>
+                    <input type="text" id="prevSchool" placeholder="Name of your last school">
+                </div>
+                <div class="form-group">
+                    <label>Why MCS? (optional)</label>
+                    <textarea id="motivation" rows="2" placeholder="Share your interest..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label><input type="checkbox" id="scholarshipInterest"> I am interested in scholarship opportunities</label>
+                </div>
+            </div>
+
+            <div class="flex-buttons">
+                <button type="button" id="prevBtn" class="btn btn-secondary" style="display:none;"><i class="fas fa-arrow-left"></i> Previous</button>
+                <button type="button" id="nextBtn" class="btn btn-primary">Next <i class="fas fa-arrow-right"></i></button>
+                <button type="submit" id="submitBtn" class="btn btn-primary" style="display:none;">Complete Registration</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+    <button id="darkModeToggle"><i class="fas fa-moon"></i></button>
+</div>
+
+<script>
+    // ---------- STORAGE FOR REGISTERED USERS ----------
+    const REGISTRATION_KEY = 'mcs_registered_users';
+    let registeredUsers = JSON.parse(localStorage.getItem(REGISTRATION_KEY)) || [];
+
+    // Helper: check if username exists
+    function isUsernameTaken(username) {
+        return registeredUsers.some(u => u.username === username);
+    }
+
+    // Password strength checker
+    function checkPasswordStrength(pw) {
+        let strength = 0;
+        if (pw.length >= 6) strength++;
+        if (pw.length >= 10) strength++;
+        if (/[A-Z]/.test(pw)) strength++;
+        if (/[0-9]/.test(pw)) strength++;
+        if (/[^A-Za-z0-9]/.test(pw)) strength++;
+        const percent = Math.min(100, strength * 20);
+        let text = "Weak";
+        if (strength >= 4) text = "Strong";
+        else if (strength >= 2) text = "Medium";
+        document.getElementById('strengthFill').style.width = percent + '%';
+        document.getElementById('strengthFill').style.backgroundColor = strength >= 4 ? '#10b981' : (strength >= 2 ? '#f59e0b' : '#e05a5a');
+        document.getElementById('strengthText').innerText = text;
+        return strength;
+    }
+
+    // Real-time username availability check
+    function checkUsernameAvailability() {
+        const username = document.getElementById('username').value.trim();
+        const errorDiv = document.getElementById('usernameError');
+        const checkDiv = document.getElementById('usernameCheck');
+        if (username.length < 3) {
+            errorDiv.innerText = "Username must be at least 3 characters";
+            checkDiv.innerHTML = "";
+            return false;
+        }
+        if (isUsernameTaken(username)) {
+            errorDiv.innerText = "Username already taken";
+            checkDiv.innerHTML = "";
+            return false;
+        }
+        errorDiv.innerText = "";
+        checkDiv.innerHTML = "<span style='color: #10b981;'>✓ Available</span>";
+        return true;
+    }
+
+    // Real-time email validation
+    function validateEmail() {
+        const email = document.getElementById('email').value.trim();
+        const errorDiv = document.getElementById('emailError');
+        if (!email.includes('@') || !email.includes('.')) {
+            errorDiv.innerText = "Enter a valid email address";
+            return false;
+        }
+        errorDiv.innerText = "";
+        return true;
+    }
+
+    // Step navigation
+    let currentStep = 1;
+    const totalSteps = 3;
+
+    function updateStepsUI() {
+        document.querySelectorAll('.step').forEach((stepEl, idx) => {
+            const stepNum = idx + 1;
+            stepEl.classList.remove('active', 'completed');
+            if (stepNum === currentStep) stepEl.classList.add('active');
+            else if (stepNum < currentStep) stepEl.classList.add('completed');
+        });
+        document.querySelectorAll('.form-section').forEach((section, idx) => {
+            if (idx + 1 === currentStep) section.classList.add('active-section');
+            else section.classList.remove('active-section');
+        });
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        prevBtn.style.display = currentStep === 1 ? 'none' : 'flex';
+        if (currentStep === totalSteps) {
+            nextBtn.style.display = 'none';
+            submitBtn.style.display = 'flex';
+        } else {
+            nextBtn.style.display = 'flex';
+            submitBtn.style.display = 'none';
+        }
+    }
+
+    function validateStep(step) {
+        if (step === 1) {
+            const name = document.getElementById('fullName').value.trim();
+            const dob = document.getElementById('dob').value;
+            const nationality = document.getElementById('nationality').value.trim();
+            if (!name) { alert("Full name required"); return false; }
+            if (!dob) { alert("Date of birth required"); return false; }
+            if (!nationality) { alert("Nationality required"); return false; }
+            return true;
+        }
+        if (step === 2) {
+            if (!validateEmail()) return false;
+            const username = document.getElementById('username').value.trim();
+            if (username.length < 3) { alert("Username must be at least 3 characters"); return false; }
+            if (isUsernameTaken(username)) { alert("Username already taken"); return false; }
+            const password = document.getElementById('password').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            if (password.length < 6) { alert("Password must be at least 6 characters"); return false; }
+            if (password !== confirm) { document.getElementById('passwordMatchError').innerText = "Passwords do not match"; return false; }
+            document.getElementById('passwordMatchError').innerText = "";
+            const phone = document.getElementById('phone').value.trim();
+            if (!phone) { alert("Phone number required"); return false; }
+            return true;
+        }
+        return true;
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+        if (validateStep(currentStep)) {
+            currentStep++;
+            updateStepsUI();
+        }
+    });
+    document.getElementById('prevBtn').addEventListener('click', () => {
+        if (currentStep > 1) {
+            currentStep--;
+            updateStepsUI();
+        }
+    });
+
+    // Real-time listeners
+    document.getElementById('username').addEventListener('input', checkUsernameAvailability);
+    document.getElementById('email').addEventListener('input', validateEmail);
+    document.getElementById('password').addEventListener('input', (e) => checkPasswordStrength(e.target.value));
+    document.getElementById('confirmPassword').addEventListener('input', () => {
+        const pw = document.getElementById('password').value;
+        const conf = document.getElementById('confirmPassword').value;
+        const errorDiv = document.getElementById('passwordMatchError');
+        if (pw !== conf) errorDiv.innerText = "Passwords do not match";
+        else errorDiv.innerText = "";
+    });
+
+    // Registration submission with redirect to home page
+    document.getElementById('registrationForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!validateStep(2) || !validateStep(3)) return;
+        const newUser = {
+            id: Date.now(),
+            fullName: document.getElementById('fullName').value.trim(),
+            dob: document.getElementById('dob').value,
+            gender: document.getElementById('gender').value,
+            nationality: document.getElementById('nationality').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value,
+            phone: document.getElementById('phone').value.trim(),
+            applyingGrade: document.getElementById('applyingGrade').value,
+            stream: document.getElementById('stream').value,
+            previousSchool: document.getElementById('prevSchool').value.trim(),
+            motivation: document.getElementById('motivation').value.trim(),
+            scholarshipInterest: document.getElementById('scholarshipInterest').checked,
+            registeredAt: new Date().toISOString()
+        };
+        registeredUsers.push(newUser);
+        localStorage.setItem(REGISTRATION_KEY, JSON.stringify(registeredUsers));
+        showToast("✅ Registration successful! Redirecting to home page...");
+        // Reset form and redirect after short delay
+        document.getElementById('registrationForm').reset();
+        currentStep = 1;
+        updateStepsUI();
+        document.getElementById('strengthFill').style.width = '0%';
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1500);
+    });
+
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    updateStepsUI();
+</script>
+</body>
+</html>

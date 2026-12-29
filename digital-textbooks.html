@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Digital Textbooks | Grades 1–12</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .book-card, body.dark .modal-content {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 48px;
+            width: auto;
+            border-radius: 12px;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0A192F, #F5B042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--mcs-navy);
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: var(--mcs-gold); }
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--mcs-navy);
+        }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 75px);
+                background: var(--mcs-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: 0.3s;
+                z-index: 999;
+                gap: 1.5rem;
+            }
+            .nav-links.open { left: 0; }
+            .menu-icon { display: block; }
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            padding: 2rem 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        .filter-bar {
+            background: var(--mcs-white);
+            border-radius: 60px;
+            padding: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .filter-group {
+            flex: 1;
+            min-width: 130px;
+        }
+        label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+        select, input {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+        }
+        .btn-primary {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .book-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        .book-cover {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .book-info {
+            padding: 1rem;
+        }
+        .book-title {
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+        .book-meta {
+            font-size: 0.7rem;
+            color: var(--mcs-gray);
+            margin-bottom: 6px;
+        }
+        .progress-section {
+            margin: 8px 0;
+            background: var(--mcs-light-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            height: 6px;
+        }
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--mcs-gold);
+            transition: width 0.3s;
+        }
+        .book-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            padding: 0.8rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        .book-actions i {
+            cursor: pointer;
+            opacity: 0.6;
+        }
+        .book-actions i:hover {
+            opacity: 1;
+            color: var(--mcs-gold);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            padding: 1.5rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .page-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        .page-preview img {
+            width: 100%;
+            border-radius: 12px;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+        }
+        .unit-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        .unit-list li {
+            padding: 6px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+        @media (max-width: 800px) {
+            .filter-bar { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">DIGITAL TEXTBOOKS</span>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="calendar.html">EVENTS</a>
+        <a href="resultsx.html">RESULTS</a>
+        <a href="news.html">NEWS</a>
+        <a href="library-dashboard.html">LIBRARY</a>
+        <a href="Principal.html">PRINCIPAL</a>
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h1><i class="fas fa-book"></i> Ethiopian Digital Textbooks</h1>
+        <p>Grades 1–12 • Student & Teacher Guides • Free Download</p>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Filters -->
+    <div class="filter-bar">
+        <div class="filter-group">
+            <label>Grade</label>
+            <select id="gradeFilter"><option value="all">All</option></select>
+        </div>
+        <div class="filter-group">
+            <label>Subject</label>
+            <select id="subjectFilter"><option value="all">All</option></select>
+        </div>
+        <div class="filter-group">
+            <label>Type</label>
+            <select id="typeFilter">
+                <option value="all">All</option>
+                <option value="Student Textbook">Student Textbook</option>
+                <option value="Teacher Guide">Teacher Guide</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>🔍 Search</label>
+            <input type="text" id="searchInput" placeholder="Title, subject...">
+        </div>
+        <button id="resetFiltersBtn" class="btn-primary">Reset</button>
+    </div>
+
+    <!-- Books Grid -->
+    <div id="booksGrid" class="books-grid"></div>
+</div>
+
+<!-- Book Detail Modal -->
+<div id="bookModal" class="modal">
+    <div class="modal-content">
+        <span id="closeModal" style="float: right; font-size: 1.8rem; cursor: pointer;">&times;</span>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Meki Catholic School – Digital Library | <i class="fas fa-download"></i> All resources free for educational use</p>
+    </div>
+</footer>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont">A+</button>
+    <button id="decreaseFont">A-</button>
+    <button id="highContrast">Contrast</button>
+</div>
+
+<script>
+    // ---------- DYNAMIC TEXTBOOK DATABASE (Grades 1–12, Ethiopian Curriculum) ----------
+    const subjects = {
+        1: ["Mathematics", "English", "Amharic", "Environmental Science"],
+        2: ["Mathematics", "English", "Amharic", "Environmental Science"],
+        3: ["Mathematics", "English", "Amharic", "Science", "Social Studies"],
+        4: ["Mathematics", "English", "Amharic", "Science", "Social Studies"],
+        5: ["Mathematics", "English", "Amharic", "Science", "Social Studies"],
+        6: ["Mathematics", "English", "Amharic", "Science", "Social Studies"],
+        7: ["Mathematics", "English", "Amharic", "General Science", "Social Studies", "Information Technology"],
+        8: ["Mathematics", "English", "Amharic", "General Science", "Social Studies", "Information Technology"],
+        9: ["Mathematics", "English", "Physics", "Chemistry", "Biology", "Geography", "History", "Economics", "Information Technology"],
+        10: ["Mathematics", "English", "Physics", "Chemistry", "Biology", "Geography", "History", "Economics", "Information Technology"],
+        11: ["Mathematics", "English", "Physics", "Chemistry", "Biology", "Geography", "History", "Economics", "Information Technology", "Civics"],
+        12: ["Mathematics", "English", "Physics", "Chemistry", "Biology", "Geography", "History", "Economics", "Information Technology", "Civics"]
+    };
+    const types = ["Student Textbook", "Teacher Guide"];
+
+    let textbooks = [];
+    let readingProgress = JSON.parse(localStorage.getItem('mcs_textbook_progress')) || {};
+    let readingList = JSON.parse(localStorage.getItem('mcs_reading_list')) || [];
+
+    // Helper: generate random preview images (simulated) - in real use, replace with actual page scans
+    function getPreviewImages() {
+        return [
+            "https://placehold.co/300x400/0A192F/F5B042?text=Page+1",
+            "https://placehold.co/300x400/0A192F/F5B042?text=Page+2",
+            "https://placehold.co/300x400/0A192F/F5B042?text=Page+3"
+        ];
+    }
+
+    // Generate units for each subject (realistic)
+    function getUnits(subject, grade) {
+        let units = [];
+        const count = subject.includes("Guide") ? 8 : 6;
+        for (let i = 1; i <= count; i++) {
+            units.push(`Unit ${i}: ${subject} Core Concepts ${i}`);
+        }
+        return units;
+    }
+
+    // Generate all textbooks
+    function generateTextbooks() {
+        for (let grade = 1; grade <= 12; grade++) {
+            const gradeSubjects = subjects[grade] || subjects[9];
+            for (let sub of gradeSubjects) {
+                for (let type of types) {
+                    const id = `${grade}-${sub}-${type}`.replace(/\s/g, '');
+                    textbooks.push({
+                        id: id,
+                        title: `${sub} ${type} - Grade ${grade}`,
+                        grade: grade,
+                        subject: sub,
+                        type: type,
+                        description: `This is the official Ethiopian ${sub} ${type} for Grade ${grade}. It covers all topics required by the national curriculum. Perfect for classroom teaching and self-study.`,
+                        units: getUnits(sub, grade),
+                        previewImages: getPreviewImages(),
+                        downloadUrl: `https://example.com/textbooks/${grade}/${encodeURIComponent(sub)}_${type.replace(/ /g, '_')}.pdf`, // Replace with real PDF URLs
+                        coverImage: `https://placehold.co/300x200/0A192F/F5B042?text=${grade}-${sub.replace(/ /g, '+')}`,
+                        progress: readingProgress[id] || 0,
+                        inList: readingList.includes(id)
+                    });
+                }
+            }
+        }
+        // Add a few extra teacher guides for older grades
+        return textbooks;
+    }
+
+    let currentFiltered = [];
+    let currentGrade = "all";
+    let currentSubject = "all";
+    let currentType = "all";
+    let searchTerm = "";
+
+    function applyFilters() {
+        currentGrade = document.getElementById('gradeFilter').value;
+        currentSubject = document.getElementById('subjectFilter').value;
+        currentType = document.getElementById('typeFilter').value;
+        searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        currentFiltered = textbooks.filter(book => {
+            const matchGrade = currentGrade === "all" || book.grade == currentGrade;
+            const matchSubject = currentSubject === "all" || book.subject === currentSubject;
+            const matchType = currentType === "all" || book.type === currentType;
+            const matchSearch = searchTerm === "" || book.title.toLowerCase().includes(searchTerm) || book.subject.toLowerCase().includes(searchTerm);
+            return matchGrade && matchSubject && matchType && matchSearch;
+        });
+        renderBooks();
+    }
+
+    function renderBooks() {
+        const container = document.getElementById('booksGrid');
+        if (currentFiltered.length === 0) {
+            container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:3rem;">No textbooks found. Try different filters.</div>';
+            return;
+        }
+        container.innerHTML = currentFiltered.map(book => `
+            <div class="book-card">
+                <img src="${book.coverImage}" class="book-cover" alt="Cover" onerror="this.src='https://placehold.co/300x200/0A192F/F5B042?text=Cover'">
+                <div class="book-info">
+                    <div class="book-title">${escapeHtml(book.title)}</div>
+                    <div class="book-meta">${book.subject} • ${book.type}</div>
+                    <div class="progress-section"><div class="progress-fill" style="width: ${book.progress}%;"></div></div>
+                </div>
+                <div class="book-actions">
+                    <i class="fas ${book.inList ? 'fa-bookmark' : 'fa-bookmark-o'}" onclick="toggleReadingList('${book.id}')" title="${book.inList ? 'Remove from list' : 'Add to reading list'}"></i>
+                    <i class="fas fa-download" onclick="downloadBook('${book.id}')" title="Download PDF"></i>
+                    <i class="fas fa-info-circle" onclick="showDetails('${book.id}')" title="Details & preview"></i>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function toggleReadingList(bookId) {
+        const book = textbooks.find(b => b.id === bookId);
+        if (!book) return;
+        if (readingList.includes(bookId)) {
+            readingList = readingList.filter(id => id !== bookId);
+            book.inList = false;
+        } else {
+            readingList.push(bookId);
+            book.inList = true;
+        }
+        localStorage.setItem('mcs_reading_list', JSON.stringify(readingList));
+        renderBooks();
+        showToast(book.inList ? "Added to reading list" : "Removed from reading list");
+    }
+
+    function downloadBook(bookId) {
+        const book = textbooks.find(b => b.id === bookId);
+        if (book && book.downloadUrl) {
+            const a = document.createElement('a');
+            a.href = book.downloadUrl;
+            a.download = `${book.title}.pdf`;
+            a.target = "_blank";
+            a.click();
+            showToast(`Downloading ${book.title}...`);
+        } else {
+            alert("PDF not available yet. Please check later.");
+        }
+    }
+
+    function updateProgress(bookId, percent) {
+        const book = textbooks.find(b => b.id === bookId);
+        if (book) {
+            book.progress = Math.min(100, Math.max(0, percent));
+            readingProgress[bookId] = book.progress;
+            localStorage.setItem('mcs_textbook_progress', JSON.stringify(readingProgress));
+            renderBooks();
+        }
+    }
+
+    function showDetails(bookId) {
+        const book = textbooks.find(b => b.id === bookId);
+        if (!book) return;
+        const modalBody = document.getElementById('modalBody');
+        modalBody.innerHTML = `
+            <h2>${escapeHtml(book.title)}</h2>
+            <p><strong>Grade:</strong> ${book.grade} | <strong>Subject:</strong> ${book.subject} | <strong>Type:</strong> ${book.type}</p>
+            <p><strong>Description:</strong> ${escapeHtml(book.description)}</p>
+            <div style="margin: 1rem 0;">
+                <label>Your Progress: <input type="range" id="progressSlider" min="0" max="100" value="${book.progress}" style="width:200px;"></label>
+                <span id="progressPercent">${book.progress}%</span>
+                <button id="saveProgressBtn" class="btn-primary" style="margin-left:1rem;">Save</button>
+            </div>
+            <h3>📖 Table of Contents</h3>
+            <ul class="unit-list">
+                ${book.units.map(u => `<li>${escapeHtml(u)}</li>`).join('')}
+            </ul>
+            <h3>📸 Page Previews</h3>
+            <div class="page-preview">
+                ${book.previewImages.map(img => `<img src="${img}" alt="Page preview" onerror="this.src='https://placehold.co/100x130/0A192F/F5B042?text=Page'">`).join('')}
+            </div>
+            <div style="display: flex; gap: 12px; margin-top: 1rem;">
+                <button id="modalDownloadBtn" class="btn-primary">Download PDF</button>
+                <button id="modalCloseBtn" class="btn-primary">Close</button>
+            </div>
+        `;
+        document.getElementById('bookModal').style.display = 'flex';
+        // Progress slider
+        const slider = document.getElementById('progressSlider');
+        const percentSpan = document.getElementById('progressPercent');
+        slider.addEventListener('input', () => {
+            percentSpan.innerText = slider.value + '%';
+        });
+        document.getElementById('saveProgressBtn').addEventListener('click', () => {
+            updateProgress(book.id, parseInt(slider.value));
+            showToast("Progress saved");
+        });
+        document.getElementById('modalDownloadBtn').addEventListener('click', () => downloadBook(book.id));
+        document.getElementById('modalCloseBtn').addEventListener('click', () => {
+            document.getElementById('bookModal').style.display = 'none';
+        });
+    }
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;'); }
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    // Populate filters
+    function populateFilters() {
+        const gradeSelect = document.getElementById('gradeFilter');
+        for (let i = 1; i <= 12; i++) {
+            let opt = document.createElement('option');
+            opt.value = i;
+            opt.textContent = `Grade ${i}`;
+            gradeSelect.appendChild(opt);
+        }
+        const subjectSet = new Set();
+        textbooks.forEach(b => subjectSet.add(b.subject));
+        const subjectSelect = document.getElementById('subjectFilter');
+        Array.from(subjectSet).sort().forEach(sub => {
+            let opt = document.createElement('option');
+            opt.value = sub;
+            opt.textContent = sub;
+            subjectSelect.appendChild(opt);
+        });
+    }
+
+    // Reset filters
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        document.getElementById('gradeFilter').value = 'all';
+        document.getElementById('subjectFilter').value = 'all';
+        document.getElementById('typeFilter').value = 'all';
+        document.getElementById('searchInput').value = '';
+        applyFilters();
+    });
+    document.getElementById('gradeFilter').addEventListener('change', applyFilters);
+    document.getElementById('subjectFilter').addEventListener('change', applyFilters);
+    document.getElementById('typeFilter').addEventListener('change', applyFilters);
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+    document.getElementById('closeModal').addEventListener('click', () => {
+        document.getElementById('bookModal').style.display = 'none';
+    });
+    window.onclick = (e) => { if (e.target === document.getElementById('bookModal')) document.getElementById('bookModal').style.display = 'none'; };
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Generate and render
+    generateTextbooks();
+    populateFilters();
+    applyFilters();
+</script>
+</body>
+</html>

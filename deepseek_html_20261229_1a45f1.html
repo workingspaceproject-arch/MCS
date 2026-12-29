@@ -1,0 +1,699 @@
+<script src="app.js"></script>
+<script>
+/* ============================================================
+   MCS STUDENT PORTAL — results.html (v2 — robust)
+   Depends on: app.js (MCS namespace). Falls back gracefully
+   if app.js is outdated or data is missing.
+   Data: mcs:students/mcs:grades (fallback mcs_master_students/mcs_master_grades)
+   Demo creds ALWAYS work as fallback — even when real data exists.
+   ============================================================ */
+(function () {
+    'use strict';
+
+    /* ---------- GUARD ---------- */
+    if (typeof MCS === 'undefined') {
+        document.body.innerHTML =
+            '<div style="padding:3rem; text-align:center; font-family:sans-serif;">' +
+            '<h2>Configuration error</h2>' +
+            '<p>This page requires <code>app.js</code> in the same folder.</p></div>';
+        return;
+    }
+
+    /* ---------- CONSTANTS ---------- */
+    const STORAGE = {
+        studentsNew: 'mcs:students',
+        studentsOld: 'mcs_master_students',
+        gradesNew: 'mcs:grades',
+        gradesOld: 'mcs_master_grades',
+        session: 'mcs:student:session'
+    };
+    const SESSION_TTL_MS = 30 * 60 * 1000;
+
+    /* ---------- DEMO FALLBACK ---------- */
+    const DEMO_STUDENTS = [
+        { id: 'MCS-G9-0001', name: 'Abebe Kebede', grade: '9', stream: null, parentPhone: '+251911223344', cumulativeGPA: 3.4, averagePercentage: 85.5 },
+        { id: 'MCS-11N-0001', name: 'Sara Mohammed', grade: '11', stream: 'Natural', parentPhone: '+251922334455', cumulativeGPA: 3.9, averagePercentage: 92.0 }
+    ];
+    const DEMO_GRADES = {
+        'MCS-G9-0001-Mathematics':      { score: 88, letter: 'A',  gpa: 3.7, remark: 'Excellent' },
+        'MCS-G9-0001-English':          { score: 82, letter: 'B+', gpa: 3.3, remark: 'Good' },
+        'MCS-G9-0001-General Science':  { score: 85, letter: 'A',  gpa: 3.7, remark: 'Excellent' },
+        'MCS-G9-0001-History':          { score: 79, letter: 'B',  gpa: 3.0, remark: 'Satisfactory' },
+        'MCS-G9-0001-Geography':        { score: 81, letter: 'B+', gpa: 3.3, remark: 'Good' },
+        'MCS-G9-0001-Civics':           { score: 90, letter: 'A',  gpa: 4.0, remark: 'Outstanding' },
+        'MCS-11N-0001-Mathematics':     { score: 95, letter: 'A+', gpa: 4.0, remark: 'Outstanding' },
+        'MCS-11N-0001-Physics':         { score: 90, letter: 'A+', gpa: 4.0, remark: 'Excellent' },
+        'MCS-11N-0001-Chemistry':       { score: 88, letter: 'A',  gpa: 3.7, remark: 'Excellent' },
+        'MCS-11N-0001-English':         { score: 92, letter: 'A',  gpa: 4.0, remark: 'Outstanding' }
+    };
+
+    /* ---------- STATE ---------- */
+    let students = [];
+    let grades = {};
+    let currentStudent = null;
+    let isDemo = false;
+
+    const $ = MCS.$;
+    const $$ = MCS.$$;
+    const esc = MCS.escapeHTML;
+    const toast = MCS.toast || function (m, err) { console.log('[toast]', m, err || ''); };
+
+    /* ============================================================
+       DATA LOADING (robust)
+       ============================================================ */
+    function readJSON(key) {
+        try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : null;
+        } catch { return null; }
+    }
+
+    function loadMasterData() {
+        const studentsArr = readJSON(STORAGE.studentsNew) || readJSON(STORAGE.studentsOld);
+        const gradesObj = readJSON(STORAGE.gradesNew) || readJSON(STORAGE.gradesOld);
+
+        // Validate student records — filter out broken entries
+        const validStudents = Array.isArray(studentsArr)
+            ? studentsArr.filter(s => s && s.id && s.name)
+            : [];
+
+        const hasRealStudents = validStudents.length > 0;
+        const hasRealGrades = gradesObj && typeof gradesObj === 'object';
+
+        if (hasRealStudents) {
+            students = validStudents;
+            grades = hasRealGrades ? gradesObj : {};
+            isDemo = false;
+        } else {
+            students = DEMO_STUDENTS.slice();
+            grades = Object.assign({}, DEMO_GRADES);
+            isDemo = true;
+        }
+
+        console.log('[results.html] Data loaded:',
+            students.length, 'student(s) |',
+            isDemo ? 'DEMO MODE' : 'REAL DATA');
+    }
+
+    /* ============================================================
+       STUDENT LOOKUP (with demo fallback)
+       ============================================================ */
+    function findStudentById(id) {
+        const normalized = String(id || '').trim().toUpperCase();
+        if (!normalized) return { student: null, isDemoFallback: false };
+
+        // Try real data first
+        const real = students.find(s => String(s.id).toUpperCase() === normalized);
+        if (real) return { student: real, isDemoFallback: false };
+
+        // Demo fallback — always available
+        const demo = DEMO_STUDENTS.find(s => String(s.id).toUpperCase() === normalized);
+        if (demo) {
+            // Ensure demo grades are merged in so transcript renders
+            Object.keys(DEMO_GRADES).forEach(k => {
+                if (!grades[k]) grades[k] = DEMO_GRADES[k];
+            });
+            return { student: demo, isDemoFallback: true };
+        }
+
+        return { student: null, isDemoFallback: false };
+    }
+
+    /* ============================================================
+       SESSION
+       ============================================================ */
+    function getSession() {
+        try {
+            const raw = localStorage.getItem(STORAGE.session);
+            if (!raw) return null;
+            const s = JSON.parse(raw);
+            if (!s.studentId || !s.expiresAt || s.expiresAt < Date.now()) {
+                localStorage.removeItem(STORAGE.session);
+                return null;
+            }
+            return s;
+        } catch { return null; }
+    }
+
+    function saveSession(student) {
+        try {
+            localStorage.setItem(STORAGE.session, JSON.stringify({
+                studentId: student.id,
+                expiresAt: Date.now() + SESSION_TTL_MS
+            }));
+        } catch (e) { console.warn('Session save failed:', e); }
+    }
+
+    function extendSession() {
+        const s = getSession();
+        if (!s) return;
+        s.expiresAt = Date.now() + SESSION_TTL_MS;
+        try { localStorage.setItem(STORAGE.session, JSON.stringify(s)); } catch {}
+    }
+
+    function clearSession() {
+        try { localStorage.removeItem(STORAGE.session); } catch {}
+    }
+
+    /* ============================================================
+       LOGIN
+       ============================================================ */
+    function getSecurityKeyFromPhone(phone) {
+        return String(phone || '').replace(/\D/g, '').slice(-4);
+    }
+
+    function showLoginError(msg) {
+        const err = $('#loginError');
+        err.textContent = msg;
+        err.classList.add('show');
+        err.style.animation = 'none';
+        void err.offsetWidth;
+        err.style.animation = '';
+    }
+
+    function clearLoginError() {
+        $('#loginError').classList.remove('show');
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        clearLoginError();
+
+        const id = $('#studentId').value.trim();
+        const key = $('#securityKey').value.trim();
+
+        if (!id || !key) {
+            showLoginError('Please enter both your Student ID and Security Key.');
+            return;
+        }
+        if (!/^\d{4}$/.test(key)) {
+            showLoginError('The security key must be exactly 4 digits.');
+            return;
+        }
+
+        const { student, isDemoFallback } = findStudentById(id);
+        if (!student) {
+            // Helpful error: list available IDs
+            const realIds = students.slice(0, 3).map(s => s.id);
+            const demoIds = DEMO_STUDENTS.slice(0, 2).map(s => s.id);
+            const parts = [];
+            if (realIds.length) parts.push('Real: ' + realIds.join(', '));
+            if (demoIds.length) parts.push('Demo: ' + demoIds.join(', '));
+            showLoginError(`No student found with ID "${id}". ${parts.join(' · ')}`);
+            return;
+        }
+
+        // Check parentPhone exists
+        if (!student.parentPhone) {
+            showLoginError(`Student ${student.name} has no parent phone on file. Contact the registrar to add one, or try a demo account.`);
+            return;
+        }
+
+        const expected = getSecurityKeyFromPhone(student.parentPhone);
+        if (key !== expected) {
+            showLoginError('Invalid security key. Hint: last 4 digits of the parent phone on file.');
+            return;
+        }
+
+        // Success
+        currentStudent = student;
+        saveSession(student);
+        showDashboard(isDemoFallback);
+        toast(`Welcome back, ${student.name.split(' ')[0]}`);
+    }
+
+    function handleLogout() {
+        clearSession();
+        currentStudent = null;
+        showLogin();
+        toast('Signed out');
+    }
+
+    /* ============================================================
+       VIEW SWITCHING
+       ============================================================ */
+    function showLogin() {
+        $('#loginView').hidden = false;
+        $('#dashboardView').hidden = true;
+        renderDemoHint();
+        setTimeout(() => $('#studentId')?.focus(), 50);
+    }
+
+    function showDashboard(isDemoFallback) {
+        $('#loginView').hidden = true;
+        $('#dashboardView').hidden = false;
+        // Show demo badge if we're on demo data (either pure demo mode or demo fallback)
+        const studentIsDemo = isDemo || isDemoFallback ||
+            DEMO_STUDENTS.some(d => d.id === currentStudent.id);
+        $('#demoBadge').hidden = !studentIsDemo;
+        renderDashboard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ============================================================
+       DEMO HINT — smart content based on storage state
+       ============================================================ */
+    function renderDemoHint() {
+        const hint = $('#demoHint');
+        hint.hidden = false;
+
+        const realStudents = students.filter(s => !DEMO_STUDENTS.some(d => d.id === s.id));
+
+        if (realStudents.length === 0) {
+            // Pure demo mode
+            hint.innerHTML = `
+                <i class="fas fa-flask" aria-hidden="true"></i>
+                Demo mode — try <code>MCS-G9-0001</code> / <code>3344</code>
+                <button type="button" id="fillDemoBtn"
+                        style="margin-left:8px;background:var(--mcs-gold);color:#0A192F;border:none;padding:3px 10px;border-radius:20px;font-family:inherit;font-weight:800;font-size:0.7rem;cursor:pointer;">
+                    Fill
+                </button>
+            `;
+            const btn = document.getElementById('fillDemoBtn');
+            if (btn) {
+                btn.addEventListener('click', () => {
+                    $('#studentId').value = 'MCS-G9-0001';
+                    $('#securityKey').value = '3344';
+                    $('#studentId').focus();
+                });
+            }
+        } else {
+            // Real data present — show available IDs + reset link + demo fallback note
+            const idsPreview = realStudents.slice(0, 3).map(s => `<code>${esc(s.id)}</code>`).join(' ');
+            hint.innerHTML = `
+                <i class="fas fa-database" aria-hidden="true"></i>
+                <strong>${realStudents.length} real student${realStudents.length === 1 ? '' : 's'}</strong> in storage. Try:
+                ${idsPreview}${realStudents.length > 3 ? ' …' : ''}
+                <br>
+                <span style="font-size:0.7rem; opacity:0.85;">
+                    Demo accounts still work:
+                    <code>MCS-G9-0001</code> / <code>3344</code>
+                    or <code>MCS-11N-0001</code> / <code>4455</code>
+                </span>
+                <br>
+                <a href="#" id="debugCredsLink"
+                   style="color:var(--mcs-emerald); font-weight:700; text-decoration:underline; margin-top:6px; display:inline-block; font-size:0.72rem;">
+                    Show all credentials in console
+                </a>
+                &nbsp;·&nbsp;
+                <a href="#" id="resetStorageLink"
+                   style="color:var(--mcs-gold); font-weight:700; text-decoration:underline; margin-top:6px; display:inline-block; font-size:0.72rem;">
+                    Reset to demo data
+                </a>
+            `;
+
+            const debugLink = document.getElementById('debugCredsLink');
+            if (debugLink) {
+                debugLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    console.log('%c=== STUDENT CREDENTIALS (DEBUG) ===', 'color:#F5B042; font-weight:bold; font-size:14px;');
+                    console.log('%cReal students:', 'color:#2C7A4D; font-weight:bold;');
+                    students.forEach(s => {
+                        console.log(`  ID: ${s.id}  →  Key: ${getSecurityKeyFromPhone(s.parentPhone)}  (parentPhone: ${s.parentPhone || 'MISSING'})`);
+                    });
+                    console.log('%cDemo fallback students (always work):', 'color:#3b82f6; font-weight:bold;');
+                    DEMO_STUDENTS.forEach(s => {
+                        console.log(`  ID: ${s.id}  →  Key: ${getSecurityKeyFromPhone(s.parentPhone)}`);
+                    });
+                    toast('Credentials printed to console — press F12 to view');
+                });
+            }
+
+            const resetLink = document.getElementById('resetStorageLink');
+            if (resetLink) {
+                resetLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (!confirm('Clear all stored student data and switch to demo mode?')) return;
+                    localStorage.removeItem('mcs:students');
+                    localStorage.removeItem('mcs:grades');
+                    localStorage.removeItem('mcs_master_students');
+                    localStorage.removeItem('mcs_master_grades');
+                    localStorage.removeItem('mcs:student:session');
+                    location.reload();
+                });
+            }
+        }
+    }
+
+    /* ============================================================
+       DASHBOARD RENDERING
+       ============================================================ */
+    function getSubjectsForStudent(student) {
+        const prefix = student.id + '-';
+        const list = [];
+        for (const [key, g] of Object.entries(grades)) {
+            if (key.startsWith(prefix)) {
+                list.push({
+                    subject: key.slice(prefix.length),
+                    score: Number(g.score) || 0,
+                    letter: g.letter || '—',
+                    gpa: Number(g.gpa) || 0,
+                    remark: g.remark || '—'
+                });
+            }
+        }
+        list.sort((a, b) => a.subject.localeCompare(b.subject));
+        return list;
+    }
+
+    function getClassRank(student) {
+        // Use real students + demo students for peer comparison
+        const allStudents = [...students];
+        DEMO_STUDENTS.forEach(d => {
+            if (!allStudents.some(s => s.id === d.id)) allStudents.push(d);
+        });
+        const peers = allStudents.filter(s =>
+            s.grade === student.grade && (s.stream || null) === (student.stream || null)
+        );
+        const sorted = [...peers].sort((a, b) => (b.cumulativeGPA || 0) - (a.cumulativeGPA || 0));
+        const rank = sorted.findIndex(s => s.id === student.id) + 1;
+        return { rank: rank || 1, total: peers.length };
+    }
+
+    function gradeClass(letter) {
+        const l = String(letter || '').toUpperCase();
+        if (l.startsWith('A')) return 'a';
+        if (l.startsWith('B')) return 'b';
+        if (l.startsWith('C')) return 'c';
+        return 'd';
+    }
+
+    function average(arr) {
+        if (!arr || !arr.length) return 0;
+        return arr.reduce((s, x) => s + (Number(x) || 0), 0) / arr.length;
+    }
+
+    function renderDashboard() {
+        const s = currentStudent;
+        const subjects = getSubjectsForStudent(s);
+
+        $('#studentName').textContent = s.name;
+        $('#metaId').textContent = s.id;
+        $('#metaGrade').textContent = `Grade ${s.grade}${s.stream ? ' · ' + s.stream : ''}`;
+        $('#avatarInitials').textContent = s.name.split(/\s+/).map(n => n[0]).slice(0, 2).join('').toUpperCase();
+
+        const gpa = Number(s.cumulativeGPA) || average(subjects.map(x => x.gpa));
+        const avg = Number(s.averagePercentage) || average(subjects.map(x => x.score));
+        const rank = getClassRank(s);
+        const subjectCount = subjects.length;
+
+        const gpaBar = Math.min(100, (gpa / 4) * 100);
+        const avgBar = Math.min(100, avg);
+
+        $('#statGrid').innerHTML = `
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-award" aria-hidden="true"></i></div>
+                <div class="stat-value">${gpa.toFixed(2)}</div>
+                <div class="stat-label">Cumulative GPA</div>
+                <div class="stat-bar"><div class="stat-bar-fill" style="width:${gpaBar}%"></div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-trophy" aria-hidden="true"></i></div>
+                <div class="stat-value">${rank.rank}<span style="font-size:0.9rem; font-weight:600; color:var(--mcs-gray);"> / ${rank.total}</span></div>
+                <div class="stat-label">Class Rank</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-percentage" aria-hidden="true"></i></div>
+                <div class="stat-value">${avg.toFixed(1)}<span style="font-size:0.9rem; font-weight:600; color:var(--mcs-gray);">%</span></div>
+                <div class="stat-label">Average Score</div>
+                <div class="stat-bar"><div class="stat-bar-fill" style="width:${avgBar}%"></div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-book" aria-hidden="true"></i></div>
+                <div class="stat-value">${subjectCount}</div>
+                <div class="stat-label">Subjects Enrolled</div>
+            </div>
+        `;
+
+        const tbody = $('#transcriptBody');
+        const tfoot = $('#transcriptFoot');
+        const wrap = $('#transcriptWrap');
+        const empty = $('#transcriptEmpty');
+
+        if (!subjects.length) {
+            wrap.hidden = true;
+            empty.hidden = false;
+            tfoot.innerHTML = '';
+        } else {
+            wrap.hidden = false;
+            empty.hidden = true;
+            tbody.innerHTML = subjects.map(sub => `
+                <tr>
+                    <td class="subject-name">${esc(sub.subject)}</td>
+                    <td class="score-cell">${sub.score}%</td>
+                    <td><span class="grade-pill grade-${gradeClass(sub.letter)}">${esc(sub.letter)}</span></td>
+                    <td class="gpa-cell">${sub.gpa.toFixed(2)}</td>
+                    <td class="remark-cell">${esc(sub.remark)}</td>
+                </tr>
+            `).join('');
+            tfoot.innerHTML = `
+                <tr>
+                    <td>Total · ${subjects.length} subjects</td>
+                    <td>${avg.toFixed(1)}%</td>
+                    <td colspan="3">Cumulative GPA: ${gpa.toFixed(2)}</td>
+                </tr>
+            `;
+        }
+
+        // Contact links
+        const school = (MCS.MCS_DATA && MCS.MCS_DATA.school) || {};
+        const waHref = 'https://wa.me/' + String(school.whatsapp || '').replace(/[^0-9]/g, '');
+        $('#contactLinks').innerHTML = `
+            <div class="contact-line">
+                <i class="fas fa-phone-alt" aria-hidden="true"></i>
+                <a href="tel:${esc(school.phone || '')}">${esc(school.phone || '—')}</a>
+            </div>
+            <div class="contact-line">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <a href="mailto:${esc(school.email || '')}">${esc(school.email || '—')}</a>
+            </div>
+            <div class="contact-line">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer">WhatsApp the office</a>
+            </div>
+            <div class="contact-line">
+                <i class="fas fa-clock" aria-hidden="true"></i>
+                <span>${esc(school.hours || 'Mon–Fri · 08:00–16:30')}</span>
+            </div>
+        `;
+    }
+
+    /* ============================================================
+       EXPORTS
+       ============================================================ */
+    function getExportRows() {
+        return getSubjectsForStudent(currentStudent).map(s => ({
+            Subject: s.subject,
+            Score: s.score + '%',
+            'Letter Grade': s.letter,
+            'GPA Points': s.gpa.toFixed(2),
+            Remark: s.remark
+        }));
+    }
+
+    function exportCSV() {
+        const rows = getExportRows();
+        if (!rows.length) { toast('No grades to export', true); return; }
+
+        const headers = Object.keys(rows[0]);
+        const csv = [headers.join(',')]
+            .concat(rows.map(r => headers.map(h => `"${String(r[h]).replace(/"/g, '""')}"`).join(',')))
+            .join('\n');
+
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${currentStudent.id}_transcript.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        toast('CSV downloaded');
+    }
+
+    function exportPDF() {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+            toast('PDF library not loaded. Check your connection.', true);
+            return;
+        }
+
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+        const pageW = doc.internal.pageSize.getWidth();
+        const pageH = doc.internal.pageSize.getHeight();
+        const margin = 15;
+
+        const s = currentStudent;
+        const subjects = getSubjectsForStudent(s);
+        const gpa = Number(s.cumulativeGPA) || average(subjects.map(x => x.gpa));
+        const avg = Number(s.averagePercentage) || average(subjects.map(x => x.score));
+        const rank = getClassRank(s);
+
+        doc.setFillColor(10, 25, 47);
+        doc.rect(0, 0, pageW, 32, 'F');
+
+        doc.setTextColor(245, 176, 66);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(16);
+        doc.text('MEKI CATHOLIC SCHOOL', margin, 13);
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(9);
+        doc.setFont('helvetica', 'normal');
+        doc.text('Student Academic Transcript', margin, 20);
+        doc.text(`Generated: ${new Date().toLocaleDateString()}`, pageW - margin, 20, { align: 'right' });
+
+        doc.setTextColor(10, 25, 47);
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'bold');
+        doc.text(s.name, margin, 44);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(100, 116, 139);
+
+        const infoY = 51;
+        doc.text(`Student ID: ${s.id}`, margin, infoY);
+        doc.text(`Grade: ${s.grade}${s.stream ? ' · ' + s.stream : ''}`, margin, infoY + 5);
+        doc.text(`Cumulative GPA: ${gpa.toFixed(2)}`, margin, infoY + 10);
+        doc.text(`Average Score: ${avg.toFixed(1)}%`, margin, infoY + 15);
+        doc.text(`Class Rank: ${rank.rank} of ${rank.total}`, margin, infoY + 20);
+
+        const tableY = 86;
+        const colX = [margin, 95, 120, 145, 170];
+        const headers = ['Subject', 'Score', 'Grade', 'GPA', 'Remark'];
+
+        doc.setFillColor(245, 176, 66);
+        doc.rect(margin, tableY, pageW - margin * 2, 7, 'F');
+        doc.setTextColor(10, 25, 47);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        headers.forEach((h, i) => doc.text(h, colX[i] + 1, tableY + 4.8));
+
+        let y = tableY + 7;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(10, 25, 47);
+
+        subjects.forEach((sub, idx) => {
+            if (y > pageH - 30) {
+                doc.addPage();
+                y = 20;
+            }
+            if (idx % 2 === 1) {
+                doc.setFillColor(248, 250, 252);
+                doc.rect(margin, y, pageW - margin * 2, 7, 'F');
+            }
+            doc.setTextColor(10, 25, 47);
+            doc.text(sub.subject, colX[0] + 1, y + 4.8);
+            doc.text(`${sub.score}%`, colX[1] + 1, y + 4.8);
+            doc.text(sub.letter, colX[2] + 1, y + 4.8);
+            doc.text(sub.gpa.toFixed(2), colX[3] + 1, y + 4.8);
+            doc.text(sub.remark, colX[4] + 1, y + 4.8);
+            y += 7;
+        });
+
+        doc.setDrawColor(200, 200, 200);
+        doc.line(margin, pageH - 18, pageW - margin, pageH - 18);
+        doc.setFontSize(8);
+        doc.setTextColor(120, 120, 120);
+        doc.text('Official transcript — issued by the Registrar\'s office, Meki Catholic School.', margin, pageH - 12);
+        doc.text('Verify: info@mcsmeki.edu.et', pageW - margin, pageH - 12, { align: 'right' });
+
+        doc.save(`${s.id}_transcript.pdf`);
+        toast('PDF downloaded');
+    }
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    function init() {
+        // Defensive boot: if app.js is outdated, don't crash
+        try {
+            if (typeof MCS.bootCommon === 'function') {
+                MCS.bootCommon('results.html');
+            } else {
+                console.warn('[results.html] MCS.bootCommon missing — app.js may be outdated (need v2.1). Continuing without shared nav/footer.');
+            }
+            if (typeof MCS.applyLang === 'function') {
+                MCS.applyLang(MCS.currentLang || 'en');
+            }
+        } catch (e) {
+            console.error('[results.html] bootCommon/applyLang failed:', e);
+        }
+
+        // Load data
+        loadMasterData();
+
+        // Check for active session
+        const session = getSession();
+        if (session) {
+            const { student } = findStudentById(session.studentId);
+            if (student) {
+                currentStudent = student;
+                showDashboard(false);
+            } else {
+                clearSession();
+                showLogin();
+            }
+        } else {
+            showLogin();
+        }
+
+        // Wire up the form
+        const form = $('#loginForm');
+        if (form) {
+            form.addEventListener('submit', handleLogin);
+            form.addEventListener('input', clearLoginError);
+        } else {
+            console.error('[results.html] Login form not found in DOM');
+        }
+
+        // Logout
+        $('#logoutBtn')?.addEventListener('click', handleLogout);
+
+        // Exports
+        $('#exportCSVBtn')?.addEventListener('click', exportCSV);
+        $('#exportPDFBtn')?.addEventListener('click', exportPDF);
+        $('#printBtn')?.addEventListener('click', () => window.print());
+
+        // Extend session on activity
+        ['click', 'keydown', 'scroll'].forEach(evt => {
+            document.addEventListener(evt, extendSession, { passive: true });
+        });
+
+        // Session expiry watcher
+        setInterval(() => {
+            if (currentStudent && !getSession()) {
+                currentStudent = null;
+                showLogin();
+                toast('Session expired. Please sign in again.', true);
+            }
+        }, 60000);
+
+        // Global debug helper
+        window.debugCredentials = function () {
+            console.log('=== REAL STUDENTS ===');
+            students.forEach(s => {
+                console.log(s.id, '→ key:', getSecurityKeyFromPhone(s.parentPhone), '| parentPhone:', s.parentPhone || 'MISSING');
+            });
+            console.log('=== DEMO FALLBACK (always work) ===');
+            DEMO_STUDENTS.forEach(s => {
+                console.log(s.id, '→ key:', getSecurityKeyFromPhone(s.parentPhone));
+            });
+        };
+
+        console.log('[results.html] Ready. Try typing debugCredentials() in console to see all credentials.');
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+})();
+</script>
+</body>
+</html>

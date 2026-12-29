@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Newsroom | Meki Catholic School</title>
+
+    <meta name="description" content="Latest news, announcements, events and community updates from Meki Catholic School.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:title" content="Newsroom | Meki Catholic School">
+    <meta property="og:description" content="News, events, urgent notices and community voices.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mcsmeki.edu.et/news.html">
+    <meta name="theme-color" content="#0A192F">
+    <link rel="canonical" href="https://mcsmeki.edu.et/news.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230A192F'/%3E%3Ctext x='50' y='68' font-size='52' font-family='serif' font-weight='900' text-anchor='middle' fill='%23F5B042'%3EM%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-border: rgba(0,0,0,0.08);
+            --mcs-red: #e05a5a;
+            --mcs-blue: #3b82f6;
+            --mcs-amber: #f59e0b;
+            --mcs-green: #10b981;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(10,25,47,0.18);
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-white);
+            color: var(--mcs-navy);
+            line-height: 1.5;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            --mcs-border: rgba(255,255,255,0.08);
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.high-contrast {
+            --mcs-navy: #FFFFFF;
+            --mcs-white: #000000;
+            --mcs-light-bg: #0A0A0A;
+            --mcs-gray: #E2E8F0;
+            --mcs-gold: #FFD700;
+            --mcs-emerald: #00E676;
+            --mcs-border: rgba(255,215,0,0.4);
+            --mcs-red: #FF5252;
+            background: #000;
+            color: #fff;
+        }
+
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+        .skip-link {
+            position: absolute; left: -9999px; top: 0; z-index: 9999;
+            background: var(--mcs-gold); color: #0A192F;
+            padding: 12px 24px; font-weight: 700; border-radius: 0 0 12px 0;
+        }
+        .skip-link:focus { left: 0; }
+        :focus-visible { outline: 3px solid var(--mcs-gold); outline-offset: 3px; border-radius: 4px; }
+
+        /* ===================== HERO ===================== */
+        .news-hero {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            color: #fff;
+            padding: 3.5rem 0 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .news-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at 25% 25%, rgba(245,176,66,0.15), transparent 55%);
+            pointer-events: none;
+        }
+        .news-hero > .container { position: relative; }
+        .news-hero .eyebrow {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.72rem; font-weight: 800;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .news-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .news-hero .lead {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            max-width: 640px;
+            margin: 0 auto 1.5rem;
+            opacity: 0.95;
+        }
+        .hero-stats {
+            display: inline-flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 1rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 40px;
+            backdrop-filter: blur(8px);
+        }
+        .hero-stat { text-align: center; min-width: 70px; }
+        .hero-stat .num {
+            font-size: 1.4rem; font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            color: var(--mcs-gold);
+        }
+        .hero-stat .lbl {
+            font-size: 0.68rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            opacity: 0.85;
+        }
+
+        /* ===================== SECTIONS ===================== */
+        .section { padding: 3rem 0; }
+        .section-muted { background: var(--mcs-light-bg); }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        .section-lead { color: var(--mcs-gray); max-width: 640px; }
+        .text-center { text-align: center; }
+        .text-center .section-lead { margin: 0 auto; }
+
+        /* ===================== CONTROLS ===================== */
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-pill {
+            background: var(--mcs-light-bg);
+            border: 1px solid var(--mcs-border);
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--mcs-navy);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .filter-pill:hover { border-color: var(--mcs-gold); color: var(--mcs-gold); }
+        .filter-pill.active {
+            background: var(--mcs-gold);
+            color: #0A192F;
+            border-color: var(--mcs-gold);
+            box-shadow: 0 4px 12px rgba(245,176,66,0.3);
+        }
+        .filter-pill .count {
+            background: rgba(0,0,0,0.1);
+            padding: 1px 8px;
+            border-radius: 10px;
+            font-size: 0.68rem;
+            font-weight: 800;
+        }
+        .filter-pill.active .count { background: rgba(10,25,47,0.15); }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            max-width: 320px;
+            min-width: 200px;
+        }
+        .search-wrap i {
+            position: absolute;
+            left: 16px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--mcs-gray);
+            font-size: 0.85rem;
+            pointer-events: none;
+        }
+        .search-wrap input {
+            width: 100%;
+            padding: 10px 16px 10px 40px;
+            border-radius: 40px;
+            border: 1px solid var(--mcs-border);
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+        .search-wrap input:focus {
+            outline: none;
+            border-color: var(--mcs-gold);
+            box-shadow: 0 0 0 3px rgba(245,176,66,0.18);
+            background: var(--mcs-white);
+        }
+
+        /* ===================== FEATURED ===================== */
+        .featured-card {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 28px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            box-shadow: var(--shadow-lg);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+        .featured-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px -20px rgba(10,25,47,0.25);
+        }
+        .featured-card:focus-visible { outline: 3px solid var(--mcs-gold); outline-offset: 4px; }
+        .featured-media {
+            position: relative;
+            min-height: 320px;
+            background: var(--mcs-light-bg);
+            overflow: hidden;
+        }
+        .featured-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .featured-badge {
+            position: absolute;
+            top: 16px; left: 16px;
+            background: var(--mcs-gold);
+            color: #0A192F;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.68rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .featured-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .featured-content .news-category { margin-bottom: 0.8rem; }
+        .featured-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+            line-height: 1.25;
+            margin-bottom: 0.8rem;
+        }
+        .featured-content .excerpt {
+            color: var(--mcs-gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+        }
+        .featured-content .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--mcs-emerald);
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-decoration: none;
+        }
+        @media (max-width: 800px) {
+            .featured-card { grid-template-columns: 1fr; }
+            .featured-media { min-height: 220px; }
+            .featured-content { padding: 1.5rem; }
+        }
+
+        /* ===================== NEWS GRID ===================== */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .news-card {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 22px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(245,176,66,0.4);
+        }
+        .news-card:focus-visible { outline: 3px solid var(--mcs-gold); outline-offset: 4px; }
+        .news-img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: var(--mcs-light-bg);
+            display: block;
+        }
+        .news-content { padding: 1.4rem; display: flex; flex-direction: column; flex: 1; }
+        .news-category {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 40px;
+            align-self: flex-start;
+            margin-bottom: 0.6rem;
+        }
+        .category-News { background: rgba(59,130,246,0.15); color: #2563eb; }
+        .category-Event { background: rgba(16,185,129,0.15); color: #059669; }
+        .category-Urgent { background: rgba(224,90,90,0.15); color: var(--mcs-red); }
+        .category-Holiday { background: rgba(245,158,11,0.15); color: #d97706; }
+        .news-meta {
+            font-size: 0.72rem;
+            color: var(--mcs-gray);
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 0.6rem;
+        }
+        .news-meta span { display: inline-flex; align-items: center; gap: 4px; }
+        .news-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            line-height: 1.3;
+            margin-bottom: 0.6rem;
+        }
+        .news-excerpt {
+            font-size: 0.84rem;
+            color: var(--mcs-gray);
+            line-height: 1.55;
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+        .news-read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--mcs-emerald);
+            font-weight: 800;
+            font-size: 0.78rem;
+        }
+
+        /* ===================== EMPTY STATE ===================== */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 1.5rem;
+            background: var(--mcs-light-bg);
+            border: 2px dashed var(--mcs-border);
+            border-radius: 24px;
+        }
+        .empty-state i {
+            font-size: 2.5rem;
+            color: var(--mcs-gold);
+            opacity: 0.5;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .empty-state h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .empty-state p {
+            font-size: 0.85rem;
+            color: var(--mcs-gray);
+            max-width: 420px;
+            margin: 0 auto 0.5rem;
+            line-height: 1.6;
+        }
+        .empty-state .hint {
+            font-size: 0.72rem;
+            color: var(--mcs-gray);
+            opacity: 0.7;
+            font-family: 'Courier New', monospace;
+            background: var(--mcs-white);
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 0.8rem;
+        }
+
+        /* ===================== LAYOUT ===================== */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 2rem;
+            align-items: start;
+        }
+        @media (max-width: 1000px) {
+            .main-layout { grid-template-columns: 1fr; }
+        }
+
+        /* ===================== SIDEBAR ===================== */
+        .sidebar { display: flex; flex-direction: column; gap: 1.2rem; }
+        .sidebar-card {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 22px;
+            padding: 1.4rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .sidebar-card h3 {
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sidebar-card h3 i { color: var(--mcs-gold); }
+        .sidebar-lead {
+            font-size: 0.78rem;
+            color: var(--mcs-gray);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .form-field { margin-bottom: 0.8rem; }
+        .form-field label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--mcs-gray);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--mcs-border);
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            font-family: inherit;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: var(--mcs-gold);
+            box-shadow: 0 0 0 3px rgba(245,176,66,0.15);
+            background: var(--mcs-white);
+        }
+        .form-field textarea { resize: vertical; min-height: 84px; }
+        .form-field .char-count {
+            text-align: right;
+            font-size: 0.68rem;
+            color: var(--mcs-gray);
+            margin-top: 3px;
+        }
+        .form-field .char-count.warn { color: var(--mcs-amber); }
+        .form-field .char-count.over { color: var(--mcs-red); }
+
+        .btn-submit {
+            width: 100%;
+            padding: 11px 18px;
+            border-radius: 40px;
+            border: none;
+            background: linear-gradient(135deg, var(--mcs-gold), #E6A017);
+            color: #0A192F;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 6px 16px rgba(245,176,66,0.3);
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(245,176,66,0.4);
+        }
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Live indicator */
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--mcs-green);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: auto;
+        }
+        .live-dot {
+            width: 7px; height: 7px;
+            background: var(--mcs-green);
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .live-dot { animation: none; }
+        }
+
+        /* Voices list */
+        .voices-list {
+            max-height: 420px;
+            overflow-y: auto;
+            margin: 0 -4px;
+            padding: 0 4px;
+        }
+        .voice-item {
+            padding: 0.9rem 0;
+            border-bottom: 1px solid var(--mcs-border);
+        }
+        .voice-item:last-child { border-bottom: none; }
+        .voice-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .voice-avatar {
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--mcs-gold), #E6A017);
+            color: #0A192F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.78rem;
+            flex-shrink: 0;
+        }
+        .voice-info { flex: 1; min-width: 0; }
+        .voice-name {
+            font-weight: 800;
+            font-size: 0.82rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .voice-relation {
+            font-size: 0.68rem;
+            color: var(--mcs-gray);
+            font-weight: 600;
+        }
+        .voice-date {
+            font-size: 0.68rem;
+            color: var(--mcs-gray);
+            flex-shrink: 0;
+        }
+        .voice-text {
+            font-size: 0.82rem;
+            line-height: 1.55;
+            color: var(--mcs-navy);
+            margin-bottom: 6px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .voice-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .voice-action {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--mcs-gray);
+            transition: var(--transition);
+            padding: 2px 4px;
+        }
+        .voice-action:hover { color: var(--mcs-gold); }
+        .voice-action.liked { color: var(--mcs-gold); }
+        .voice-action.delete:hover { color: var(--mcs-red); }
+        .voices-empty {
+            text-align: center;
+            padding: 1.5rem 0.5rem;
+            font-size: 0.8rem;
+            color: var(--mcs-gray);
+        }
+        .voices-empty i {
+            font-size: 1.4rem;
+            opacity: 0.4;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* ===================== MODAL ===================== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal.open { display: flex; }
+        .modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(10,25,47,0.75);
+            backdrop-filter: blur(6px);
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .modal-content {
+            position: relative;
+            background: var(--mcs-white);
+            border-radius: 24px;
+            max-width: 780px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.25s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        body.high-contrast .modal-content { border: 2px solid var(--mcs-gold); }
+
+        .modal-close {
+            position: absolute;
+            top: 14px; right: 14px;
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.95);
+            color: var(--mcs-navy);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: var(--transition);
+        }
+        .modal-close:hover {
+            background: var(--mcs-gold);
+            color: #0A192F;
+            transform: rotate(90deg);
+        }
+
+        .article-hero-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            background: var(--mcs-light-bg);
+        }
+        .article-body { padding: 2rem 2.2rem 2.2rem; }
+        .article-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            font-size: 0.78rem;
+            color: var(--mcs-gray);
+        }
+        .article-meta span { display: inline-flex; align-items: center; gap: 4px; }
+        .article-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.25;
+            margin-bottom: 0.6rem;
+        }
+        .article-author {
+            font-size: 0.8rem;
+            color: var(--mcs-gray);
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+        }
+        .article-content {
+            font-size: 0.95rem;
+            line-height: 1.75;
+            color: var(--mcs-navy);
+            white-space: pre-line;
+            margin-bottom: 1.5rem;
+        }
+        .article-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--mcs-border);
+        }
+        .article-action {
+            background: var(--mcs-light-bg);
+            border: 1px solid var(--mcs-border);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.78rem;
+            color: var(--mcs-navy);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+        .article-action:hover {
+            border-color: var(--mcs-gold);
+            color: var(--mcs-gold);
+        }
+
+        @media (max-width: 600px) {
+            .news-hero { padding: 2.5rem 0 2rem; }
+            .article-body { padding: 1.5rem 1.3rem 1.8rem; }
+            .article-hero-img { height: 200px; }
+            .hero-stats { padding: 0.6rem 1rem; gap: 1rem; }
+            .hero-stat .num { font-size: 1.15rem; }
+        }
+
+        /* Print */
+        @media print {
+            #mcs-header, #mcs-footer, #mcs-a11y-toolbar, #mcs-toast,
+            .sidebar, .controls-bar, .featured-card, .news-grid, .news-hero,
+            .modal-close, .article-actions {
+                display: none !important;
+            }
+            body { background: #fff !important; color: #000 !important; }
+            .modal { display: block !important; position: static !important; }
+            .modal-backdrop { display: none !important; }
+            .modal-content {
+                box-shadow: none !important;
+                max-height: none !important;
+                max-width: none !important;
+                border-radius: 0 !important;
+                overflow: visible !important;
+            }
+            .article-content { white-space: pre-line; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+<header id="mcs-header"></header>
+
+<main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="news-hero">
+        <div class="container">
+            <span class="eyebrow">Newsroom</span>
+            <h1>News &amp; Announcements</h1>
+            <p class="lead">Everything happening at Meki Catholic School — posted by the administration, updated in real time.</p>
+            <div class="hero-stats" id="heroStats">
+                <div class="hero-stat">
+                    <div class="num" id="statTotal">—</div>
+                    <div class="lbl">Published</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num" id="statCategories">—</div>
+                    <div class="lbl">Categories</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num" id="statLatest">—</div>
+                    <div class="lbl">Latest</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FEATURED ===================== -->
+    <section class="section" id="featuredSection" hidden>
+        <div class="container">
+            <div id="featuredCard"></div>
+        </div>
+    </section>
+
+    <!-- ===================== CONTROLS ===================== -->
+    <section class="section" style="padding-bottom: 1rem;">
+        <div class="container">
+            <div class="controls-bar">
+                <div class="filters" id="filterContainer" role="tablist" aria-label="Filter by category"></div>
+                <div class="search-wrap">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input type="search" id="searchInput" placeholder="Search news, events, notices…" aria-label="Search news" autocomplete="off">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== MAIN LAYOUT ===================== -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container main-layout">
+
+            <div>
+                <div id="newsGrid" class="news-grid"></div>
+                <div id="emptyState" class="empty-state" hidden>
+                    <i class="fas fa-newspaper" aria-hidden="true"></i>
+                    <h3>No announcements published yet</h3>
+                    <p>The MCS administration posts news, events, urgent notices and holiday announcements here.</p>
+                    <p>Check back soon — or follow the school on WhatsApp for instant updates.</p>
+                    <span class="hint">Admin writes to localStorage key: mcs:announcements</span>
+                </div>
+            </div>
+
+            <aside class="sidebar">
+
+                <!-- FEEDBACK FORM -->
+                <div class="sidebar-card">
+                    <h3><i class="fas fa-comment-dots" aria-hidden="true"></i> Share your voice</h3>
+                    <p class="sidebar-lead">Your message goes straight to the MCS administration. Parents, alumni, partners and community members are all welcome.</p>
+                    <form id="feedbackForm" novalidate>
+                        <div class="form-field">
+                            <label for="fbName">Full name *</label>
+                            <input type="text" id="fbName" name="fbName" maxlength="80" required autocomplete="name" placeholder="e.g., Martha Hailu">
+                        </div>
+                        <div class="form-field">
+                            <label for="fbRelation">I am a… *</label>
+                            <select id="fbRelation" name="fbRelation" required>
+                                <option value="">Select relationship</option>
+                                <option value="Parent of Student">Parent of Student</option>
+                                <option value="Student">Student</option>
+                                <option value="Alumnus">Alumnus</option>
+                                <option value="International Partner">International Partner</option>
+                                <option value="Faculty Member">Faculty Member</option>
+                                <option value="Community Member">Community Member</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="fbMessage">Your message *</label>
+                            <textarea id="fbMessage" name="fbMessage" maxlength="500" required placeholder="Share your opinion, suggestion or word of encouragement…"></textarea>
+                            <div class="char-count" id="fbCharCount">0 / 500</div>
+                        </div>
+                        <button type="submit" class="btn-submit" id="fbSubmit">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                            <span>Send to Administration</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- VOICES LIST -->
+                <div class="sidebar-card">
+                    <h3>
+                        <i class="fas fa-users" aria-hidden="true"></i> Community voices
+                        <span class="live-indicator" title="Updates in real time">
+                            <span class="live-dot"></span> Live
+                        </span>
+                    </h3>
+                    <p class="sidebar-lead" id="voicesCount">—</p>
+                    <div class="voices-list" id="voicesList"></div>
+                </div>
+
+            </aside>
+        </div>
+    </section>
+
+</main>
+
+<!-- ===================== ARTICLE MODAL ===================== -->
+<div class="modal" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-content" id="articleModalContent">
+        <button type="button" class="modal-close" data-close aria-label="Close article">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+        <div id="articleModalBody"></div>
+    </div>
+</div>
+
+<footer id="mcs-footer"></footer>
+
+<script src="app.js"></script>
+<script>
+/* ============================================================
+   MCS NEWSROOM — news.html
+   Depends on: app.js (MCS namespace)
+   Reads:  mcs:announcements (fallback mcs_announcements)
+   Writes: mcs:feedback      (mirrors mcs_comments)
+   Real-time: storage event + 5s poll + visibilitychange
+   ============================================================ */
+(function () {
+    'use strict';
+
+    /* ---------- GUARD ---------- */
+    if (typeof MCS === 'undefined') {
+        console.error('[news.html] app.js not loaded — cannot continue.');
+        document.body.innerHTML =
+            '<div style="padding:3rem; text-align:center; font-family:sans-serif;">' +
+            '<h2>Configuration error</h2>' +
+            '<p>This page requires <code>app.js</code> in the same folder. ' +
+            'Please check the file is present and reload.</p></div>';
+        return;
+    }
+
+    /* ---------- SHORTCUTS ---------- */
+    const $ = MCS.$;
+    const $$ = MCS.$$;
+    const esc = MCS.escapeHTML;
+    const toast = MCS.toast;
+    const store = MCS.store;
+
+    /* ---------- CONSTANTS ---------- */
+    const KEYS = {
+        announcements: ['mcs:announcements', 'mcs_announcements'],
+        feedback: ['mcs:feedback', 'mcs_comments'],
+        sessionId: 'mcs_session_id',
+        lastSubmit: 'mcs:feedback:lastSubmit'
+    };
+    const RATE_LIMIT_MS = 30 * 1000;   // 30s between submissions
+    const POLL_MS = 5000;              // 5s polling fallback
+    const CATEGORIES = ['News', 'Event', 'Urgent', 'Holiday'];
+    const CATEGORY_ICONS = {
+        all: 'fa-layer-group',
+        News: 'fa-newspaper',
+        Event: 'fa-calendar-check',
+        Urgent: 'fa-triangle-exclamation',
+        Holiday: 'fa-gift'
+    };
+
+    /* ---------- STATE ---------- */
+    let announcements = [];
+    let feedback = [];
+    let currentFilter = 'all';
+    let currentSearch = '';
+    let sessionId = '';
+    let lastAnnouncementsRaw = null;
+    let lastFeedbackRaw = null;
+
+    /* ============================================================
+       HELPERS
+       ============================================================ */
+    function readFirst(keys, fallback) {
+        for (const k of keys) {
+            try {
+                const raw = localStorage.getItem(k);
+                if (raw !== null) return JSON.parse(raw);
+            } catch { /* try next */ }
+        }
+        return fallback;
+    }
+
+    function getOrCreateSessionId() {
+        let id = null;
+        try { id = localStorage.getItem(KEYS.sessionId); } catch {}
+        if (!id) {
+            id = 'user_' + Math.random().toString(36).slice(2, 12);
+            try { localStorage.setItem(KEYS.sessionId, id); } catch {}
+        }
+        return id;
+    }
+
+    function initials(name) {
+        return String(name || '?')
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map(w => w[0] || '')
+            .join('')
+            .toUpperCase();
+    }
+
+    function formatDate(value) {
+        if (!value) return '';
+        const d = new Date(value);
+        if (isNaN(d.getTime())) return String(value);
+        return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function readingTime(text) {
+        const words = String(text || '').trim().split(/\s+/).length;
+        return Math.max(1, Math.ceil(words / 200));
+    }
+
+    function normalizeAnnouncement(a, idx) {
+        const created = a.createdAt || Date.parse(a.date) || Date.now();
+        return {
+            id: a.id || ('ann_' + idx + '_' + String(created)),
+            title: String(a.title || 'Untitled').trim(),
+            content: String(a.content || '').trim(),
+            type: CATEGORIES.includes(a.type) ? a.type : 'News',
+            date: a.date || (a.createdAt ? new Date(a.createdAt).toISOString().split('T')[0] : ''),
+            image: a.image || '',
+            status: a.status || 'published',
+            author: a.author || 'MCS Administration',
+            createdAt: created
+        };
+    }
+
+    function normalizeFeedback(f, idx) {
+        return {
+            id: f.id || ('fb_' + idx),
+            name: String(f.name || 'Anonymous').trim(),
+            relation: String(f.relation || 'Community Member').trim(),
+            text: String(f.text || '').trim(),
+            timestamp: Number(f.timestamp) || Date.now(),
+            likes: Number(f.likes) || 0,
+            likedBy: Array.isArray(f.likedBy) ? f.likedBy : [],
+            sessionId: f.sessionId || 'system',
+            source: f.source || 'news-page',
+            status: f.status || 'unread'
+        };
+    }
+
+    /* ============================================================
+       DATA LOADING
+       ============================================================ */
+    function loadAnnouncements() {
+        const raw = readFirst(KEYS.announcements, null);
+        const arr = Array.isArray(raw) ? raw : [];
+        announcements = arr
+            .map(normalizeAnnouncement)
+            .filter(a => a.status === 'published');
+        renderHeroStats();
+        renderFilters();
+        renderFeatured();
+        renderGrid();
+    }
+
+    function loadFeedback() {
+        const raw = readFirst(KEYS.feedback, null);
+        const arr = Array.isArray(raw) ? raw : [];
+        feedback = arr.map(normalizeFeedback);
+        renderVoices();
+    }
+
+    function saveFeedback() {
+        // Primary + mirror for backward compat
+        try { localStorage.setItem(KEYS.feedback[0], JSON.stringify(feedback)); } catch (e) {
+            console.warn('feedback save failed', e);
+            toast('Could not save feedback — storage may be full.', true);
+        }
+        try { localStorage.setItem(KEYS.feedback[1], JSON.stringify(feedback)); } catch {}
+    }
+
+    /* ============================================================
+       RENDER — HERO STATS
+       ============================================================ */
+    function renderHeroStats() {
+        const total = announcements.length;
+        const cats = new Set(announcements.map(a => a.type));
+        const latest = announcements.reduce((max, a) => a.createdAt > max ? a.createdAt : max, 0);
+
+        $('#statTotal').textContent = total;
+        $('#statCategories').textContent = cats.size;
+        $('#statLatest').textContent = latest ? formatDate(latest) : '—';
+    }
+
+    /* ============================================================
+       RENDER — FILTERS
+       ============================================================ */
+    function renderFilters() {
+        const counts = { all: announcements.length };
+        CATEGORIES.forEach(c => { counts[c] = announcements.filter(a => a.type === c).length; });
+
+        const pills = ['all', ...CATEGORIES].map(cat => {
+            const isActive = cat === currentFilter;
+            const label = cat === 'all' ? 'All' : cat;
+            const icon = CATEGORY_ICONS[cat] || 'fa-tag';
+            return `<button type="button" class="filter-pill${isActive ? ' active' : ''}"
+                            role="tab"
+                            aria-selected="${isActive}"
+                            data-cat="${cat}">
+                        <i class="fas ${icon}" aria-hidden="true"></i>
+                        ${label}
+                        <span class="count">${counts[cat]}</span>
+                    </button>`;
+        }).join('');
+
+        $('#filterContainer').innerHTML = pills;
+
+        $$('#filterContainer .filter-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.dataset.cat;
+                renderFilters();
+                renderGrid();
+            });
+        });
+    }
+
+    /* ============================================================
+       FILTER + SEARCH
+       ============================================================ */
+    function getFiltered() {
+        let list = [...announcements];
+
+        if (currentFilter !== 'all') {
+            list = list.filter(a => a.type === currentFilter);
+        }
+        if (currentSearch) {
+            const q = currentSearch.toLowerCase();
+            list = list.filter(a =>
+                a.title.toLowerCase().includes(q) ||
+                a.content.toLowerCase().includes(q) ||
+                a.type.toLowerCase().includes(q)
+            );
+        }
+        list.sort((a, b) => b.createdAt - a.createdAt);
+        return list;
+    }
+
+    /* ============================================================
+       RENDER — FEATURED
+       ============================================================ */
+    function renderFeatured() {
+        const filtered = getFiltered();
+        const featured = filtered[0];
+
+        const section = $('#featuredSection');
+        const card = $('#featuredCard');
+
+        if (!featured || currentSearch) {
+            section.hidden = true;
+            return;
+        }
+
+        section.hidden = false;
+        const img = featured.image || 'https://placehold.co/800x500/2C7A4D/ffffff?text=MCS+News';
+        const excerpt = featured.content.length > 180
+            ? featured.content.slice(0, 180).trim() + '…'
+            : featured.content;
+
+        card.innerHTML = `
+            <article class="featured-card" tabindex="0" role="button"
+                     data-article-id="${esc(featured.id)}"
+                     aria-label="Read featured article: ${esc(featured.title)}">
+                <div class="featured-media">
+                    <span class="featured-badge"><i class="fas fa-star" aria-hidden="true"></i> Featured</span>
+                    <img src="${esc(img)}" alt="" loading="lazy"
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x500/2C7A4D/ffffff?text=MCS+News'">
+                </div>
+                <div class="featured-content">
+                    <span class="news-category category-${esc(featured.type)}">${esc(featured.type)}</span>
+                    <h2>${esc(featured.title)}</h2>
+                    <p class="excerpt">${esc(excerpt)}</p>
+                    <div class="news-meta">
+                        <span><i class="fas fa-calendar" aria-hidden="true"></i> ${esc(formatDate(featured.date))}</span>
+                        <span><i class="fas fa-clock" aria-hidden="true"></i> ${readingTime(featured.content)} min read</span>
+                    </div>
+                    <span class="read-more">
+                        Read full article <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </span>
+                </div>
+            </article>
+        `;
+    }
+
+    /* ============================================================
+       RENDER — GRID
+       ============================================================ */
+    function renderGrid() {
+        const filtered = getFiltered();
+        const grid = $('#newsGrid');
+        const empty = $('#emptyState');
+
+        // Exclude the featured article (first) when not searching
+        const items = (!currentSearch && filtered.length > 1) ? filtered.slice(1) : filtered;
+
+        if (!items.length) {
+            grid.innerHTML = '';
+            if (!announcements.length) {
+                empty.hidden = false;
+            } else {
+                empty.hidden = false;
+                empty.innerHTML = `
+                    <i class="fas fa-filter" aria-hidden="true"></i>
+                    <h3>No matches</h3>
+                    <p>Try a different category or clear your search.</p>
+                `;
+            }
+            return;
+        }
+
+        empty.hidden = true;
+
+        grid.innerHTML = items.map(a => {
+            const img = a.image || 'https://placehold.co/600x400/2C7A4D/ffffff?text=MCS';
+            const excerpt = a.content.length > 130
+                ? a.content.slice(0, 130).trim() + '…'
+                : a.content;
+            return `
+                <article class="news-card" tabindex="0" role="button"
+                         data-article-id="${esc(a.id)}"
+                         aria-label="Read article: ${esc(a.title)}">
+                    <img src="${esc(img)}" alt="" class="news-img" loading="lazy"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x400/2C7A4D/ffffff?text=MCS'">
+                    <div class="news-content">
+                        <span class="news-category category-${esc(a.type)}">${esc(a.type)}</span>
+                        <div class="news-meta">
+                            <span><i class="fas fa-calendar" aria-hidden="true"></i> ${esc(formatDate(a.date))}</span>
+                            <span><i class="fas fa-clock" aria-hidden="true"></i> ${readingTime(a.content)} min</span>
+                        </div>
+                        <h3 class="news-title">${esc(a.title)}</h3>
+                        <p class="news-excerpt">${esc(excerpt)}</p>
+                        <span class="news-read-more">
+                            Read more <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </span>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    /* ============================================================
+       RENDER — VOICES (feedback list)
+       ============================================================ */
+    function renderVoices() {
+        const list = $('#voicesList');
+        const count = $('#voicesCount');
+
+        if (!feedback.length) {
+            count.textContent = 'No voices yet — be the first to share.';
+            list.innerHTML = `
+                <div class="voices-empty">
+                    <i class="fas fa-comment-slash" aria-hidden="true"></i>
+                    No opinions shared yet.
+                </div>
+            `;
+            return;
+        }
+
+        const sorted = [...feedback].sort((a, b) => b.timestamp - a.timestamp).slice(0, 25);
+        count.textContent = `${feedback.length} voice${feedback.length === 1 ? '' : 's'} from the community`;
+
+        list.innerHTML = sorted.map(v => {
+            const isOwn = v.sessionId === sessionId;
+            const likedByMe = v.likedBy.includes(sessionId);
+            return `
+                <div class="voice-item" data-voice-id="${esc(v.id)}">
+                    <div class="voice-head">
+                        <div class="voice-avatar" aria-hidden="true">${esc(initials(v.name))}</div>
+                        <div class="voice-info">
+                            <div class="voice-name">${esc(v.name)}</div>
+                            <div class="voice-relation">${esc(v.relation)}</div>
+                        </div>
+                        <span class="voice-date">${esc(formatDate(v.timestamp))}</span>
+                    </div>
+                    <div class="voice-text">${esc(v.text)}</div>
+                    <div class="voice-actions">
+                        <button type="button" class="voice-action${likedByMe ? ' liked' : ''}"
+                                data-like="${esc(v.id)}"
+                                aria-pressed="${likedByMe}"
+                                aria-label="Like this voice">
+                            <i class="fas fa-thumbs-up" aria-hidden="true"></i>
+                            <span>${v.likes}</span>
+                        </button>
+                        ${isOwn ? `
+                            <button type="button" class="voice-action delete"
+                                    data-delete="${esc(v.id)}"
+                                    aria-label="Delete your voice">
+                                <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                                <span>Delete</span>
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    /* ============================================================
+       VOICES — LIKE / DELETE (event delegation)
+       ============================================================ */
+    document.addEventListener('click', (e) => {
+        const likeBtn = e.target.closest('[data-like]');
+        if (likeBtn) {
+            const id = likeBtn.dataset.like;
+            const v = feedback.find(x => x.id === id);
+            if (!v) return;
+            if (v.likedBy.includes(sessionId)) {
+                v.likes = Math.max(0, v.likes - 1);
+                v.likedBy = v.likedBy.filter(x => x !== sessionId);
+            } else {
+                v.likes += 1;
+                v.likedBy.push(sessionId);
+            }
+            saveFeedback();
+            renderVoices();
+            return;
+        }
+
+        const delBtn = e.target.closest('[data-delete]');
+        if (delBtn) {
+            const id = delBtn.dataset.delete;
+            const v = feedback.find(x => x.id === id);
+            if (!v || v.sessionId !== sessionId) return;
+            if (!confirm('Remove your message? This cannot be undone.')) return;
+            feedback = feedback.filter(x => x.id !== id);
+            saveFeedback();
+            renderVoices();
+            toast('Message removed');
+            return;
+        }
+    });
+
+    /* ============================================================
+       ARTICLE MODAL
+       ============================================================ */
+    function openArticle(id) {
+        const a = announcements.find(x => x.id === id);
+        if (!a) { toast('Article not found', true); return; }
+
+        const img = a.image || 'https://placehold.co/900x500/2C7A4D/ffffff?text=MCS+News';
+        const body = $('#articleModalBody');
+
+        body.innerHTML = `
+            <img src="${esc(img)}" alt="" class="article-hero-img"
+                 onerror="this.onerror=null;this.src='https://placehold.co/900x500/2C7A4D/ffffff?text=MCS+News'">
+            <div class="article-body">
+                <div class="article-meta">
+                    <span class="news-category category-${esc(a.type)}">${esc(a.type)}</span>
+                    <span><i class="fas fa-calendar" aria-hidden="true"></i> ${esc(formatDate(a.date))}</span>
+                    <span><i class="fas fa-clock" aria-hidden="true"></i> ${readingTime(a.content)} min read</span>
+                </div>
+                <h2 class="article-title" id="articleModalTitle">${esc(a.title)}</h2>
+                <p class="article-author">By ${esc(a.author)}</p>
+                <div class="article-content">${esc(a.content)}</div>
+                <div class="article-actions">
+                    <button type="button" class="article-action" data-copy-link="${esc(a.id)}">
+                        <i class="fas fa-link" aria-hidden="true"></i> Copy link
+                    </button>
+                    <button type="button" class="article-action" data-share-wa="${esc(a.id)}">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i> Share on WhatsApp
+                    </button>
+                    <button type="button" class="article-action" onclick="window.print()">
+                        <i class="fas fa-print" aria-hidden="true"></i> Print
+                    </button>
+                </div>
+            </div>
+        `;
+
+        MCS.openModal('articleModal');
+
+        // Wire up action buttons
+        const copyBtn = body.querySelector('[data-copy-link]');
+        if (copyBtn) copyBtn.addEventListener('click', () => copyShareLink(a.id));
+        const waBtn = body.querySelector('[data-share-wa]');
+        if (waBtn) waBtn.addEventListener('click', () => shareOnWhatsApp(a));
+    }
+
+    function copyShareLink(id) {
+        const url = location.origin + location.pathname + '#article-' + encodeURIComponent(id);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(
+                () => toast('Link copied to clipboard'),
+                () => toast('Could not copy — copy manually: ' + url, true)
+            );
+        } else {
+            toast('Copy this link: ' + url, true);
+        }
+    }
+
+    function shareOnWhatsApp(a) {
+        const url = location.origin + location.pathname + '#article-' + encodeURIComponent(a.id);
+        const text = `${a.title}\n${url}`;
+        window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    }
+
+    /* ---------- CLOSE MODAL ---------- */
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-close]')) {
+            MCS.closeModal('articleModal');
+        }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && $('#articleModal').classList.contains('open')) {
+            MCS.closeModal('articleModal');
+        }
+    });
+    $('#articleModal').addEventListener('keydown', (e) => {
+        MCS.trapFocus(e, $('#articleModal'));
+    });
+
+    /* ---------- ARTICLE CARD CLICK / KEYBOARD ---------- */
+    function handleCardActivate(e) {
+        const card = e.target.closest('[data-article-id]');
+        if (!card) return;
+        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        openArticle(card.dataset.articleId);
+    }
+    document.addEventListener('click', handleCardActivate);
+    document.addEventListener('keydown', handleCardActivate);
+
+    /* ---------- DEEP LINK (#article-{id}) ---------- */
+    function openFromHash() {
+        const hash = location.hash;
+        if (!hash.startsWith('#article-')) return;
+        const id = decodeURIComponent(hash.slice('#article-'.length));
+        const a = announcements.find(x => x.id === id);
+        if (a) {
+            openArticle(a.id);
+        }
+    }
+
+    /* ============================================================
+       FEEDBACK FORM
+       ============================================================ */
+    function initFeedbackForm() {
+        const form = $('#feedbackForm');
+        const nameEl = $('#fbName');
+        const relEl = $('#fbRelation');
+        const msgEl = $('#fbMessage');
+        const countEl = $('#fbCharCount');
+        const submitBtn = $('#fbSubmit');
+
+        msgEl.addEventListener('input', () => {
+            const len = msgEl.value.length;
+            countEl.textContent = `${len} / 500`;
+            countEl.classList.remove('warn', 'over');
+            if (len > 500) countEl.classList.add('over');
+            else if (len > 420) countEl.classList.add('warn');
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = nameEl.value.trim();
+            const relation = relEl.value;
+            const text = msgEl.value.trim();
+
+            if (name.length < 2) { toast('Please enter your full name.', true); nameEl.focus(); return; }
+            if (!relation) { toast('Please select your relationship to MCS.', true); relEl.focus(); return; }
+            if (text.length < 5) { toast('Please write at least 5 characters.', true); msgEl.focus(); return; }
+            if (text.length > 500) { toast('Message is too long (max 500).', true); msgEl.focus(); return; }
+
+            // Rate limit
+            try {
+                const last = Number(localStorage.getItem(KEYS.lastSubmit) || 0);
+                const wait = RATE_LIMIT_MS - (Date.now() - last);
+                if (wait > 0) {
+                    toast(`Please wait ${Math.ceil(wait / 1000)}s before sending again.`, true);
+                    return;
+                }
+            } catch {}
+
+            submitBtn.disabled = true;
+
+            const newFb = {
+                id: 'fb_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                name,
+                relation,
+                text,
+                timestamp: Date.now(),
+                likes: 0,
+                likedBy: [],
+                sessionId,
+                source: 'news-page',
+                status: 'unread'
+            };
+
+            feedback.unshift(newFb);
+            saveFeedback();
+            renderVoices();
+            try { localStorage.setItem(KEYS.lastSubmit, String(Date.now())); } catch {}
+
+            form.reset();
+            countEl.textContent = '0 / 500';
+            countEl.classList.remove('warn', 'over');
+            submitBtn.disabled = false;
+
+            toast('Thank you! Your message has been sent to the administration.');
+        });
+    }
+
+    /* ============================================================
+       SEARCH
+       ============================================================ */
+    function initSearch() {
+        const input = $('#searchInput');
+        let timer;
+        input.addEventListener('input', () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                currentSearch = input.value.trim();
+                renderFeatured();
+                renderGrid();
+            }, 200);
+        });
+    }
+
+    /* ============================================================
+       REAL-TIME SYNC
+       ============================================================ */
+    function checkForChanges() {
+        const annRaw = KEYS.announcements.map(k => localStorage.getItem(k) || '').join('|');
+        if (annRaw !== lastAnnouncementsRaw) {
+            lastAnnouncementsRaw = annRaw;
+            loadAnnouncements();
+            // If article modal is open and the article was deleted, close it
+            if ($('#articleModal').classList.contains('open')) {
+                const id = $('#articleModal').dataset.articleId;
+                if (id && !announcements.find(a => a.id === id)) {
+                    MCS.closeModal('articleModal');
+                }
+            }
+        }
+        const fbRaw = KEYS.feedback.map(k => localStorage.getItem(k) || '').join('|');
+        if (fbRaw !== lastFeedbackRaw) {
+            lastFeedbackRaw = fbRaw;
+            loadFeedback();
+        }
+    }
+
+    function startRealtime() {
+        // Cross-tab: storage event fires when another tab writes
+        window.addEventListener('storage', checkForChanges);
+
+        // Same-tab / fallback: poll every 5s
+        setInterval(checkForChanges, POLL_MS);
+
+        // Refresh when tab becomes visible
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) checkForChanges();
+        });
+    }
+
+    /* ============================================================
+       SCHEMA
+       ============================================================ */
+    function injectNewsSchema() {
+        const items = announcements.slice(0, 10).map(a => ({
+            '@type': 'NewsArticle',
+            headline: a.title,
+            datePublished: a.date || new Date(a.createdAt).toISOString(),
+            articleSection: a.type,
+            author: { '@type': 'Organization', name: a.author }
+        }));
+        if (!items.length) return;
+        MCS.injectSchema([{
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            itemListElement: items.map((it, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                item: it
+            }))
+        }]);
+    }
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    function init() {
+        // Shared infrastructure
+        MCS.bootCommon('news.html');
+        MCS.applyLang(MCS.currentLang);
+
+        // Session id for likes/delete ownership
+        sessionId = getOrCreateSessionId();
+
+        // Initial data load
+        lastAnnouncementsRaw = KEYS.announcements.map(k => localStorage.getItem(k) || '').join('|');
+        lastFeedbackRaw = KEYS.feedback.map(k => localStorage.getItem(k) || '').join('|');
+        loadAnnouncements();
+        loadFeedback();
+
+        // Wire up
+        initFeedbackForm();
+        initSearch();
+        startRealtime();
+        injectNewsSchema();
+
+        // Deep link on load
+        if (location.hash.startsWith('#article-')) {
+            // Wait a tick for announcements to render
+            setTimeout(openFromHash, 100);
+        }
+
+        // Also respond to manual hash changes (e.g. back/forward)
+        window.addEventListener('hashchange', () => {
+            if (location.hash.startsWith('#article-')) {
+                openFromHash();
+            } else if ($('#articleModal').classList.contains('open')) {
+                MCS.closeModal('articleModal');
+            }
+        });
+
+        // Debug log (harmless, useful for setup)
+        console.log('[news.html] announcements:', announcements.length,
+                    '| feedback:', feedback.length,
+                    '| keys read:', KEYS.announcements.join(', '));
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+})();
+</script>
+</body>
+</html>

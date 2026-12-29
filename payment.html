@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Fee Payment | Meki Catholic School</title>
+
+    <meta name="description" content="Secure fee payment portal for Meki Catholic School parents.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0A192F">
+    <link rel="canonical" href="https://mcsmeki.edu.et/payment.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230A192F'/%3E%3Ctext x='50' y='68' font-size='52' font-family='serif' font-weight='900' text-anchor='middle' fill='%23F5B042'%3EM%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-border: rgba(0,0,0,0.08);
+            --mcs-red: #e05a5a;
+            --mcs-blue: #3b82f6;
+            --mcs-amber: #f59e0b;
+            --mcs-green: #10b981;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(10,25,47,0.18);
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            line-height: 1.5;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            --mcs-border: rgba(255,255,255,0.08);
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.high-contrast {
+            --mcs-navy: #FFFFFF;
+            --mcs-white: #000000;
+            --mcs-light-bg: #0A0A0A;
+            --mcs-gray: #E2E8F0;
+            --mcs-gold: #FFD700;
+            --mcs-emerald: #00E676;
+            --mcs-border: rgba(255,215,0,0.4);
+            --mcs-red: #FF5252;
+            background: #000;
+            color: #fff;
+        }
+
+        .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+        .skip-link {
+            position: absolute; left: -9999px; top: 0; z-index: 9999;
+            background: var(--mcs-gold); color: #0A192F;
+            padding: 12px 24px; font-weight: 700; border-radius: 0 0 12px 0;
+        }
+        .skip-link:focus { left: 0; }
+        :focus-visible { outline: 3px solid var(--mcs-gold); outline-offset: 3px; border-radius: 4px; }
+
+        /* ===================== HEADER STRIP ===================== */
+        .payment-hero {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            color: #fff;
+            padding: 2.2rem 0 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .payment-hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(245,176,66,0.15), transparent 55%);
+            pointer-events: none;
+        }
+        .payment-hero > .container { position: relative; }
+        .payment-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3.5vw, 2rem);
+            font-weight: 900;
+            margin-bottom: 0.3rem;
+        }
+        .payment-hero .lead { font-size: 0.88rem; opacity: 0.9; }
+
+        /* ===================== MAIN CARD ===================== */
+        .payment-main { padding: 2rem 0 3rem; }
+
+        .card {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+        @media (max-width: 600px) { .card { padding: 1.4rem; } }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--mcs-gray);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.82rem;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+        .back-link:hover { color: var(--mcs-gold); }
+
+        /* ===================== STUDENT BANNER ===================== */
+        .student-banner {
+            background: linear-gradient(135deg, rgba(245,176,66,0.1), rgba(44,122,77,0.1));
+            border: 1px solid rgba(245,176,66,0.25);
+            border-radius: 18px;
+            padding: 1.2rem 1.4rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .student-avatar {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--mcs-gold), #E6A017);
+            color: #0A192F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .student-details { flex: 1; min-width: 0; }
+        .student-details h2 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 2px;
+        }
+        .student-details .meta {
+            font-size: 0.78rem;
+            color: var(--mcs-gray);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .balance-badge {
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 12px;
+            padding: 8px 14px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .balance-badge .label {
+            font-size: 0.62rem;
+            font-weight: 800;
+            color: var(--mcs-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .balance-badge .value {
+            font-size: 1.15rem;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            color: var(--mcs-red);
+        }
+        .balance-badge.paid .value { color: var(--mcs-green); }
+
+        /* ===================== SECTIONS ===================== */
+        .form-section {
+            margin-bottom: 1.5rem;
+        }
+        .form-section-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--mcs-gold);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .form-section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--mcs-border);
+        }
+
+        /* ===================== FIELD ===================== */
+        .field { margin-bottom: 1rem; }
+        .field label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--mcs-gray);
+            margin-bottom: 6px;
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+        }
+        .field label .req { color: var(--mcs-red); }
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 11px 15px;
+            border: 1px solid var(--mcs-border);
+            border-radius: 40px;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .field textarea { border-radius: 16px; resize: vertical; min-height: 70px; }
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: var(--mcs-gold);
+            box-shadow: 0 0 0 3px rgba(245,176,66,0.18);
+            background: var(--mcs-white);
+        }
+        .field input.error { border-color: var(--mcs-red); }
+        .field-error {
+            color: var(--mcs-red);
+            font-size: 0.72rem;
+            margin-top: 5px;
+            display: none;
+            font-weight: 600;
+        }
+        .field-error.show { display: block; }
+        .field-hint {
+            font-size: 0.72rem;
+            color: var(--mcs-gray);
+            margin-top: 5px;
+            opacity: 0.85;
+        }
+
+        .amount-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            align-items: end;
+        }
+        .quick-fill {
+            padding: 11px 18px;
+            border-radius: 40px;
+            border: 1px solid var(--mcs-gold);
+            background: rgba(245,176,66,0.1);
+            color: var(--mcs-gold);
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .quick-fill:hover { background: var(--mcs-gold); color: #0A192F; }
+
+        /* ===================== PAYMENT METHODS ===================== */
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .method-card {
+            background: var(--mcs-light-bg);
+            border: 2px solid var(--mcs-border);
+            border-radius: 16px;
+            padding: 1rem 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            color: var(--mcs-navy);
+        }
+        .method-card:hover {
+            border-color: var(--mcs-gold);
+            transform: translateY(-2px);
+        }
+        .method-card.selected {
+            border-color: var(--mcs-gold);
+            background: rgba(245,176,66,0.1);
+            box-shadow: 0 6px 16px rgba(245,176,66,0.2);
+        }
+        .method-card .icon {
+            font-size: 1.6rem;
+            color: var(--mcs-gold);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .method-card .name {
+            font-weight: 800;
+            font-size: 0.82rem;
+            display: block;
+        }
+        .method-card .hint {
+            font-size: 0.68rem;
+            color: var(--mcs-gray);
+            margin-top: 2px;
+        }
+
+        /* Method info panel */
+        .method-info {
+            background: var(--mcs-light-bg);
+            border: 1px solid var(--mcs-border);
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .method-info.hidden { display: none; }
+        .method-info-title {
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .method-info-title i { color: var(--mcs-gold); }
+        .method-info p {
+            font-size: 0.8rem;
+            color: var(--mcs-gray);
+            margin-bottom: 0.8rem;
+            line-height: 1.55;
+        }
+        .account-box {
+            background: var(--mcs-white);
+            border: 1px dashed var(--mcs-gold);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .account-box .label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: var(--mcs-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 2px;
+        }
+        .account-box .value {
+            font-size: 0.95rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            color: var(--mcs-navy);
+            white-space: pre-line;
+        }
+        .copy-btn {
+            background: var(--mcs-gold);
+            color: #0A192F;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.72rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .copy-btn:hover { background: #E6A017; }
+
+        /* ===================== SUMMARY ===================== */
+        .summary-box {
+            background: linear-gradient(135deg, rgba(10,25,47,0.03), rgba(245,176,66,0.08));
+            border: 1px solid rgba(245,176,66,0.25);
+            border-radius: 18px;
+            padding: 1.2rem 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+        .summary-box h3 {
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--mcs-gold);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            font-size: 0.85rem;
+            border-bottom: 1px solid var(--mcs-border);
+        }
+        .summary-row:last-child { border-bottom: none; padding-top: 10px; margin-top: 4px; border-top: 1px solid var(--mcs-border); }
+        .summary-row span:first-child { color: var(--mcs-gray); font-weight: 600; }
+        .summary-row span:last-child { font-weight: 800; font-variant-numeric: tabular-nums; }
+        .summary-row.total span:last-child { color: var(--mcs-gold); font-size: 1.15rem; }
+        .summary-row.balance-after span:last-child { color: var(--mcs-emerald); }
+
+        /* ===================== BUTTONS ===================== */
+        .btn-primary {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 40px;
+            border: none;
+            background: linear-gradient(135deg, var(--mcs-emerald), #1e5a3a);
+            color: #fff;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(44,122,77,0.28);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(44,122,77,0.35);
+        }
+        .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+        .btn-ghost {
+            background: var(--mcs-light-bg);
+            border: 1px solid var(--mcs-border);
+            color: var(--mcs-navy);
+            padding: 11px 18px;
+            border-radius: 40px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.86rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+            width: 100%;
+        }
+        .btn-ghost:hover { border-color: var(--mcs-gold); color: var(--mcs-gold); }
+
+        /* ===================== EMPTY / ERROR STATES ===================== */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1.5rem;
+        }
+        .empty-state .icon {
+            font-size: 2.8rem;
+            color: var(--mcs-green);
+            margin-bottom: 1rem;
+        }
+        .empty-state h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .empty-state p {
+            font-size: 0.9rem;
+            color: var(--mcs-gray);
+            max-width: 420px;
+            margin: 0 auto 1.2rem;
+            line-height: 1.6;
+        }
+
+        /* ===================== MODAL ===================== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal.open { display: flex; }
+        .modal-backdrop {
+            position: absolute; inset: 0;
+            background: rgba(10,25,47,0.75);
+            backdrop-filter: blur(6px);
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-content {
+            position: relative;
+            background: var(--mcs-white);
+            border-radius: 24px;
+            max-width: 480px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.25s ease;
+            padding: 1.8rem;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 12px; right: 12px;
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover { background: var(--mcs-gold); color: #0A192F; }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            text-align: center;
+        }
+        .modal-sub {
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--mcs-gray);
+            margin-bottom: 1.2rem;
+        }
+        .modal-icon {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: rgba(245,176,66,0.15);
+            color: var(--mcs-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin: 0 auto 0.8rem;
+        }
+        .confirm-summary {
+            background: var(--mcs-light-bg);
+            border-radius: 14px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .confirm-summary .row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            padding: 5px 0;
+            border-bottom: 1px solid var(--mcs-border);
+        }
+        .confirm-summary .row:last-child { border-bottom: none; }
+        .confirm-summary .row strong { font-weight: 800; }
+        .confirm-summary .amount-row {
+            display: block;
+            text-align: center;
+            padding: 12px 0 8px;
+        }
+        .confirm-summary .amount-row .label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: var(--mcs-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        .confirm-summary .amount-row .value {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--mcs-gold);
+            font-variant-numeric: tabular-nums;
+        }
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+
+        /* ===================== RECEIPT ===================== */
+        .success-view { display: none; }
+        .success-view.show { display: block; }
+
+        .success-banner {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .success-banner .check-icon {
+            width: 76px; height: 76px;
+            border-radius: 50%;
+            background: var(--mcs-emerald);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin: 0 auto 1rem;
+            box-shadow: 0 12px 30px rgba(44,122,77,0.35);
+        }
+        .success-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin-bottom: 0.3rem;
+        }
+        .success-banner p {
+            font-size: 0.88rem;
+            color: var(--mcs-gray);
+        }
+
+        .receipt {
+            background: var(--mcs-white);
+            border: 2px solid var(--mcs-border);
+            border-radius: 18px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .receipt::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--mcs-gold), var(--mcs-emerald), var(--mcs-gold));
+        }
+
+        .receipt-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px dashed var(--mcs-border);
+            position: relative;
+        }
+        .receipt-logo {
+            width: 60px; height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: rgba(245,176,66,0.1);
+            padding: 4px;
+            flex-shrink: 0;
+        }
+        .receipt-school {
+            flex: 1;
+            min-width: 0;
+        }
+        .receipt-school h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            color: var(--mcs-navy);
+            margin-bottom: 3px;
+        }
+        .receipt-school p {
+            font-size: 0.72rem;
+            color: var(--mcs-gray);
+            line-height: 1.4;
+        }
+
+        /* Verified stamp */
+        .verified-stamp {
+            position: absolute;
+            right: 0; top: -8px;
+            width: 78px; height: 78px;
+            border: 3px solid var(--mcs-gold);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-14deg);
+            opacity: 0.9;
+            font-weight: 900;
+            color: var(--mcs-gold);
+            background: rgba(245,176,66,0.06);
+            text-align: center;
+            line-height: 1;
+            padding: 6px;
+            box-shadow: 0 0 0 2px rgba(245,176,66,0.15);
+        }
+        .verified-stamp .top {
+            font-size: 0.58rem;
+            letter-spacing: 0.8px;
+            margin-bottom: 2px;
+        }
+        .verified-stamp .mid {
+            font-size: 0.92rem;
+            font-weight: 900;
+            margin-bottom: 2px;
+        }
+        .verified-stamp .bot {
+            font-size: 0.5rem;
+            letter-spacing: 0.6px;
+        }
+
+        .receipt-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: var(--mcs-navy);
+            margin: 1.2rem 0 1rem;
+            padding: 0.6rem 0;
+            background: rgba(10,25,47,0.04);
+            border-radius: 10px;
+        }
+
+        .receipt-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--mcs-border);
+        }
+        .receipt-meta-item .label {
+            font-size: 0.62rem;
+            font-weight: 800;
+            color: var(--mcs-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+        .receipt-meta-item .value {
+            font-size: 0.82rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            word-break: break-all;
+        }
+        .receipt-meta-item .value.code {
+            font-family: 'Courier New', monospace;
+            color: var(--mcs-gold);
+            font-size: 0.78rem;
+        }
+
+        .receipt-section {
+            margin-bottom: 1.2rem;
+        }
+        .receipt-section h3 {
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--mcs-gold);
+            margin-bottom: 0.5rem;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--mcs-border);
+        }
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 5px 0;
+            font-size: 0.82rem;
+            border-bottom: 1px dotted rgba(0,0,0,0.05);
+        }
+        .receipt-row:last-child { border-bottom: none; }
+        .receipt-row span:first-child {
+            color: var(--mcs-gray);
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .receipt-row strong {
+            font-weight: 800;
+            text-align: right;
+            word-break: break-word;
+        }
+        .receipt-row.amount {
+            background: rgba(245,176,66,0.08);
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin: 4px 0;
+            border-bottom: none;
+        }
+        .receipt-row.amount strong {
+            color: var(--mcs-gold);
+            font-size: 1.1rem;
+            font-variant-numeric: tabular-nums;
+        }
+        .receipt-row.balance {
+            background: rgba(44,122,77,0.08);
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-top: 4px;
+            border-bottom: none;
+        }
+        .receipt-row.balance strong {
+            color: var(--mcs-emerald);
+            font-size: 1rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .receipt-verified {
+            background: rgba(16,185,129,0.08);
+            border: 1px solid rgba(16,185,129,0.3);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 1rem 0;
+            font-size: 0.82rem;
+            color: var(--mcs-gray);
+            line-height: 1.5;
+        }
+        .receipt-verified i {
+            color: var(--mcs-green);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .receipt-verified strong {
+            color: var(--mcs-navy);
+            display: block;
+            margin-bottom: 2px;
+        }
+        .receipt-verified code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.72rem;
+            background: var(--mcs-white);
+            padding: 1px 6px;
+            border-radius: 4px;
+            color: var(--mcs-gold);
+            font-weight: 700;
+        }
+
+        .receipt-signature {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+        }
+        .signature-line {
+            border-top: 1px solid var(--mcs-gray);
+            padding-top: 4px;
+            font-size: 0.7rem;
+            color: var(--mcs-gray);
+            text-align: center;
+        }
+
+        .receipt-footer {
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--mcs-border);
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--mcs-gray);
+            line-height: 1.5;
+        }
+        .receipt-footer code {
+            font-family: 'Courier New', monospace;
+            color: var(--mcs-gold);
+            font-weight: 700;
+        }
+
+        .receipt-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-top: 1.5rem;
+        }
+        @media (max-width: 600px) {
+            .receipt-actions { grid-template-columns: 1fr; }
+            .verified-stamp { width: 64px; height: 64px; top: -4px; right: -4px; }
+            .verified-stamp .mid { font-size: 0.78rem; }
+            .receipt { padding: 1.4rem; }
+            .receipt-header { flex-direction: column; align-items: flex-start; }
+        }
+
+        /* ===================== PRINT ===================== */
+        @media print {
+            #mcs-header, #mcs-footer, #mcs-a11y-toolbar, #mcs-toast,
+            .payment-hero, .back-link, .no-print, .modal, .success-banner,
+            #formView, .receipt-actions {
+                display: none !important;
+            }
+            body { background: #fff !important; color: #000 !important; margin: 0; padding: 0; }
+            .container { max-width: 100%; padding: 0; }
+            .payment-main { padding: 0; }
+            .card { box-shadow: none !important; border: none !important; border-radius: 0 !important; padding: 0 !important; max-width: 100%; }
+            .receipt { box-shadow: none !important; border: 1px solid #ccc !important; page-break-inside: avoid; }
+            .success-view { display: block !important; }
+            @page { margin: 12mm; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+<header id="mcs-header"></header>
+
+<main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="payment-hero no-print">
+        <div class="container">
+            <h1>Secure Fee Payment</h1>
+            <p class="lead">Pay via TeleBirr, CBE Birr, M-Pesa or Bank Transfer</p>
+        </div>
+    </section>
+
+    <!-- ===================== MAIN ===================== -->
+    <section class="payment-main">
+        <div class="container">
+
+            <!-- Form view -->
+            <div id="formView">
+                <a href="parent-dashboard.html" class="back-link no-print">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+
+                <div class="card" id="paymentCard">
+                    <div class="empty-state" id="loadingState">
+                        <i class="fas fa-spinner fa-spin icon" style="color: var(--mcs-gold);" aria-hidden="true"></i>
+                        <p>Loading payment details…</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success view -->
+            <div id="successView" class="success-view">
+                <div class="success-banner no-print">
+                    <div class="check-icon"><i class="fas fa-check" aria-hidden="true"></i></div>
+                    <h2>Payment Recorded</h2>
+                    <p>Your receipt is ready to print or download.</p>
+                </div>
+
+                <div class="receipt" id="receipt"></div>
+
+                <div class="receipt-actions no-print">
+                    <button type="button" class="btn-ghost" id="printBtn">
+                        <i class="fas fa-print" aria-hidden="true"></i> Print
+                    </button>
+                    <button type="button" class="btn-ghost" id="downloadPdfBtn">
+                        <i class="fas fa-file-pdf" aria-hidden="true"></i> Download PDF
+                    </button>
+                    <a href="parent-dashboard.html" class="btn-ghost" style="text-decoration:none;">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Dashboard
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer id="mcs-footer"></footer>
+
+<!-- ===================== CONFIRM MODAL ===================== -->
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-content">
+        <button type="button" class="modal-close" data-close aria-label="Close">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+        <div class="modal-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+        <h2 class="modal-title" id="confirmModalTitle">Confirm Payment</h2>
+        <p class="modal-sub">Review the details below before recording your payment.</p>
+        <div class="confirm-summary" id="confirmSummary"></div>
+        <div class="modal-actions">
+            <button type="button" class="btn-ghost" data-close>
+                <i class="fas fa-times" aria-hidden="true"></i> Cancel
+            </button>
+            <button type="button" class="btn-primary" id="confirmPayBtn" style="width: 100%;">
+                <i class="fas fa-check" aria-hidden="true"></i> Confirm &amp; Pay
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+/* ============================================================
+   MCS FEE PAYMENT — payment.html
+   Depends on: app.js (MCS namespace) + jsPDF
+   Reads:  mcs:parent:session / mcs_parent_session
+           mcs:parents / mcs_parent_accounts
+           mcs:students / mcs_master_students
+           mcs:fees / mcs_fee_records
+   Writes: mcs:fees + mcs_fee_records (mirror)
+           mcs:admin:audit
+   ============================================================ */
+(function () {
+    'use strict';
+
+    if (typeof MCS === 'undefined') {
+        document.body.innerHTML =
+            '<div style="padding:3rem; text-align:center; font-family:sans-serif;">' +
+            '<h2>Configuration error</h2>' +
+            '<p>This page requires <code>app.js</code> in the same folder.</p></div>';
+        return;
+    }
+
+    const $ = MCS.$;
+    const $$ = MCS.$$;
+    const esc = MCS.escapeHTML;
+    const toast = MCS.toast;
+
+    /* ---------- CONSTANTS ---------- */
+    const KEYS = {
+        session: ['mcs:parent:session', 'mcs_parent_session'],
+        parents: ['mcs:parents', 'mcs_parent_accounts'],
+        students: ['mcs:students', 'mcs_master_students'],
+        fees: ['mcs:fees', 'mcs_fee_records'],
+        audit: 'mcs:admin:audit'
+    };
+    const VERIFICATION_SALT = 'MCS-VERIFY-2026';
+    const SESSION_TTL_MS = 30 * 60 * 1000;
+
+    /* ---------- PAYMENT METHODS ---------- */
+    // NOTE: Replace these demo account numbers with real school accounts before going live.
+    const PAYMENT_METHODS = [
+        {
+            key: 'TeleBirr',
+            label: 'TeleBirr',
+            icon: 'fa-mobile-alt',
+            hint: 'Mobile money',
+            accountLabel: 'Send to this TeleBirr number',
+            accountNumber: '+251 911 223 344',
+            accountCopy: '+251911223344',
+            referenceLabel: 'TeleBirr Receipt Reference',
+            referencePlaceholder: 'e.g., TB-1234567890'
+        },
+        {
+            key: 'CBE Birr',
+            label: 'CBE Birr',
+            icon: 'fa-university',
+            hint: 'CBE mobile wallet',
+            accountLabel: 'Send to this CBE Birr account',
+            accountNumber: 'CBE-1000-1234-5678',
+            accountCopy: 'CBE100012345678',
+            referenceLabel: 'CBE Birr Transaction ID',
+            referencePlaceholder: 'e.g., CBE-1234567890'
+        },
+        {
+            key: 'M-Pesa',
+            label: 'M-Pesa',
+            icon: 'fa-exchange-alt',
+            hint: 'Safaricom wallet',
+            accountLabel: 'Send to this M-Pesa number',
+            accountNumber: '+251 911 223 345',
+            accountCopy: '+251911223345',
+            referenceLabel: 'M-Pesa Reference',
+            referencePlaceholder: 'e.g., MP-1234567890'
+        },
+        {
+            key: 'Bank Transfer',
+            label: 'Bank Transfer',
+            icon: 'fa-building-columns',
+            hint: 'Direct deposit',
+            accountLabel: 'School bank account',
+            accountNumber: 'Commercial Bank of Ethiopia\nAccount: 1000-1234-5678-9012\nBranch: Meki Main',
+            accountCopy: '1000123456789012',
+            referenceLabel: 'Bank Transfer Reference',
+            referencePlaceholder: 'e.g., Bank transaction ID'
+        }
+    ];
+
+    /* ---------- STATE ---------- */
+    let session = null;
+    let parent = null;
+    let student = null;
+    let fee = null;
+    let balance = 0;
+    let previousBalance = 0;
+    let selectedMethod = null;
+    let lastReceipt = null;
+    let lastSnapshot = null;
+
+    /* ============================================================
+       HELPERS
+       ============================================================ */
+    function formatCurrency(n) {
+        const num = Number(n) || 0;
+        return num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function initials(name) {
+        return String(name || '?').trim().split(/\s+/).slice(0, 2)
+            .map(w => w[0] || '').join('').toUpperCase();
+    }
+
+    function numberToWords(n) {
+        n = Math.floor(Math.abs(Number(n) || 0));
+        if (n === 0) return 'zero';
+        const ones = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+            'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
+            'seventeen', 'eighteen', 'nineteen'];
+        const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+        function below1000(x) {
+            if (x < 20) return ones[x];
+            if (x < 100) return tens[Math.floor(x / 10)] + (x % 10 ? '-' + ones[x % 10] : '');
+            return ones[Math.floor(x / 100)] + ' hundred' + (x % 100 ? ' ' + below1000(x % 100) : '');
+        }
+        function below1M(x) {
+            if (x < 1000) return below1000(x);
+            return below1000(Math.floor(x / 1000)) + ' thousand' + (x % 1000 ? ' ' + below1000(x % 1000) : '');
+        }
+        function below1B(x) {
+            if (x < 1000000) return below1M(x);
+            return below1M(Math.floor(x / 1000000)) + ' million' + (x % 1000000 ? ' ' + below1M(x % 1000000) : '');
+        }
+        if (n < 1000000000) return below1B(n);
+        return below1B(Math.floor(n / 1000000000)) + ' billion' + (n % 1000000000 ? ' ' + below1B(n % 1000000000) : '');
+    }
+
+    function amountInWords(amount) {
+        const whole = Math.floor(amount);
+        const cents = Math.round((amount - whole) * 100);
+        const words = numberToWords(whole) + ' birr';
+        return cents > 0 ? `${words} and ${cents}/100` : `${words} only`;
+    }
+
+    function generateTxnId() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+        return `TXN-${y}${m}${d}-${rand}`;
+    }
+
+    function verificationCode(txnId, amount) {
+        const str = `${txnId}|${amount}|${VERIFICATION_SALT}`;
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+            hash = ((hash << 5) - hash) + str.charCodeAt(i);
+            hash |= 0;
+        }
+        return 'VER-' + Math.abs(hash).toString(36).toUpperCase().padStart(8, '0');
+    }
+
+    function pushAudit(action, detail) {
+        try {
+            const audit = JSON.parse(localStorage.getItem(KEYS.audit) || '[]');
+            audit.push({
+                action,
+                detail: detail || {},
+                at: Date.now(),
+                by: 'parent',
+                actor: session?.parentId
+            });
+            localStorage.setItem(KEYS.audit, JSON.stringify(audit.slice(-1000)));
+        } catch {}
+    }
+
+    /* ============================================================
+       SESSION + DATA VERIFICATION
+       ============================================================ */
+    function verifyAccess() {
+        // Session
+        session = MCS.readFirst(KEYS.session, null);
+        if (!session || (session.expiresAt && session.expiresAt < Date.now())) {
+            window.location.href = 'parent-login.html';
+            return false;
+        }
+
+        // Parent
+        const parents = MCS.readFirst(KEYS.parents, []) || [];
+        parent = parents.find(p => p.id === session.parentId);
+        if (!parent) {
+            window.location.href = 'parent-login.html';
+            return false;
+        }
+
+        // Student from URL
+        const params = new URLSearchParams(window.location.search);
+        const studentId = params.get('studentId');
+        if (!studentId) {
+            window.location.href = 'parent-dashboard.html';
+            return false;
+        }
+        if (!(parent.linkedStudents || []).includes(studentId)) {
+            window.location.href = 'parent-dashboard.html';
+            return false;
+        }
+
+        // Student record
+        const students = MCS.readFirst(KEYS.students, []) || [];
+        student = students.find(s => s.id === studentId);
+        if (!student) {
+            showErrorState('Student Not Found',
+                'We could not find this student in our records. Please contact the school office.');
+            return false;
+        }
+
+        // Fee record
+        const fees = MCS.readFirst(KEYS.fees, {}) || {};
+        fee = fees[student.id] || { totalFee: 0, paid: 0, status: 'Unpaid', transactions: [] };
+        previousBalance = (Number(fee.totalFee) || 0) - (Number(fee.paid) || 0);
+        balance = Math.max(0, previousBalance);
+
+        return true;
+    }
+
+    /* ============================================================
+       ERROR STATE
+       ============================================================ */
+    function showErrorState(title, message) {
+        $('#paymentCard').innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-exclamation-triangle icon" style="color: var(--mcs-amber);" aria-hidden="true"></i>
+                <h2>${esc(title)}</h2>
+                <p>${esc(message)}</p>
+                <a href="parent-dashboard.html" class="btn-primary" style="text-decoration: none; max-width: 280px; margin: 0 auto;">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                    Back to Dashboard
+                </a>
+            </div>
+        `;
+    }
+
+    /* ============================================================
+       RENDER — MAIN FORM
+       ============================================================ */
+    function renderForm() {
+        // No fee record at all — nothing to pay
+        if (!fee || (!fee.totalFee && !fee.paid)) {
+            $('#paymentCard').innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-file-invoice icon" style="color: var(--mcs-blue);" aria-hidden="true"></i>
+                    <h2>No Fee Record Yet</h2>
+                    <p>We don't have a fee record for <strong>${esc(student.name)}</strong> yet. Once the school finance office registers the fees, you'll be able to pay here.</p>
+                    <p>Questions? Contact the finance office at <a href="mailto:info@mcsmeki.edu.et" style="color: var(--mcs-gold); font-weight: 700;">info@mcsmeki.edu.et</a>.</p>
+                    <a href="parent-dashboard.html" class="btn-primary" style="text-decoration: none; max-width: 280px; margin: 1rem auto 0;">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        Back to Dashboard
+                    </a>
+                </div>
+            `;
+            return;
+        }
+
+        // All fees paid
+        if (balance <= 0) {
+            $('#paymentCard').innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-check-circle icon" aria-hidden="true"></i>
+                    <h2>All Fees Paid</h2>
+                    <p>Great news — <strong>${esc(student.name)}</strong> has no outstanding balance. Thank you for your payment!</p>
+                    <p style="font-size: 0.78rem; margin-top: 0.5rem;">Paid to date: <strong>${formatCurrency(fee.paid)} ETB</strong></p>
+                    <a href="parent-dashboard.html" class="btn-primary" style="text-decoration: none; max-width: 280px; margin: 1rem auto 0;">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        Back to Dashboard
+                    </a>
+                </div>
+            `;
+            return;
+        }
+
+        // Render full form
+        $('#paymentCard').innerHTML = `
+            <div class="student-banner">
+                <div class="student-avatar" aria-hidden="true">${esc(initials(student.name))}</div>
+                <div class="student-details">
+                    <h2>${esc(student.name)}</h2>
+                    <div class="meta">
+                        <span><i class="fas fa-id-card" aria-hidden="true"></i> ${esc(student.id)}</span>
+                        <span><i class="fas fa-graduation-cap" aria-hidden="true"></i> Grade ${esc(student.grade)}${student.stream ? ' · ' + esc(student.stream) : ''}</span>
+                    </div>
+                </div>
+                <div class="balance-badge">
+                    <div class="label">Balance Due</div>
+                    <div class="value">${formatCurrency(balance)} ETB</div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-section-title"><i class="fas fa-coins" aria-hidden="true"></i> Amount</div>
+                <div class="field">
+                    <label for="amountInput">Amount to pay (ETB) <span class="req">*</span></label>
+                    <div class="amount-row">
+                        <input type="number" id="amountInput" min="1" step="1"
+                               max="${balance}" value="${balance}" required
+                               aria-describedby="amountHint amountError">
+                        <button type="button" class="quick-fill" id="payFullBtn">
+                            <i class="fas fa-check-double" aria-hidden="true"></i> Full Balance
+                        </button>
+                    </div>
+                    <div id="amountHint" class="field-hint">
+                        Maximum: ${formatCurrency(balance)} ETB. Minimum: 1 ETB.
+                    </div>
+                    <div class="field-error" id="amountError"></div>
+                </div>
+
+                <div class="field">
+                    <label for="reasonSelect">Payment reason <span class="req">*</span></label>
+                    <select id="reasonSelect" required>
+                        <option value="Tuition Fee">Tuition Fee</option>
+                        <option value="Registration Fee">Registration Fee</option>
+                        <option value="Bus Fee">School Bus</option>
+                        <option value="Lunch Programme">Lunch Programme</option>
+                        <option value="Uniform Set">Uniform Set</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="notesInput">Notes (optional)</label>
+                    <textarea id="notesInput" rows="2" placeholder="e.g., Term 2 payment for Grade 9" maxlength="200"></textarea>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-section-title"><i class="fas fa-credit-card" aria-hidden="true"></i> Payment Method</div>
+                <div class="methods-grid" id="methodsGrid" role="radiogroup" aria-label="Payment method">
+                    ${PAYMENT_METHODS.map(m => `
+                        <button type="button" class="method-card" data-method="${esc(m.key)}"
+                                role="radio" aria-checked="false">
+                            <i class="fas ${m.icon} icon" aria-hidden="true"></i>
+                            <span class="name">${esc(m.label)}</span>
+                            <span class="hint">${esc(m.hint)}</span>
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div class="method-info hidden" id="methodInfo"></div>
+
+                <div class="field" id="referenceField" style="display: none;">
+                    <label for="referenceInput" id="referenceLabel">Reference <span class="req">*</span></label>
+                    <input type="text" id="referenceInput" placeholder="Enter the transaction reference from your receipt" autocomplete="off" spellcheck="false">
+                    <div class="field-error" id="referenceError"></div>
+                    <div class="field-hint">
+                        After sending the money to the school account shown above, enter the transaction reference from your payment app here.
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-box" id="summaryBox">
+                <h3><i class="fas fa-receipt" aria-hidden="true"></i> Summary</h3>
+                <div id="summaryContent"></div>
+            </div>
+
+            <button type="button" class="btn-primary" id="continueBtn">
+                <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                Continue to Confirm
+            </button>
+        `;
+
+        selectedMethod = null;
+        wireForm();
+        updateSummary();
+    }
+
+    /* ============================================================
+       FORM WIRING
+       ============================================================ */
+    function wireForm() {
+        // Amount input
+        const amountInput = $('#amountInput');
+        const amountError = $('#amountError');
+        amountInput.addEventListener('input', () => {
+            const val = parseFloat(amountInput.value);
+            amountError.classList.remove('show');
+            amountInput.classList.remove('error');
+            if (isNaN(val) || val <= 0) {
+                amountError.textContent = 'Amount must be greater than 0.';
+                amountError.classList.add('show');
+                amountInput.classList.add('error');
+            } else if (val > balance) {
+                amountError.textContent = `Amount cannot exceed the balance due (${formatCurrency(balance)} ETB).`;
+                amountError.classList.add('show');
+                amountInput.classList.add('error');
+            }
+            updateSummary();
+        });
+
+        $('#payFullBtn').addEventListener('click', () => {
+            amountInput.value = balance;
+            amountInput.dispatchEvent(new Event('input'));
+            amountInput.focus();
+        });
+
+        // Reason + notes
+        $('#reasonSelect').addEventListener('change', updateSummary);
+        $('#notesInput').addEventListener('input', updateSummary);
+
+        // Methods
+        $$('#methodsGrid .method-card').forEach(card => {
+            card.addEventListener('click', () => {
+                $$('#methodsGrid .method-card').forEach(c => {
+                    c.classList.remove('selected');
+                    c.setAttribute('aria-checked', 'false');
+                });
+                card.classList.add('selected');
+                card.setAttribute('aria-checked', 'true');
+                selectedMethod = PAYMENT_METHODS.find(m => m.key === card.dataset.method);
+                renderMethodInfo();
+                updateSummary();
+            });
+        });
+
+        // Reference input clears errors
+        $('#referenceInput').addEventListener('input', () => {
+            $('#referenceInput').classList.remove('error');
+            $('#referenceError').classList.remove('show');
+        });
+
+        // Continue
+        $('#continueBtn').addEventListener('click', handleContinue);
+    }
+
+    function renderMethodInfo() {
+        const box = $('#methodInfo');
+        const refField = $('#referenceField');
+        if (!selectedMethod) {
+            box.classList.add('hidden');
+            refField.style.display = 'none';
+            return;
+        }
+
+        box.classList.remove('hidden');
+        box.innerHTML = `
+            <div class="method-info-title">
+                <i class="fas ${selectedMethod.icon}" aria-hidden="true"></i>
+                Pay via ${esc(selectedMethod.label)}
+            </div>
+            <p>Send the amount to the school account below, then enter the reference number from your payment app.</p>
+            <div class="account-box">
+                <div>
+                    <div class="label">${esc(selectedMethod.accountLabel)}</div>
+                    <div class="value">${esc(selectedMethod.accountNumber)}</div>
+                </div>
+                <button type="button" class="copy-btn" data-copy="${esc(selectedMethod.accountCopy)}">
+                    <i class="fas fa-copy" aria-hidden="true"></i> Copy
+                </button>
+            </div>
+        `;
+
+        // Copy button
+        box.querySelector('.copy-btn').addEventListener('click', (e) => {
+            const text = e.currentTarget.dataset.copy;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(
+                    () => toast('Account number copied'),
+                    () => toast('Copy failed — copy manually: ' + text, true)
+                );
+            } else {
+                toast('Copy manually: ' + text, true);
+            }
+        });
+
+        // Show reference field with method-specific label
+        refField.style.display = '';
+        $('#referenceLabel').innerHTML = `${esc(selectedMethod.referenceLabel)} <span class="req">*</span>`;
+        $('#referenceInput').placeholder = selectedMethod.referencePlaceholder;
+    }
+
+    /* ============================================================
+       LIVE SUMMARY
+       ============================================================ */
+    function getCurrentAmount() {
+        const v = parseFloat($('#amountInput')?.value);
+        return isNaN(v) || v <= 0 || v > balance ? 0 : v;
+    }
+
+    function updateSummary() {
+        const amount = getCurrentAmount();
+        const newBalance = Math.max(0, balance - amount);
+        const summaryEl = $('#summaryContent');
+        if (!summaryEl) return;
+
+        summaryEl.innerHTML = `
+            <div class="summary-row">
+                <span>Student</span>
+                <span>${esc(student.name)}</span>
+            </div>
+            <div class="summary-row">
+                <span>Method</span>
+                <span>${selectedMethod ? esc(selectedMethod.label) : '— Not selected —'}</span>
+            </div>
+            <div class="summary-row">
+                <span>Reason</span>
+                <span>${esc($('#reasonSelect')?.value || '—')}</span>
+            </div>
+            <div class="summary-row balance-after">
+                <span>Balance after</span>
+                <span>${formatCurrency(newBalance)} ETB</span>
+            </div>
+            <div class="summary-row total">
+                <span>You are paying</span>
+                <span>${formatCurrency(amount)} ETB</span>
+            </div>
+        `;
+    }
+
+    /* ============================================================
+       CONTINUE → VALIDATE → CONFIRM MODAL
+       ============================================================ */
+    function handleContinue() {
+        // Clear all errors
+        $$('.field-error').forEach(e => e.classList.remove('show'));
+        $$('.field input.error').forEach(e => e.classList.remove('error'));
+
+        const amount = parseFloat($('#amountInput').value);
+        const reason = $('#reasonSelect').value;
+        const notes = $('#notesInput').value.trim();
+        const reference = $('#referenceInput').value.trim();
+
+        // Validate amount
+        if (isNaN(amount) || amount <= 0) {
+            const err = $('#amountError');
+            err.textContent = 'Please enter an amount greater than 0.';
+            err.classList.add('show');
+            $('#amountInput').classList.add('error');
+            $('#amountInput').focus();
+            return;
+        }
+        if (amount > balance) {
+            const err = $('#amountError');
+            err.textContent = `Amount cannot exceed the balance due (${formatCurrency(balance)} ETB).`;
+            err.classList.add('show');
+            $('#amountInput').classList.add('error');
+            $('#amountInput').focus();
+            return;
+        }
+
+        // Validate method
+        if (!selectedMethod) {
+            toast('Please select a payment method.', true);
+            $('#methodsGrid').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+
+        // Validate reference
+        if (!reference) {
+            const err = $('#referenceError');
+            err.textContent = `Please enter the ${selectedMethod.referenceLabel}.`;
+            err.classList.add('show');
+            $('#referenceInput').classList.add('error');
+            $('#referenceInput').focus();
+            return;
+        }
+        if (reference.length < 4) {
+            const err = $('#referenceError');
+            err.textContent = 'Reference is too short — please check it.';
+            err.classList.add('show');
+            $('#referenceInput').classList.add('error');
+            $('#referenceInput').focus();
+            return;
+        }
+
+        // Show confirmation modal
+        const newBalance = Math.max(0, balance - amount);
+        $('#confirmSummary').innerHTML = `
+            <div class="amount-row">
+                <div class="label">You are paying</div>
+                <div class="value">${formatCurrency(amount)} ETB</div>
+            </div>
+            <div class="row"><span>Student</span><strong>${esc(student.name)}</strong></div>
+            <div class="row"><span>Method</span><strong>${esc(selectedMethod.label)}</strong></div>
+            <div class="row"><span>Reference</span><strong>${esc(reference)}</strong></div>
+            <div class="row"><span>Reason</span><strong>${esc(reason)}</strong></div>
+            <div class="row"><span>Balance after</span><strong>${formatCurrency(newBalance)} ETB</strong></div>
+            ${notes ? `<div class="row"><span>Notes</span><strong>${esc(notes)}</strong></div>` : ''}
+        `;
+
+        MCS.openModal('confirmModal');
+    }
+
+    /* ============================================================
+       CONFIRM PAYMENT
+       ============================================================ */
+    $('#confirmPayBtn').addEventListener('click', processPayment);
+
+    function processPayment() {
+        const amount = parseFloat($('#amountInput').value);
+        const reason = $('#reasonSelect').value;
+        const notes = $('#notesInput').value.trim();
+        const reference = $('#referenceInput').value.trim();
+
+        if (!selectedMethod || !amount || !reference) {
+            MCS.closeModal('confirmModal');
+            toast('Please complete the form first.', true);
+            return;
+        }
+
+        const txnId = generateTxnId();
+        const verCode = verificationCode(txnId, amount);
+        const now = new Date();
+
+        // Load fees from storage
+        const fees = MCS.readFirst(KEYS.fees, {}) || {};
+        if (!fees[student.id]) {
+            fees[student.id] = { totalFee: 0, paid: 0, status: 'Unpaid', transactions: [] };
+        }
+
+        const previousPaid = Number(fees[student.id].paid) || 0;
+        const previousBal = (Number(fees[student.id].totalFee) || 0) - previousPaid;
+
+        fees[student.id].paid = previousPaid + amount;
+        fees[student.id].status = fees[student.id].paid >= fees[student.id].totalFee
+            ? 'Paid'
+            : fees[student.id].paid > 0 ? 'Partial' : 'Unpaid';
+
+        const transaction = {
+            id: txnId,
+            date: now.toISOString(),
+            amount: amount,
+            method: selectedMethod.key,
+            methodLabel: selectedMethod.label,
+            reason: reason,
+            notes: notes,
+            reference: reference,
+            status: 'Completed',
+            parentId: parent.id,
+            parentName: parent.name,
+            studentId: student.id,
+            studentName: student.name,
+            verificationCode: verCode,
+            balanceBefore: previousBal,
+            balanceAfter: (Number(fees[student.id].totalFee) || 0) - fees[student.id].paid,
+            recordedBy: 'parent-portal'
+        };
+
+        if (!Array.isArray(fees[student.id].transactions)) {
+            fees[student.id].transactions = [];
+        }
+        fees[student.id].transactions.push(transaction);
+
+        // Write to both key variants
+        MCS.writeBoth(KEYS.fees, fees);
+
+        // Audit log
+        pushAudit('parent:payment_completed', {
+            parentId: parent.id,
+            parentName: parent.name,
+            studentId: student.id,
+            studentName: student.name,
+            amount: amount,
+            method: selectedMethod.key,
+            txnId: txnId,
+            verCode: verCode,
+            reason: reason
+        });
+
+        // Update local balance
+        balance = Math.max(0, (Number(fees[student.id].totalFee) || 0) - fees[student.id].paid);
+        previousBalance = previousBal;
+
+        // Store receipt data
+        lastReceipt = {
+            transaction,
+            parent,
+            student,
+            school: MCS.MCS_DATA.school,
+            generatedAt: now
+        };
+
+        // Close modal + show success
+        MCS.closeModal('confirmModal');
+        showSuccess();
+    }
+
+    /* ============================================================
+       SUCCESS VIEW + RECEIPT
+       ============================================================ */
+    function showSuccess() {
+        $('#formView').style.display = 'none';
+        $('#successView').classList.add('show');
+        buildReceipt();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        toast('Payment recorded — receipt ready');
+    }
+
+    function buildReceipt() {
+        const r = lastReceipt;
+        const t = r.transaction;
+        const s = r.school;
+        const logoUrl = 'photo/Logo.jpg';
+        const placeholder = 'https://placehold.co/200x200/0A192F/F5B042?text=MCS';
+
+        const dt = new Date(t.date);
+        const dateStr = dt.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+        const timeStr = dt.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+
+        $('#receipt').innerHTML = `
+            <div class="receipt-header">
+                <img class="receipt-logo" src="${logoUrl}" alt="MCS crest"
+                     onerror="this.onerror=null;this.src='${placeholder}'">
+                <div class="receipt-school">
+                    <h1>${esc(s.name.toUpperCase())}</h1>
+                    <p>${esc(s.location)}</p>
+                    <p>${esc(s.email)} · ${esc(s.phone)}</p>
+                </div>
+                <div class="verified-stamp" aria-hidden="true">
+                    <div class="top">VERIFIED</div>
+                    <div class="mid">MCS</div>
+                    <div class="bot">OFFICIAL</div>
+                </div>
+            </div>
+
+            <div class="receipt-title">OFFICIAL PAYMENT RECEIPT</div>
+
+            <div class="receipt-meta">
+                <div class="receipt-meta-item">
+                    <div class="label">Transaction ID</div>
+                    <div class="value code">${esc(t.id)}</div>
+                </div>
+                <div class="receipt-meta-item">
+                    <div class="label">Verification</div>
+                    <div class="value code">${esc(t.verificationCode)}</div>
+                </div>
+                <div class="receipt-meta-item">
+                    <div class="label">Date</div>
+                    <div class="value">${esc(dateStr)}</div>
+                </div>
+                <div class="receipt-meta-item">
+                    <div class="label">Time</div>
+                    <div class="value">${esc(timeStr)}</div>
+                </div>
+            </div>
+
+            <div class="receipt-section">
+                <h3>Received from</h3>
+                <div class="receipt-row">
+                    <span>Parent / Guardian</span>
+                    <strong>${esc(r.parent.name)}</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Email</span>
+                    <strong>${esc(r.parent.email || '—')}</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Phone</span>
+                    <strong>${esc(r.parent.phone || '—')}</strong>
+                </div>
+            </div>
+
+            <div class="receipt-section">
+                <h3>For student</h3>
+                <div class="receipt-row">
+                    <span>Full name</span>
+                    <strong>${esc(r.student.name)}</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Student ID</span>
+                    <strong>${esc(r.student.id)}</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Grade</span>
+                    <strong>${esc(r.student.grade)}${r.student.stream ? ' · ' + esc(r.student.stream) : ''}</strong>
+                </div>
+            </div>
+
+            <div class="receipt-section">
+                <h3>Payment details</h3>
+                <div class="receipt-row amount">
+                    <span>Amount paid</span>
+                    <strong>${formatCurrency(t.amount)} ETB</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Amount in words</span>
+                    <strong>${esc(amountInWords(t.amount))}</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Payment method</span>
+                    <strong>${esc(t.methodLabel)}</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Reference</span>
+                    <strong>${esc(t.reference)}</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Reason</span>
+                    <strong>${esc(t.reason)}</strong>
+                </div>
+                ${t.notes ? `<div class="receipt-row"><span>Notes</span><strong>${esc(t.notes)}</strong></div>` : ''}
+            </div>
+
+            <div class="receipt-section">
+                <h3>Account summary</h3>
+                <div class="receipt-row">
+                    <span>Previous balance</span>
+                    <strong>${formatCurrency(t.balanceBefore)} ETB</strong>
+                </div>
+                <div class="receipt-row">
+                    <span>Amount paid</span>
+                    <strong>${formatCurrency(t.amount)} ETB</strong>
+                </div>
+                <div class="receipt-row balance">
+                    <span>New balance</span>
+                    <strong>${formatCurrency(t.balanceAfter)} ETB</strong>
+                </div>
+            </div>
+
+            <div class="receipt-verified">
+                <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                <div>
+                    <strong>Verified by Meki Catholic School</strong>
+                    This receipt is computer-generated. No physical signature is required.
+                    Verification code: <code>${esc(t.verificationCode)}</code>
+                </div>
+            </div>
+
+            <div class="receipt-signature">
+                <div class="signature-line">Registrar's signature</div>
+                <div class="signature-line">Date</div>
+            </div>
+
+            <div class="receipt-footer">
+                <p>Verify online at <code>mcsmeki.edu.et/verify/${esc(t.id)}</code></p>
+                <p style="margin-top: 4px;">This receipt was generated on ${esc(new Date().toLocaleString())} from the MCS Parent Portal.</p>
+            </div>
+        `;
+    }
+
+    /* ============================================================
+       RECEIPT ACTIONS
+       ============================================================ */
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('#printBtn')) {
+            window.print();
+        }
+        if (e.target.closest('#downloadPdfBtn')) {
+            downloadPDF();
+        }
+    });
+
+    /* ============================================================
+       PDF GENERATION
+       ============================================================ */
+    async function logoToBase64(url) {
+        return new Promise((resolve) => {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => {
+                try {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    canvas.getContext('2d').drawImage(img, 0, 0);
+                    resolve(canvas.toDataURL('image/png'));
+                } catch {
+                    resolve(null);
+                }
+            };
+            img.onerror = () => resolve(null);
+            img.src = url;
+        });
+    }
+
+    async function downloadPDF() {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+            toast('PDF library not loaded — check your connection.', true);
+            return;
+        }
+        if (!lastReceipt) {
+            toast('No receipt data available.', true);
+            return;
+        }
+
+        const btn = $('#downloadPdfBtn');
+        btn.disabled = true;
+
+        try {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+            const pageW = doc.internal.pageSize.getWidth();
+            const pageH = doc.internal.pageSize.getHeight();
+            const margin = 15;
+
+            const r = lastReceipt;
+            const t = r.transaction;
+            const s = r.school;
+            const dt = new Date(t.date);
+
+            // Header band
+            doc.setFillColor(10, 25, 47);
+            doc.rect(0, 0, pageW, 42, 'F');
+
+            // Logo — try real image first
+            const logoData = await logoToBase64('photo/Logo.jpg');
+            if (logoData) {
+                try {
+                    doc.addImage(logoData, 'PNG', margin, 9, 24, 24);
+                } catch {
+                    // fallback below
+                }
+            }
+            // Fallback text logo (drawn regardless if no image)
+            if (!logoData) {
+                doc.setFillColor(245, 176, 66);
+                doc.circle(margin + 12, 21, 12, 'F');
+                doc.setTextColor(10, 25, 47);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(10);
+                doc.text('MCS', margin + 12, 23.5, { align: 'center' });
+            }
+
+            // School name
+            doc.setTextColor(245, 176, 66);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(16);
+            doc.text(s.name.toUpperCase(), margin + 30, 15);
+
+            doc.setTextColor(255, 255, 255);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9);
+            doc.text(s.location || '', margin + 30, 21);
+            doc.text(`${s.email || ''} · ${s.phone || ''}`, margin + 30, 26);
+            doc.text(`Generated: ${dt.toLocaleString()}`, pageW - margin, 36, { align: 'right' });
+
+            // Receipt title
+            doc.setFillColor(245, 176, 66);
+            doc.rect(margin, 48, pageW - margin * 2, 10, 'F');
+            doc.setTextColor(10, 25, 47);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(13);
+            doc.text('OFFICIAL PAYMENT RECEIPT', pageW / 2, 55, { align: 'center' });
+
+            // Meta info
+            let y = 66;
+            doc.setFontSize(8);
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(100, 116, 139);
+            doc.text('TRANSACTION ID', margin, y);
+            doc.text('VERIFICATION', pageW / 2, y);
+            doc.text('DATE', pageW - margin, y, { align: 'right' });
+
+            y += 5;
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10);
+            doc.setTextColor(245, 176, 66);
+            doc.text(t.id, margin, y);
+            doc.text(t.verificationCode, pageW / 2, y);
+            doc.setTextColor(10, 25, 47);
+            doc.setFontSize(9);
+            doc.text(dt.toLocaleDateString(), pageW - margin, y, { align: 'right' });
+
+            y += 10;
+
+            // Section helper
+            const addSection = (title) => {
+                doc.setFillColor(248, 250, 252);
+                doc.rect(margin, y - 5, pageW - margin * 2, 7, 'F');
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(9);
+                doc.setTextColor(245, 176, 66);
+                doc.text(title.toUpperCase(), margin + 2, y);
+                y += 7;
+            };
+
+            const addRow = (label, value, isHighlight = false) => {
+                if (y > pageH - 30) { doc.addPage(); y = 20; }
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(9);
+                doc.setTextColor(100, 116, 139);
+                doc.text(label, margin + 2, y);
+                doc.setFont('helvetica', isHighlight ? 'bold' : 'normal');
+                doc.setTextColor(10, 25, 47);
+                if (isHighlight) doc.setFontSize(11);
+                doc.text(String(value), pageW - margin - 2, y, { align: 'right' });
+                y += 6;
+            };
+
+            // Received from
+            addSection('Received from');
+            addRow('Parent / Guardian', r.parent.name);
+            addRow('Email', r.parent.email || '—');
+            addRow('Phone', r.parent.phone || '—');
+            y += 3;
+
+            // Student
+            addSection('For student');
+            addRow('Full name', r.student.name);
+            addRow('Student ID', r.student.id);
+            addRow('Grade', r.student.grade + (r.student.stream ? ' · ' + r.student.stream : ''));
+            y += 3;
+
+            // Payment details
+            addSection('Payment details');
+            addRow('Amount paid', formatCurrency(t.amount) + ' ETB', true);
+            addRow('Amount in words', amountInWords(t.amount));
+            addRow('Method', t.methodLabel);
+            addRow('Reference', t.reference);
+            addRow('Reason', t.reason);
+            if (t.notes) addRow('Notes', t.notes);
+            y += 3;
+
+            // Account summary
+            addSection('Account summary');
+            addRow('Previous balance', formatCurrency(t.balanceBefore) + ' ETB');
+            addRow('Amount paid', formatCurrency(t.amount) + ' ETB');
+            addRow('New balance', formatCurrency(t.balanceAfter) + ' ETB', true);
+            y += 8;
+
+            // Verification block
+            if (y > pageH - 50) { doc.addPage(); y = 20; }
+            doc.setDrawColor(16, 185, 129);
+            doc.setLineWidth(0.5);
+            doc.line(margin, y, pageW - margin, y);
+            y += 6;
+
+            doc.setTextColor(16, 185, 129);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(10);
+            doc.text('VERIFIED — Computer-generated by Meki Catholic School', margin, y);
+            y += 6;
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(8);
+            doc.setTextColor(100, 116, 139);
+            doc.text(`Verification code: ${t.verificationCode}`, margin, y);
+            y += 4;
+            doc.text(`Verify online: mcsmeki.edu.et/verify/${t.id}`, margin, y);
+
+            // Signature lines
+            y += 18;
+            if (y > pageH - 30) { doc.addPage(); y = 20; }
+            doc.setDrawColor(150, 150, 150);
+            doc.setLineWidth(0.3);
+            doc.line(margin, y, margin + 65, y);
+            doc.line(pageW - margin - 65, y, pageW - margin, y);
+            y += 4;
+            doc.setFontSize(7);
+            doc.setTextColor(120, 120, 120);
+            doc.text("Registrar's signature", margin, y);
+            doc.text('Date', pageW - margin - 65, y);
+
+            // Footer
+            doc.setFontSize(7);
+            doc.setTextColor(150, 150, 150);
+            doc.text('This is a computer-generated receipt. No physical signature required.',
+                pageW / 2, pageH - 10, { align: 'center' });
+
+            doc.save(`MCS-Receipt-${t.id}.pdf`);
+            toast('PDF receipt downloaded');
+        } catch (err) {
+            console.error('[payment.html] PDF failed:', err);
+            toast('Could not generate PDF — try Print instead.', true);
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    /* ============================================================
+       MODAL CLOSE HANDLERS
+       ============================================================ */
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-close]')) {
+            MCS.closeModal('confirmModal');
+        }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && $('#confirmModal').classList.contains('open')) {
+            MCS.closeModal('confirmModal');
+        }
+    });
+    $('#confirmModal').addEventListener('keydown', (e) => {
+        MCS.trapFocus(e, $('#confirmModal'));
+    });
+
+    /* ============================================================
+       REAL-TIME SYNC (balance updates from admin while on page)
+       ============================================================ */
+    function snapshot() {
+        return KEYS.fees.map(k => localStorage.getItem(k) || '').join('|');
+    }
+
+    function checkForChanges() {
+        const snap = snapshot();
+        if (snap === lastSnapshot) return;
+        lastSnapshot = snap;
+        // Reload fee data; if we're on the form (not success), re-render
+        if (!$('#formView').style.display || $('#formView').style.display !== 'none') {
+            const fees = MCS.readFirst(KEYS.fees, {}) || {};
+            fee = fees[student.id] || { totalFee: 0, paid: 0, status: 'Unpaid', transactions: [] };
+            previousBalance = (Number(fee.totalFee) || 0) - (Number(fee.paid) || 0);
+            balance = Math.max(0, previousBalance);
+            renderForm();
+        }
+    }
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    function init() {
+        MCS.bootCommon('payment.html');
+        MCS.applyLang(MCS.currentLang);
+
+        if (!verifyAccess()) return;
+
+        lastSnapshot = snapshot();
+        renderForm();
+
+        // Real-time updates
+        window.addEventListener('storage', checkForChanges);
+        setInterval(checkForChanges, 5000);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) checkForChanges();
+        });
+
+        // Extend session on activity
+        ['click', 'keydown', 'scroll'].forEach(evt => {
+            document.addEventListener(evt, () => {
+                if (!session) return;
+                session.expiresAt = Date.now() + SESSION_TTL_MS;
+                MCS.writeBoth(KEYS.session, session);
+            }, { passive: true });
+        });
+
+        console.log('[payment.html] Ready. Parent:', parent.name,
+            '| Student:', student.name,
+            '| Balance:', balance);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+})();
+</script>
+</body>
+</html>

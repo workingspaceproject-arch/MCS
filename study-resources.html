@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Study Lab | Science‑Backed Learning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .card, body.dark .technique-card, body.dark .resource-card, body.dark .quiz-card {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Navigation (identical to main hub) */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 48px;
+            width: auto;
+            border-radius: 12px;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0A192F, #F5B042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--mcs-navy);
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: var(--mcs-gold); }
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--mcs-navy);
+        }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 75px);
+                background: var(--mcs-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: 0.3s;
+                z-index: 999;
+                gap: 1.5rem;
+            }
+            .nav-links.open { left: 0; }
+            .menu-icon { display: block; }
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            padding: 3rem 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            border-left: 5px solid var(--mcs-gold);
+            padding-left: 1rem;
+        }
+        .techniques-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .technique-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+        }
+        .technique-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .technique-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .technique-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .research-badge {
+            background: rgba(245,176,66,0.1);
+            color: var(--mcs-gold);
+            padding: 2px 8px;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            display: inline-block;
+            margin-top: 6px;
+        }
+        .btn-try {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .quiz-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-md);
+        }
+        .quiz-step {
+            display: none;
+        }
+        .quiz-step.active {
+            display: block;
+        }
+        .quiz-option {
+            background: var(--mcs-light-bg);
+            padding: 12px;
+            border-radius: 60px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 600;
+        }
+        .quiz-option:hover {
+            background: rgba(245,176,66,0.2);
+            transform: translateX(5px);
+        }
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .resource-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .resource-card:hover { transform: translateY(-3px); }
+        .external-link {
+            color: var(--mcs-gold);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 0.6s;
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+        @media (max-width: 700px) {
+            .techniques-grid, .resource-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="photo/Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">MCS STUDY LAB</span>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="calendar.html">EVENTS</a>
+        <a href="resultsx.html">RESULTS</a>
+        <a href="news.html">NEWS</a>
+        <a href="consultation.html">GUIDANCE</a>
+        <a href="conduct.html">RULES</a>
+        <a href="Principal.html">PRINCIPAL</a>
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<section class="hero reveal">
+    <div class="container">
+        <h1><i class="fas fa-brain"></i> Science‑Backed Study Lab</h1>
+        <p>Research‑proven techniques • Personalized recommendations • Elite resources</p>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Interactive Study Method Quiz -->
+    <div class="quiz-card reveal" id="quizCard">
+        <h3><i class="fas fa-robot"></i> Find Your Perfect Study Technique</h3>
+        <div id="quizStep1" class="quiz-step active">
+            <p><strong>1. When you study, you usually:</strong></p>
+            <div class="quiz-option" onclick="selectQuiz(1, 'visual')">📷 Prefer diagrams, charts, and videos</div>
+            <div class="quiz-option" onclick="selectQuiz(1, 'active')">✍️ Like to write, summarize, and test myself</div>
+            <div class="quiz-option" onclick="selectQuiz(1, 'audio')">🎧 Learn better by listening or discussing</div>
+            <div class="quiz-option" onclick="selectQuiz(1, 'spaced')">📅 I forget things quickly – need repeated review</div>
+        </div>
+        <div id="quizStep2" class="quiz-step">
+            <p><strong>2. What's your biggest challenge?</strong></p>
+            <div class="quiz-option" onclick="selectQuiz(2, 'focus')">Losing concentration after 20 minutes</div>
+            <div class="quiz-option" onclick="selectQuiz(2, 'understanding')">Understanding complex concepts</div>
+            <div class="quiz-option" onclick="selectQuiz(2, 'memory')">Remembering what I studied</div>
+            <div class="quiz-option" onclick="selectQuiz(2, 'procrastination')">Starting to study</div>
+        </div>
+        <div id="quizStep3" class="quiz-step">
+            <p><strong>3. How much time can you study daily?</strong></p>
+            <div class="quiz-option" onclick="selectQuiz(3, 'short')">&lt; 1 hour</div>
+            <div class="quiz-option" onclick="selectQuiz(3, 'medium')">1‑2 hours</div>
+            <div class="quiz-option" onclick="selectQuiz(3, 'long')">&gt; 2 hours</div>
+        </div>
+        <div id="quizResult" style="display:none; text-align:center; margin-top:1rem;"></div>
+        <button id="resetQuizBtn" class="btn-try" style="display:none; margin-top:1rem;">⟳ Start Over</button>
+    </div>
+
+    <!-- 9 Study Techniques with Research Citations -->
+    <h2 class="section-title reveal"><i class="fas fa-flask"></i> Evidence‑Based Study Methods</h2>
+    <div class="techniques-grid reveal" id="techniquesGrid"></div>
+
+    <!-- External Resources -->
+    <h2 class="section-title reveal"><i class="fas fa-globe"></i> Elite Learning Resources</h2>
+    <div class="resource-grid reveal" id="resourcesGrid"></div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Meki Catholic School – Study Lab | <i class="fas fa-chart-line"></i> Powered by Cognitive Science</p>
+    </div>
+</footer>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+</div>
+
+<script>
+    // ---------- STUDY TECHNIQUES DATA ----------
+    const techniques = [
+        { name: "Active Recall", icon: "🧠", description: "Test yourself instead of re‑reading. Use flashcards, practice questions, or blank paper recall.", research: "Roediger & Karpicke (2006) – improves long‑term retention by >50%", tip: "Try: After reading, close the book and write everything you remember." },
+        { name: "Spaced Repetition", icon: "⏳", description: "Review material at increasing intervals. Use apps like Anki or manual scheduling.", research: "Ebbinghaus (1885) – forgetting curve; spaced review reduces forgetting by up to 70%", tip: "Review day 1, day 3, day 7, day 21." },
+        { name: "Pomodoro Technique", icon: "🍅", description: "25 min focused work + 5 min break. Prevents burnout and boosts focus.", research: "Cirillo (1992) – increases productivity by 40%", tip: "Use a timer – 4 pomodoros then take a longer break (15‑30 min)." },
+        { name: "Feynman Technique", icon: "👨‍🏫", description: "Teach a concept to a child. Identify gaps, simplify, and use analogies.", research: "Feynman (1960s) – mastery through explanation", tip: "Write the concept on a blank page as if explaining to a 5‑year‑old." },
+        { name: "Interleaving", icon: "🎯", description: "Mix different subjects or topics during one study session. Boosts problem‑solving.", research: "Rohrer (2012) – interleaving improves math learning by 43%", tip: "Alternate between Math, Physics, and English in one session." },
+        { name: "SQ3R Method", icon: "📖", description: "Survey, Question, Read, Recite, Review. Excellent for textbooks.", research: "Robinson (1946) – improves comprehension by 30%", tip: "Before reading, write down questions you expect to answer." },
+        { name: "Dual Coding", icon: "🎨", description: "Combine words with visuals (diagrams, infographics, sketchnotes).", research: "Paivio (1971) – dual coding enhances recall", tip: "Draw concept maps or use colour‑coded notes." },
+        { name: "Retrieval Practice", icon: "🔁", description: "Actively retrieve information without looking at notes.", research: "Karpicke & Blunt (2011) – retrieval outperforms concept mapping", tip: "Close the book and take a mini‑quiz." },
+        { name: "Elaborative Interrogation", icon: "❓", description: "Ask 'why' and 'how' questions while learning.", research: "Pressley et al. (1987) – deeper understanding & memory", tip: "For each fact, ask 'Why does this happen?' and explain." }
+    ];
+
+    function renderTechniques() {
+        const container = document.getElementById('techniquesGrid');
+        container.innerHTML = techniques.map(t => `
+            <div class="technique-card">
+                <div class="technique-icon">${t.icon}</div>
+                <div class="technique-title">${t.name}</div>
+                <p style="font-size:0.85rem; margin:0.5rem 0;">${t.description}</p>
+                <div class="research-badge"><i class="fas fa-book"></i> ${t.research}</div>
+                <button class="btn-try" onclick="showTip('${t.name.replace(/'/g, "\\'")}', '${t.tip.replace(/'/g, "\\'")}')"><i class="fas fa-lightbulb"></i> Try This</button>
+            </div>
+        `).join('');
+    }
+
+    function showTip(technique, tip) {
+        alert(`📘 ${technique}\n\n💡 Tip: ${tip}`);
+    }
+
+    // ---------- EXTERNAL RESOURCES (Books, Courses, Ethiopian links) ----------
+    const resources = [
+        { name: "MOE Ethiopia Digital Library", type: "🏛️ National", desc: "Free textbooks, past exams, and curriculum guides for Ethiopian students.", url: "https://elearn.moe.gov.et/", icon: "fas fa-landmark" },
+        { name: "Ethio Coders Initiative", type: "💻 Ethiopian Tech", desc: "Free coding bootcamps, mentorship, and tech community for Ethiopian youth.", url: "https://ethiocoders.com/", icon: "fas fa-code" },
+        { name: "Coursera (Financial Aid)", type: "🌍 International", desc: "Top university courses with free certificates – apply for financial aid.", url: "https://www.coursera.org/", icon: "fab fa-coursera" },
+        { name: "EdX – MIT & Harvard Courses", type: "🎓 Elite", desc: "Free access to world‑class courses in science, engineering, and humanities.", url: "https://www.edx.org/", icon: "fas fa-university" },
+        { name: "freeCodeCamp", type: "💻 Coding", desc: "Full‑stack web development curriculum, 100% free.", url: "https://www.freecodecamp.org/", icon: "fab fa-free-code-camp" },
+        { name: "Khan Academy", type: "📚 Free", desc: "Math, science, economics – personalised learning dashboard.", url: "https://www.khanacademy.org/", icon: "fas fa-chalkboard-user" },
+        { name: "CrashCourse YouTube", type: "🎬 Visual", desc: "Engaging videos on every subject (history, science, literature).", url: "https://www.youtube.com/user/crashcourse", icon: "fab fa-youtube" },
+        { name: "Goodreads – Educational Books", type: "📖 Reading", desc: "Best Ethiopian and international educational books recommendations.", url: "https://www.goodreads.com/", icon: "fas fa-book" },
+        { name: "Documentary Heaven", type: "🎬 Inspiration", desc: "Free documentaries on science, history, and personal growth.", url: "https://documentaryheaven.com/", icon: "fas fa-film" }
+    ];
+
+    function renderResources() {
+        const container = document.getElementById('resourcesGrid');
+        container.innerHTML = resources.map(r => `
+            <div class="resource-card">
+                <i class="${r.icon}" style="font-size: 1.8rem; color: var(--mcs-gold);"></i>
+                <h3 style="margin: 10px 0;">${r.name}</h3>
+                <span style="background: var(--mcs-light-bg); padding: 2px 10px; border-radius: 40px; font-size:0.7rem;">${r.type}</span>
+                <p style="margin: 10px 0; font-size:0.85rem;">${r.desc}</p>
+                <a href="${r.url}" target="_blank" class="external-link"><i class="fas fa-external-link-alt"></i> Visit Resource →</a>
+            </div>
+        `).join('');
+    }
+
+    // ---------- QUIZ LOGIC ----------
+    let answers = { q1: null, q2: null, q3: null };
+    let currentStep = 1;
+
+    function selectQuiz(step, answer) {
+        answers[`q${step}`] = answer;
+        if (step < 3) {
+            document.getElementById(`quizStep${step}`).classList.remove('active');
+            document.getElementById(`quizStep${step+1}`).classList.add('active');
+            currentStep = step+1;
+        } else {
+            generateRecommendation();
+        }
+    }
+
+    function generateRecommendation() {
+        const { q1, q2, q3 } = answers;
+        let recommendation = "";
+        if (q2 === 'focus') recommendation = "🍅 Pomodoro Technique – short bursts of focus with breaks.";
+        else if (q2 === 'memory') recommendation = "🧠 Spaced Repetition + Active Recall – use flashcards and review schedules.";
+        else if (q2 === 'understanding') recommendation = "👨‍🏫 Feynman Technique – teach it simply to find gaps.";
+        else if (q2 === 'procrastination') recommendation = "⏰ 2‑Minute Rule + Pomodoro – start small, build momentum.";
+        else recommendation = "Try Interleaving – mix subjects for deeper learning.";
+
+        if (q1 === 'visual') recommendation += " Also use Dual Coding (diagrams + notes).";
+        if (q1 === 'active') recommendation += " Active Recall + Retrieval Practice suit you best.";
+        if (q3 === 'short') recommendation += " Use Pomodoro (25 min) to maximise limited time.";
+
+        const resultDiv = document.getElementById('quizResult');
+        resultDiv.innerHTML = `<div style="background: rgba(245,176,66,0.2); padding: 1rem; border-radius: 60px;">
+            <i class="fas fa-star" style="color: var(--mcs-gold);"></i> <strong>Your recommended method:</strong><br> ${recommendation}<br>
+            <small>Based on your answers – try it for a week!</small>
+        </div>`;
+        resultDiv.style.display = 'block';
+        document.getElementById('resetQuizBtn').style.display = 'inline-block';
+        // disable further quiz selections
+        document.querySelectorAll('.quiz-option').forEach(opt => opt.style.pointerEvents = 'none');
+    }
+
+    function resetQuiz() {
+        answers = { q1: null, q2: null, q3: null };
+        currentStep = 1;
+        document.getElementById('quizStep1').classList.add('active');
+        document.getElementById('quizStep2').classList.remove('active');
+        document.getElementById('quizStep3').classList.remove('active');
+        document.getElementById('quizResult').style.display = 'none';
+        document.getElementById('resetQuizBtn').style.display = 'none';
+        document.querySelectorAll('.quiz-option').forEach(opt => opt.style.pointerEvents = 'auto');
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetQuiz);
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    // Mobile menu
+    document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.15 });
+    reveals.forEach(r => observer.observe(r));
+
+    renderTechniques();
+    renderResources();
+</script>
+</body>
+</html>

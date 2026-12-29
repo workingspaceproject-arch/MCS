@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Teacher Portal · Sign In | Meki Catholic School</title>
+
+    <meta name="description" content="Teacher portal for Meki Catholic School — grade management, student records, and parent communication.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0A192F">
+    <link rel="canonical" href="https://mcsmeki.edu.et/teacher-login.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230A192F'/%3E%3Ctext x='50' y='68' font-size='52' font-family='serif' font-weight='900' text-anchor='middle' fill='%23F5B042'%3EM%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-border: rgba(0,0,0,0.08);
+            --mcs-red: #e05a5a;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05);
+            --shadow-lg: 0 25px 50px -12px rgba(10,25,47,0.18);
+            --transition: all 0.25s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            line-height: 1.5;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            --mcs-border: rgba(255,255,255,0.08);
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.high-contrast {
+            --mcs-navy: #FFFFFF;
+            --mcs-white: #000000;
+            --mcs-light-bg: #0A0A0A;
+            --mcs-gray: #E2E8F0;
+            --mcs-gold: #FFD700;
+            --mcs-emerald: #00E676;
+            --mcs-border: rgba(255,215,0,0.4);
+            --mcs-red: #FF5252;
+            background: #000;
+            color: #fff;
+        }
+
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+        .skip-link {
+            position: absolute; left: -9999px; top: 0; z-index: 9999;
+            background: var(--mcs-gold); color: #0A192F;
+            padding: 12px 24px; font-weight: 700; border-radius: 0 0 12px 0;
+        }
+        .skip-link:focus { left: 0; }
+        :focus-visible { outline: 3px solid var(--mcs-gold); outline-offset: 3px; border-radius: 4px; }
+
+        .login-view {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(245,176,66,0.08), transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(44,122,77,0.08), transparent 45%),
+                var(--mcs-light-bg);
+        }
+
+        .login-card {
+            max-width: 440px;
+            width: 100%;
+            background: var(--mcs-white);
+            border: 1px solid var(--mcs-border);
+            border-radius: 28px;
+            padding: 2.5rem 2rem 2rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--mcs-gold), var(--mcs-emerald));
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: var(--mcs-gray);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .back-link:hover { color: var(--mcs-gold); }
+
+        .login-logo { display: flex; justify-content: center; margin-bottom: 1rem; }
+        .login-logo img {
+            height: 64px; width: 64px;
+            border-radius: 16px;
+            object-fit: cover;
+            background: rgba(245,176,66,0.12);
+            padding: 6px;
+        }
+
+        .login-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.3px;
+        }
+        .login-sub {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--mcs-gray);
+            margin-bottom: 1.6rem;
+        }
+
+        .field { margin-bottom: 1rem; }
+        .field label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--mcs-gray);
+            margin-bottom: 6px;
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+        }
+        .field input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--mcs-border);
+            border-radius: 40px;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            font-family: inherit;
+            font-size: 0.92rem;
+            transition: var(--transition);
+        }
+        .field input:focus {
+            outline: none;
+            border-color: var(--mcs-gold);
+            box-shadow: 0 0 0 3px rgba(245,176,66,0.18);
+            background: var(--mcs-white);
+        }
+        .field input.error { border-color: var(--mcs-red); }
+        .field input.password-with-toggle { padding-right: 48px; }
+        .pw-toggle {
+            position: absolute;
+            right: 8px; top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--mcs-gray);
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        .pw-toggle:hover { color: var(--mcs-gold); background: var(--mcs-light-bg); }
+        .input-wrap { position: relative; }
+
+        .login-error {
+            background: rgba(224,90,90,0.1);
+            border: 1px solid rgba(224,90,90,0.3);
+            border-left: 3px solid var(--mcs-red);
+            color: var(--mcs-red);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: none;
+            animation: shake 0.35s ease;
+        }
+        .login-error.show { display: block; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 40px;
+            border: none;
+            background: linear-gradient(135deg, var(--mcs-emerald), #1e5a3a);
+            color: #fff;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(44,122,77,0.28);
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(44,122,77,0.35);
+        }
+        .btn-login:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+        .demo-hint {
+            margin-top: 1.2rem;
+            padding: 10px 14px;
+            background: rgba(245,176,66,0.08);
+            border: 1px dashed rgba(245,176,66,0.4);
+            border-radius: 12px;
+            font-size: 0.75rem;
+            color: var(--mcs-gray);
+            text-align: center;
+        }
+        .demo-hint code {
+            background: var(--mcs-white);
+            padding: 1px 6px;
+            border-radius: 5px;
+            font-weight: 700;
+            color: var(--mcs-gold);
+            font-family: 'Courier New', monospace;
+        }
+
+        .login-help {
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--mcs-gray);
+            margin-top: 1.4rem;
+        }
+        .login-help a { color: var(--mcs-emerald); font-weight: 700; text-decoration: none; }
+        .login-help a:hover { text-decoration: underline; }
+
+        .security-note {
+            margin-top: 1.5rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--mcs-border);
+            font-size: 0.7rem;
+            color: var(--mcs-gray);
+            text-align: center;
+            line-height: 1.5;
+            opacity: 0.8;
+        }
+        .security-note i { color: var(--mcs-gold); }
+
+        @media (max-width: 480px) {
+            .login-card { padding: 2rem 1.4rem 1.5rem; }
+            .login-title { font-size: 1.4rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<a href="#main" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+<main id="main">
+    <section class="login-view">
+        <div class="login-card">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                <span>Back to website</span>
+            </a>
+
+            <div class="login-logo">
+                <img src="photo/Logo.jpg" alt="Meki Catholic School crest"
+                     onerror="this.onerror=null;this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+            </div>
+
+            <h1 class="login-title">Teacher Portal</h1>
+            <p class="login-sub">Manage grades for your classes</p>
+
+            <form id="loginForm" novalidate>
+                <div class="field">
+                    <label for="teacherEmail">Email or Teacher ID</label>
+                    <input type="text" id="teacherEmail" name="teacherEmail"
+                           placeholder="teacher@mcsmeki.edu"
+                           autocomplete="username"
+                           autocapitalize="none"
+                           spellcheck="false"
+                           required>
+                </div>
+
+                <div class="field">
+                    <label for="teacherPassword">Password</label>
+                    <div class="input-wrap">
+                        <input type="password" id="teacherPassword" name="teacherPassword"
+                               class="password-with-toggle"
+                               placeholder="••••••••"
+                               autocomplete="current-password"
+                               required>
+                        <button type="button" class="pw-toggle" id="pwToggle"
+                                aria-label="Show password" aria-pressed="false">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="login-error" id="loginError" role="alert" aria-live="assertive"></div>
+
+                <button type="submit" class="btn-login" id="loginBtn">
+                    <i class="fas fa-chalkboard-user" aria-hidden="true"></i>
+                    <span>Sign In</span>
+                </button>
+            </form>
+
+            <div class="demo-hint">
+                <i class="fas fa-flask" aria-hidden="true"></i>
+                Demo account:
+                <code>teacher@mcsmeki.edu</code> / <code>teacher123</code>
+            </div>
+
+            <p class="login-help">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                Need an account? Contact the school administration.
+            </p>
+
+            <p class="security-note">
+                <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                Demo mode: credentials are stored in this browser only. A production deployment requires server-side authentication.
+            </p>
+        </div>
+    </section>
+</main>
+
+<script src="app.js"></script>
+<script>
+/* ============================================================
+   MCS TEACHER LOGIN — teacher-login.html
+   Depends on: app.js (MCS namespace)
+   Reads:  mcs:teachers / mcs_teacher_accounts
+   Writes: mcs:teacher:session / mcs_teacher_session
+           mcs:admin:audit
+   ============================================================ */
+(function () {
+    'use strict';
+
+    if (typeof MCS === 'undefined') {
+        document.body.innerHTML =
+            '<div style="padding:3rem; text-align:center; font-family:sans-serif;">' +
+            '<h2>Configuration error</h2>' +
+            '<p>This page requires <code>app.js</code> in the same folder.</p></div>';
+        return;
+    }
+
+    const $ = MCS.$;
+    const store = MCS.store;
+    const toast = MCS.toast;
+
+    const KEYS = {
+        accounts: ['mcs:teachers', 'mcs_teacher_accounts'],
+        session: ['mcs:teacher:session', 'mcs_teacher_session'],
+        audit: 'mcs:admin:audit'
+    };
+    const SESSION_TTL_MS = 30 * 60 * 1000;
+
+    /* ---------- HELPERS ---------- */
+    function readFirst(keys, fallback) {
+        for (const k of keys) {
+            try {
+                const raw = localStorage.getItem(k);
+                if (raw !== null) return JSON.parse(raw);
+            } catch { /* try next */ }
+        }
+        return fallback;
+    }
+
+    function writeBoth(keys, value) {
+        keys.forEach(k => {
+            try { localStorage.setItem(k, JSON.stringify(value)); } catch {}
+        });
+    }
+
+    function pushAudit(action, detail) {
+        try {
+            const audit = JSON.parse(localStorage.getItem(KEYS.audit) || '[]');
+            audit.push({
+                action,
+                detail: detail || {},
+                at: Date.now(),
+                by: 'teacher',
+                actor: detail?.teacherId || 'anonymous'
+            });
+            localStorage.setItem(KEYS.audit, JSON.stringify(audit.slice(-1000)));
+        } catch {}
+    }
+
+    /* ============================================================
+       DEMO TEACHER (only created when NO teachers exist)
+       Preserves the existing demo teacher from the old file
+       ============================================================ */
+    function ensureDemoTeacher() {
+        const accounts = readFirst(KEYS.accounts, []) || [];
+        if (accounts.length > 0) return accounts;
+
+        const demo = {
+            id: 'tch_001',
+            name: 'Dr. Abebe Bekele',
+            email: 'teacher@mcsmeki.edu',
+            password: 'teacher123',
+            subjects: ['Mathematics', 'Physics'],
+            grades: ['12'],
+            streams: ['Natural', 'Social'],
+            createdAt: Date.now()
+        };
+
+        writeBoth(KEYS.accounts, [demo]);
+        console.log('[teacher-login] Demo teacher created:', demo.email);
+        return [demo];
+    }
+
+    /* ============================================================
+       LOGIN
+       ============================================================ */
+    function showError(msg) {
+        const el = $('#loginError');
+        el.textContent = msg;
+        el.classList.add('show');
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+    }
+
+    function clearError() {
+        $('#loginError').classList.remove('show');
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        clearError();
+
+        const identifier = $('#teacherEmail').value.trim();
+        const password = $('#teacherPassword').value;
+
+        if (!identifier || !password) {
+            showError('Please enter both your email/ID and password.');
+            return;
+        }
+
+        const accounts = readFirst(KEYS.accounts, []) || [];
+        const teacher = accounts.find(t =>
+            (t.email === identifier || t.id === identifier) && t.password === password
+        );
+
+        if (!teacher) {
+            showError('Invalid credentials. Try the demo account shown below.');
+            pushAudit('teacher:login_failed', { identifier });
+            return;
+        }
+
+        // Session with TTL
+        const session = {
+            teacherId: teacher.id,
+            name: teacher.name,
+            email: teacher.email,
+            subjects: teacher.subjects || [],
+            grades: teacher.grades || [],
+            streams: teacher.streams || [],
+            expiresAt: Date.now() + SESSION_TTL_MS
+        };
+        writeBoth(KEYS.session, session);
+        pushAudit('teacher:login', { teacherId: teacher.id, email: teacher.email });
+
+        $('#loginBtn').disabled = true;
+        toast(`Welcome back, ${teacher.name.split(' ').slice(-1)[0]}`);
+        setTimeout(() => { window.location.href = 'teacher-dashboard.html'; }, 400);
+    }
+
+    /* ============================================================
+       PASSWORD VISIBILITY
+       ============================================================ */
+    function initPasswordToggle() {
+        const btn = $('#pwToggle');
+        const input = $('#teacherPassword');
+        btn.addEventListener('click', () => {
+            const showing = input.type === 'text';
+            input.type = showing ? 'password' : 'text';
+            btn.setAttribute('aria-pressed', String(!showing));
+            btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+            btn.querySelector('i').className = showing ? 'fas fa-eye' : 'fas fa-eye-slash';
+            input.focus();
+        });
+    }
+
+    /* ============================================================
+       SESSION CHECK — auto-redirect if already signed in
+       ============================================================ */
+    function checkExistingSession() {
+        const raw = readFirst(KEYS.session, null);
+        if (!raw) return false;
+        if (raw.expiresAt && raw.expiresAt > Date.now()) {
+            window.location.href = 'teacher-dashboard.html';
+            return true;
+        }
+        // Expired — clean up
+        KEYS.session.forEach(k => { try { localStorage.removeItem(k); } catch {} });
+        return false;
+    }
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    function init() {
+        MCS.bootCommon('teacher-login.html');
+        MCS.applyLang(MCS.currentLang);
+
+        if (checkExistingSession()) return;
+
+        ensureDemoTeacher();
+        initPasswordToggle();
+
+        $('#loginForm').addEventListener('submit', handleLogin);
+        $('#loginForm').addEventListener('input', clearError);
+
+        setTimeout(() => $('#teacherEmail')?.focus(), 100);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+})();
+</script>
+</body>
+</html>

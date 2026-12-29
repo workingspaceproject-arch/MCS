@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Principal's Office | MCS Meki – Visionary Leadership</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-white);
+            color: var(--mcs-navy);
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .card, body.dark .leadership-card, body.dark .certificate-item, body.dark .timeline-item {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 48px;
+            width: auto;
+            border-radius: 12px;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0A192F, #F5B042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--mcs-navy);
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: var(--mcs-gold); }
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--mcs-navy);
+        }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 75px);
+                background: var(--mcs-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: 0.3s;
+                z-index: 999;
+                gap: 1.5rem;
+            }
+            .nav-links.open { left: 0; }
+            .menu-icon { display: block; }
+        }
+
+        /* Hero */
+        .hero-principal {
+            background: linear-gradient(135deg, var(--mcs-navy), #1A2F4F);
+            padding: 3rem 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        /* Main Layout */
+        .principal-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 2.5rem;
+            margin: 2rem 0 4rem;
+        }
+        @media (max-width: 900px) {
+            .principal-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 100px;
+        }
+        .profile-img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            background: #2C7A4D20;
+        }
+        .profile-info {
+            padding: 1.8rem;
+        }
+        .principal-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+        }
+        .principal-title {
+            color: var(--mcs-gold);
+            font-weight: 800;
+            margin: 0.5rem 0;
+        }
+        .contact-quick {
+            display: flex;
+            gap: 12px;
+            margin: 1rem 0;
+        }
+        .contact-quick a {
+            background: var(--mcs-light-bg);
+            padding: 8px 12px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            color: var(--mcs-navy);
+        }
+
+        /* Timeline & Achievements */
+        .leadership-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            border-left: 5px solid var(--mcs-gold);
+            padding-left: 1rem;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.5rem;
+            border-left: 2px dashed var(--mcs-gold);
+            padding-left: 1.5rem;
+            margin-left: 0.5rem;
+        }
+        .timeline-item:last-child { border-left: none; }
+        .timeline-year {
+            font-weight: 800;
+            color: var(--mcs-gold);
+            margin-bottom: 6px;
+        }
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .certificate-item {
+            background: var(--mcs-light-bg);
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .certificate-item i {
+            font-size: 2.2rem;
+            color: var(--mcs-gold);
+            margin-bottom: 8px;
+        }
+        .certificate-item p {
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .certificate-item:hover { transform: translateY(-5px); background: rgba(245,176,66,0.1); }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        .stat-badge {
+            background: var(--mcs-light-bg);
+            border-radius: 60px;
+            padding: 8px 20px;
+            font-weight: 700;
+        }
+
+        /* Modal for certificates */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            max-width: 500px;
+            width: 90%;
+            padding: 2rem;
+            text-align: center;
+        }
+        /* Accessibility toolbar */
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: 0.6s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .btn-meeting {
+            background: var(--mcs-gold);
+            color: #0A192F;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 1rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="photo/Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">MEKI CATHOLIC SCHOOL</span>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="calendar.html">EVENTS</a>
+        <a href="admin login.html">ADMIN</a>
+        <a href="resultsx.html">RESULTS</a>
+        <a href="news.html">NEWS</a>
+        <a href="conduct.html">RULES</a>
+        <a href="Principal.html" style="background:#F5B04220; padding:6px 16px; border-radius:30px;">PRINCIPAL</a>
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<section class="hero-principal reveal">
+    <div class="container">
+        <h1 style="font-family: 'Playfair Display'; font-size: 2.8rem;"><i class="fas fa-landmark"></i> Principal's Office</h1>
+        <p>Excellence in Leadership • Faith in Action • Vision for the Future</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="principal-grid">
+        <!-- Left Profile Card -->
+        <div class="profile-card reveal">
+            <img src="photo/principal.jpg" alt="Principal Mesfin Belay" class="profile-img" onerror="this.src='https://placehold.co/600x700/0A192F/F5B042?text=Dr.+Mesfin+Belay'">
+            <div class="profile-info">
+                <h2 class="principal-name">Dr. Mesfin Belay</h2>
+                <p class="principal-title"><i class="fas fa-chalkboard-user"></i> Principal & Executive Director</p>
+                <div class="contact-quick">
+                    <a href="mailto:principal@mcsmeki.edu.et"><i class="fas fa-envelope"></i> Email</a>
+                    <a href="#" onclick="showMeetingModal()"><i class="fas fa-calendar-alt"></i> Schedule Meeting</a>
+                </div>
+                <hr style="margin: 1rem 0;">
+                <p><strong>📜 Education:</strong> PhD in Educational Leadership (AAU), MA in Catholic School Management</p>
+                <p><strong>🏅 Years of Service:</strong> 18+ years in transformative education</p>
+                <p><strong>🌍 Affiliation:</strong> Meki Catholic Secretariat, Global Catholic Education Network</p>
+                <button class="btn-meeting" onclick="showFullBio()">View Full Biography <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Right Content: Bio, Achievements, Certificates, Timeline -->
+        <div>
+            <div class="leadership-card reveal">
+                <h3 class="section-title"><i class="fas fa-quote-left"></i> Visionary Leadership</h3>
+                <p style="line-height: 1.6;">Dr. Mesfin Belay has been the driving force behind Meki Catholic School's ascent as a premier international institution in the Rift Valley. Under his tenure, MCS has experienced unprecedented academic growth, infrastructure modernization, and a holistic formation model that integrates faith, innovation, and community service. His award-winning approach focuses on data-driven instruction and teacher empowerment.</p>
+                <div class="stats-row">
+                    <span class="stat-badge"><i class="fas fa-chart-line"></i> 98% Uni Placement</span>
+                    <span class="stat-badge"><i class="fas fa-building"></i> G+2 Academic Block</span>
+                    <span class="stat-badge"><i class="fas fa-globe"></i> 12+ International Partners</span>
+                </div>
+            </div>
+
+            <!-- Key Achievements Timeline -->
+            <div class="leadership-card reveal">
+                <h3 class="section-title"><i class="fas fa-trophy"></i> Milestones & Achievements</h3>
+                <div class="timeline">
+                    <div class="timeline-item"><div class="timeline-year">2025-2026</div><div>Led MCS to record 98% national exam pass rate; inaugurated AI-enabled STEM lab.</div></div>
+                    <div class="timeline-item"><div class="timeline-year">2024</div><div>Oversaw construction of G+2 modern academic block with smart classrooms.</div></div>
+                    <div class="timeline-item"><div class="timeline-year">2023</div><div>Launched International Scholarship Fund for underprivileged Rift Valley students.</div></div>
+                    <div class="timeline-item"><div class="timeline-year">2022</div><div>Established MCS Digital Library & E-Learning platform for Grade 9-12.</div></div>
+                    <div class="timeline-item"><div class="timeline-year">2021</div><div>Recipient of "Excellence in Catholic Education" award from Ethiopian Bishops' Conference.</div></div>
+                </div>
+            </div>
+
+            <!-- Certificates & Honors Gallery -->
+            <div class="leadership-card reveal">
+                <h3 class="section-title"><i class="fas fa-award"></i> Certificates & Honors</h3>
+                <div class="certificates-grid" id="certificatesGrid">
+                    <div class="certificate-item" onclick="showCertificateDetail('Doctorate in Leadership', 'Awarded by Addis Ababa University for outstanding research in inclusive education.')">
+                        <i class="fas fa-graduation-cap"></i><p>PhD Leadership</p>
+                    </div>
+                    <div class="certificate-item" onclick="showCertificateDetail('Global Catholic Educator Award', 'Recognition from Vatican’s Congregation for Catholic Education, 2024.')">
+                        <i class="fas fa-medal"></i><p>Global Catholic Award</p>
+                    </div>
+                    <div class="certificate-item" onclick="showCertificateDetail('Excellence in Digital Transformation', 'Ethiopian Ministry of Education - Innovation in School Management.')">
+                        <i class="fas fa-laptop-code"></i><p>Digital Leadership</p>
+                    </div>
+                    <div class="certificate-item" onclick="showCertificateDetail('Honorary Fellowship', 'East African Catholic University for contributions to regional education.')">
+                        <i class="fas fa-user-graduate"></i><p>Honorary Fellow</p>
+                    </div>
+                    <div class="certificate-item" onclick="showCertificateDetail('Community Builder Award', 'Meki City Administration – for uplifting local youth.')">
+                        <i class="fas fa-hand-holding-heart"></i><p>Community Builder</p>
+                    </div>
+                </div>
+                <p style="font-size:0.75rem; margin-top:1rem;"><i class="fas fa-info-circle"></i> Click any certificate to view details</p>
+            </div>
+
+            <!-- Professional Philosophy & Message -->
+            <div class="leadership-card reveal">
+                <blockquote style="font-style: italic; font-size:1.1rem; border-left: 5px solid var(--mcs-gold); padding: 1rem 1.5rem; background: var(--mcs-light-bg); border-radius: 24px;">
+                    "Education is the bridge between aspiration and impact. At MCS, we don't just teach curriculum – we form ethical innovators who will rebuild Ethiopia with competence and compassion."
+                </blockquote>
+                <div style="margin-top: 1.5rem; text-align: right;">
+                    <p>— Dr. Mesfin Belay, Principal</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Meki Catholic School – Office of the Principal | <i class="fas fa-hands-helping"></i> Forming Minds, Touching Hearts</p>
+    </div>
+</footer>
+
+<!-- Accessibility Toolbar -->
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+</div>
+
+<!-- Modal for Certificate Details -->
+<div id="certModal" class="modal">
+    <div class="modal-content">
+        <span style="float:right; font-size:1.8rem; cursor:pointer;" onclick="closeModal()">&times;</span>
+        <h3 id="modalTitle">Certificate</h3>
+        <p id="modalDesc"></p>
+        <button class="btn-meeting" style="margin-top:1rem;" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<!-- Meeting request modal simulation -->
+<div id="meetingModal" class="modal">
+    <div class="modal-content">
+        <span style="float:right; font-size:1.8rem; cursor:pointer;" onclick="closeMeetingModal()">&times;</span>
+        <h3><i class="fas fa-calendar-check"></i> Request a Meeting</h3>
+        <p>Please contact the Principal's office directly:</p>
+        <p><strong>📞 +251-911-223344</strong><br>📧 principal@mcsmeki.edu.et</p>
+        <p>Or use the <a href="contact.html" style="color:var(--mcs-gold);">official contact form</a>.</p>
+        <button class="btn-meeting" onclick="closeMeetingModal()">Dismiss</button>
+    </div>
+</div>
+
+<script>
+    // Certificate modal
+    function showCertificateDetail(title, desc) {
+        document.getElementById('modalTitle').innerText = title;
+        document.getElementById('modalDesc').innerHTML = desc;
+        document.getElementById('certModal').style.display = 'flex';
+    }
+    function closeModal() { document.getElementById('certModal').style.display = 'none'; }
+    function showMeetingModal() { document.getElementById('meetingModal').style.display = 'flex'; }
+    function closeMeetingModal() { document.getElementById('meetingModal').style.display = 'none'; }
+    function showFullBio() {
+        alert("Dr. Mesfin Belay has dedicated his career to Catholic education, leading MCS to national recognition. He holds a PhD in Educational Leadership, has published research on holistic student development, and serves on the Ethiopian Catholic School Board.");
+    }
+
+    // Dark mode
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    // Accessibility font & contrast
+    let currentFont = 100;
+    document.getElementById('increaseFont')?.addEventListener('click', () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } });
+    document.getElementById('decreaseFont')?.addEventListener('click', () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } });
+    document.getElementById('highContrast')?.addEventListener('click', () => {
+        document.body.style.filter = document.body.style.filter === 'contrast(1.5)' ? 'none' : 'contrast(1.5)';
+    });
+
+    // Mobile menu
+    document.getElementById('menuToggle')?.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Scroll Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.15 });
+    reveals.forEach(r => observer.observe(r));
+
+    // Close modals on outside click
+    window.onclick = function(e) {
+        if (e.target === document.getElementById('certModal')) closeModal();
+        if (e.target === document.getElementById('meetingModal')) closeMeetingModal();
+    };
+</script>
+</body>
+</html>

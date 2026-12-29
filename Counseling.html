@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Counseling Hub | Dreams & Guidance</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .card, body.dark .profile-card, body.dark .booking-card, body.dark .dream-item, body.dark .post-item {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Navigation (same as other pages) */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 48px;
+            width: auto;
+            border-radius: 12px;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0A192F, #F5B042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--mcs-navy);
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: var(--mcs-gold); }
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--mcs-navy);
+        }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 75px);
+                background: var(--mcs-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: 0.3s;
+                z-index: 999;
+                gap: 1.5rem;
+            }
+            .nav-links.open { left: 0; }
+            .menu-icon { display: block; }
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            padding: 3rem 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            border-left: 5px solid var(--mcs-gold);
+            padding-left: 1rem;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .profile-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            background: var(--mcs-light-bg);
+            border-radius: 60px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        .online-status {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 10px;
+            background: #10b981;
+            margin-left: 6px;
+        }
+        .booking-card, .dream-card, .safe-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+        }
+        select, input, textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+            margin: 8px 0;
+        }
+        .time-slot {
+            display: inline-block;
+            background: var(--mcs-light-bg);
+            padding: 6px 12px;
+            border-radius: 40px;
+            margin: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .time-slot.selected {
+            background: var(--mcs-gold);
+            color: #0A192F;
+        }
+        .btn-primary {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .dream-list, .post-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+        .dream-item, .post-item {
+            background: var(--mcs-light-bg);
+            border-radius: 20px;
+            padding: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+        .habit-card {
+            background: var(--mcs-white);
+            border-radius: 24px;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid var(--mcs-gold);
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+        @media (max-width: 700px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="photo/Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">MCS GUIDANCE HUB</span>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="calendar.html">EVENTS</a>
+        <a href="resultsx.html">RESULTS</a>
+        <a href="news.html">NEWS</a>
+        <a href="consultation.html">GUIDANCE</a>
+        <a href="conduct.html">RULES</a>
+        <a href="Principal.html">PRINCIPAL</a>
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h1><i class="fas fa-chalkboard-user"></i> Counseling & Mentorship Hub</h1>
+        <p>Your safe space to dream, grow, and achieve – with world‑class guidance</p>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Affirmation & International Standards -->
+    <div class="grid-2">
+        <div class="card" style="background: var(--mcs-white); border-radius: 28px; padding: 1rem;">
+            <div id="affirmationBox" style="background: rgba(245,176,66,0.1); border-radius: 24px; padding: 1rem; text-align: center;">
+                <i class="fas fa-quote-left" style="color: var(--mcs-gold); font-size: 1.5rem;"></i>
+                <p id="dailyAffirmation" style="font-size: 1.1rem; margin: 0.5rem 0;">You are capable of achieving extraordinary things.</p>
+                <small>✨ Growth mindset moment</small>
+            </div>
+        </div>
+        <div class="card" style="background: var(--mcs-white); border-radius: 28px; padding: 1rem;">
+            <h3><i class="fas fa-globe-americas"></i> What Top Students Worldwide Do</h3>
+            <ul style="margin-top: 0.5rem; list-style: none;">
+                <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Active Recall & Spaced Repetition (daily)</li>
+                <li><i class="fas fa-check-circle" style="color: #10b981;"></i> 7‑9 hours of sleep (improves memory 40%)</li>
+                <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Block distracting apps during study time</li>
+                <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Teach others to master concepts</li>
+                <li><i class="fas fa-check-circle" style="color: #10b981;"></i> Regular physical activity (boosts brain function)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Highly Effective Habits -->
+    <div class="card" style="background: var(--mcs-white); border-radius: 28px; padding: 1rem; margin-bottom: 1.5rem;">
+        <h3><i class="fas fa-seedling"></i> Highly Effective Habits of Elite Students</h3>
+        <div class="habit-card"><strong>📅 1. Plan the night before</strong> – 10 minutes planning saves hours of confusion.</div>
+        <div class="habit-card"><strong>📝 2. Summarize after each lecture</strong> – write 3 key points in your own words.</div>
+        <div class="habit-card"><strong>🎯 3. Set specific, challenging goals</strong> – “Score 90% on next chemistry test” not “study chemistry”.</div>
+        <div class="habit-card"><strong>🤝 4. Find a study accountability partner</strong> – discuss progress weekly.</div>
+        <div class="habit-card"><strong>🧘 5. Mindfulness & reflection</strong> – 5 minutes of journaling about what you learned.</div>
+    </div>
+
+    <!-- Main 2‑column: Counselor Profiles + Booking -->
+    <div class="grid-2">
+        <!-- Left: Counselor Profiles -->
+        <div>
+            <h2 class="section-title"><i class="fas fa-user-tie"></i> Meet Your Counselors</h2>
+            <div id="counselorsList"></div>
+        </div>
+
+        <!-- Right: Booking System -->
+        <div>
+            <div class="booking-card">
+                <h3><i class="fas fa-calendar-alt"></i> Book a Session</h3>
+                <select id="counselorSelect"></select>
+                <input type="date" id="appointmentDate" min="">
+                <div id="timeSlotsContainer"></div>
+                <textarea id="appointmentMessage" rows="2" placeholder="What would you like to discuss? (optional)"></textarea>
+                <button id="bookAppointmentBtn" class="btn-primary">Request Appointment</button>
+                <div id="appointmentsList" style="margin-top: 1rem; max-height: 200px; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dream/Wish List (Safe space) -->
+    <div class="grid-2">
+        <div class="dream-card">
+            <h3><i class="fas fa-star"></i> 🌟 Dream / Wish List</h3>
+            <p>Share your biggest dreams – academic, career, personal. This is a safe, encouraging space.</p>
+            <input type="text" id="dreamName" placeholder="Your name (optional)">
+            <textarea id="dreamText" rows="2" placeholder="I dream to..."></textarea>
+            <button id="postDreamBtn" class="btn-primary">Post My Dream</button>
+            <div id="dreamList" class="dream-list"></div>
+        </div>
+
+        <div class="safe-card">
+            <h3><i class="fas fa-comment-dots"></i> 🛡️ Safe Space – Share Your Thoughts</h3>
+            <p>Anything on your mind? Feelings, ideas, worries – anonymously or with name.</p>
+            <input type="text" id="postName" placeholder="Your name (or leave blank for anonymous)">
+            <textarea id="postText" rows="2" placeholder="I'm feeling... / I think... / I need advice about..."></textarea>
+            <button id="sharePostBtn" class="btn-primary">Share</button>
+            <div id="postsList" class="post-list"></div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Meki Catholic School – Counseling Hub | <i class="fas fa-hand-holding-heart"></i> You are never alone</p>
+    </div>
+</footer>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+</div>
+
+<script>
+    // ---------- COUNSELOR DATA ----------
+    const counselors = [
+        { id: 1, name: "Dr. Selam Tsegaye", title: "Educational Psychologist", bio: "Specializes in exam anxiety, study strategies, and career planning.", rating: 4.9, online: true, img: "👩‍⚕️" },
+        { id: 2, name: "Mr. Henok Desta", title: "Career & University Advisor", bio: "Scholarship guidance, university applications, and personal development.", rating: 4.8, online: true, img: "👨‍🏫" },
+        { id: 3, name: "Ms. Meron Tekle", title: "Youth Mental Health Counselor", bio: "Stress management, motivation, and building resilience.", rating: 5.0, online: false, img: "🧘" }
+    ];
+
+    // ---------- LOCALSTORAGE KEYS ----------
+    let appointments = JSON.parse(localStorage.getItem('mcs_appointments')) || [];
+    let dreams = JSON.parse(localStorage.getItem('mcs_dreams')) || [];
+    let posts = JSON.parse(localStorage.getItem('mcs_posts')) || [];
+
+    // Helper: show toast
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
+    }
+
+    // Render counselor profiles
+    function renderCounselors() {
+        const container = document.getElementById('counselorsList');
+        container.innerHTML = counselors.map(c => `
+            <div class="profile-card">
+                <div class="profile-img">${c.img}</div>
+                <h3>${c.name} ${c.online ? '<span class="online-status"></span>' : ''}</h3>
+                <div style="color: var(--mcs-gold);">${'★'.repeat(Math.floor(c.rating))}${c.rating % 1 ? '½' : ''}</div>
+                <p><strong>${c.title}</strong></p>
+                <p style="font-size:0.85rem;">${c.bio}</p>
+            </div>
+        `).join('');
+        // also populate counselor select for booking
+        const select = document.getElementById('counselorSelect');
+        select.innerHTML = counselors.map(c => `<option value="${c.id}">${c.name} (${c.title})</option>`).join('');
+    }
+
+    // Booking system: set min date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('appointmentDate').min = today;
+
+    // Generate time slots (9 AM – 5 PM)
+    function generateTimeSlots() {
+        const slots = [];
+        for (let h = 9; h <= 17; h++) {
+            slots.push(`${h.toString().padStart(2,'0')}:00`);
+            if (h !== 17) slots.push(`${h.toString().padStart(2,'0')}:30`);
+        }
+        return slots;
+    }
+
+    let selectedTimeSlot = null;
+    function renderTimeSlots() {
+        const container = document.getElementById('timeSlotsContainer');
+        const slots = generateTimeSlots();
+        container.innerHTML = slots.map(slot => `
+            <span class="time-slot ${selectedTimeSlot === slot ? 'selected' : ''}" data-time="${slot}">${slot}</span>
+        `).join('');
+        document.querySelectorAll('.time-slot').forEach(el => {
+            el.addEventListener('click', () => {
+                selectedTimeSlot = el.getAttribute('data-time');
+                document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                el.classList.add('selected');
+            });
+        });
+    }
+    renderTimeSlots();
+
+    // Book appointment
+    document.getElementById('bookAppointmentBtn').addEventListener('click', () => {
+        const counselorId = parseInt(document.getElementById('counselorSelect').value);
+        const date = document.getElementById('appointmentDate').value;
+        const time = selectedTimeSlot;
+        const message = document.getElementById('appointmentMessage').value;
+        if (!date || !time) {
+            alert("Please select date and time slot.");
+            return;
+        }
+        const counselor = counselors.find(c => c.id === counselorId);
+        const newAppointment = {
+            id: Date.now(),
+            counselor: counselor.name,
+            date: date,
+            time: time,
+            message: message,
+            createdAt: new Date().toISOString()
+        };
+        appointments.push(newAppointment);
+        localStorage.setItem('mcs_appointments', JSON.stringify(appointments));
+        showToast(`Appointment booked with ${counselor.name} on ${date} at ${time}`);
+        document.getElementById('appointmentDate').value = '';
+        document.getElementById('appointmentMessage').value = '';
+        selectedTimeSlot = null;
+        renderTimeSlots();
+        renderAppointments();
+    });
+
+    function renderAppointments() {
+        const container = document.getElementById('appointmentsList');
+        const myAppointments = appointments.slice(-5).reverse();
+        container.innerHTML = myAppointments.map(a => `
+            <div style="background: var(--mcs-light-bg); border-radius: 20px; padding: 8px; margin-bottom: 8px;">
+                <strong>${a.counselor}</strong> – ${a.date} ${a.time}<br>
+                <small>${a.message.substring(0, 60)}</small>
+            </div>
+        `).join('');
+        if (myAppointments.length === 0) container.innerHTML = "<div>No upcoming appointments.</div>";
+    }
+
+    // Dream / Wish List
+    function renderDreams() {
+        const container = document.getElementById('dreamList');
+        container.innerHTML = dreams.slice(-10).reverse().map(d => `
+            <div class="dream-item">
+                <strong>${d.name || 'Anonymous'}</strong>: 💭 ${d.dream}
+                <small style="display:block; font-size:0.65rem;">${new Date(d.timestamp).toLocaleString()}</small>
+            </div>
+        `).join('');
+        if (dreams.length === 0) container.innerHTML = '<div>No dreams shared yet. Be the first to inspire others!</div>';
+    }
+
+    document.getElementById('postDreamBtn').addEventListener('click', () => {
+        const name = document.getElementById('dreamName').value.trim();
+        const dream = document.getElementById('dreamText').value.trim();
+        if (!dream) { alert("Please write your dream."); return; }
+        dreams.unshift({ name: name || "Anonymous", dream: dream, timestamp: Date.now() });
+        localStorage.setItem('mcs_dreams', JSON.stringify(dreams));
+        document.getElementById('dreamName').value = '';
+        document.getElementById('dreamText').value = '';
+        renderDreams();
+        showToast("Your dream has been posted! 🌟");
+    });
+
+    // Safe Space posts
+    function renderPosts() {
+        const container = document.getElementById('postsList');
+        container.innerHTML = posts.slice(-10).reverse().map(p => `
+            <div class="post-item">
+                <strong>${p.name || 'Anonymous'}</strong>: ${p.text}
+                <small style="display:block; font-size:0.65rem;">${new Date(p.timestamp).toLocaleString()}</small>
+            </div>
+        `).join('');
+        if (posts.length === 0) container.innerHTML = '<div>No posts yet. This is a safe space – share your thoughts.</div>';
+    }
+
+    document.getElementById('sharePostBtn').addEventListener('click', () => {
+        const name = document.getElementById('postName').value.trim();
+        const text = document.getElementById('postText').value.trim();
+        if (!text) { alert("Please write something."); return; }
+        posts.unshift({ name: name || "Anonymous", text: text, timestamp: Date.now() });
+        localStorage.setItem('mcs_posts', JSON.stringify(posts));
+        document.getElementById('postName').value = '';
+        document.getElementById('postText').value = '';
+        renderPosts();
+        showToast("Thank you for sharing. You are not alone.");
+    });
+
+    // Daily affirmation (rotating)
+    const affirmations = [
+        "You are capable of achieving extraordinary things.",
+        "Every expert was once a beginner – keep going.",
+        "Your only limit is the one you set in your mind.",
+        "Failure is not the opposite of success; it's part of success.",
+        "Dream big, start small, act now.",
+        "You have power over your mind – not outside events. Realise this, and you will find strength."
+    ];
+    function updateAffirmation() {
+        const index = Math.floor(Math.random() * affirmations.length);
+        document.getElementById('dailyAffirmation').innerText = affirmations[index];
+    }
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    // Mobile menu
+    document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    renderCounselors();
+    renderAppointments();
+    renderDreams();
+    renderPosts();
+    updateAffirmation();
+</script>
+</body>
+</html>

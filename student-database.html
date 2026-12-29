@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Student Database | Elite Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-red: #e05a5a;
+            --sidebar-width: 280px;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            display: flex;
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .sidebar, body.dark .card, body.dark .modal-content {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        /* Sidebar (consistent with admin dashboard) */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--mcs-white);
+            position: fixed;
+            height: 100vh;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            transition: background 0.3s;
+        }
+        .sidebar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--mcs-gold);
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-group { margin-bottom: 25px; }
+        .nav-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(0,0,0,0.4); margin-bottom: 12px; display: block; padding-left: 10px; }
+        body.dark .nav-label { color: rgba(255,255,255,0.4); }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--mcs-gray);
+            text-decoration: none;
+            border-radius: 12px;
+            margin-bottom: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .nav-link:hover, .nav-link.active {
+            background: rgba(245,176,66,0.1);
+            color: var(--mcs-gold);
+        }
+        /* Main content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            padding: 30px;
+        }
+        /* Action bar */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            background: var(--mcs-white);
+            padding: 1rem;
+            border-radius: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+        }
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 14px;
+            color: var(--mcs-gray);
+        }
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: var(--mcs-light-bg);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            background: var(--mcs-gold);
+            color: #0A192F;
+        }
+        /* Table */
+        .table-container {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1rem;
+            box-shadow: var(--shadow-sm);
+            overflow-x: auto;
+        }
+        .student-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .student-table th, .student-table td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .student-table th {
+            font-weight: 800;
+            color: var(--mcs-gold);
+        }
+        .badge {
+            padding: 4px 12px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+        .badge-active { background: #10b98120; color: #10b981; }
+        .badge-leave { background: #f59e0b20; color: #f59e0b; }
+        .badge-suspended { background: #e05a5a20; color: #e05a5a; }
+        .action-icons i {
+            margin: 0 5px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: 0.2s;
+        }
+        .action-icons i:hover { opacity: 1; color: var(--mcs-gold); }
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+        .page-btn {
+            background: var(--mcs-light-bg);
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .page-btn.active {
+            background: var(--mcs-gold);
+            color: #0A192F;
+        }
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            padding: 1.8rem;
+            max-width: 550px;
+            width: 90%;
+        }
+        .form-group { margin-bottom: 1rem; }
+        label { font-weight: 700; font-size: 0.8rem; display: block; margin-bottom: 5px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+        }
+        .btn-primary {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 60px;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+        }
+        /* Accessibility toolbar */
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); transition: 0.3s; }
+            .main-content { margin-left: 0; width: 100%; }
+            .menu-toggle { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><span style="font-size: 1.8rem;">🏫</span> MCS Admin</div>
+    <div class="nav-group"><span class="nav-label">Core Management</span>
+        <a href="admin-dashboard.html" class="nav-link">📊 Dashboard</a>
+        <a href="student-database.html" class="nav-link active">👥 Student Records</a>
+        <a href="staff-directory.html" class="nav-link">👨‍🏫 Staff Directory</a>
+    </div>
+    <div class="nav-group"><span class="nav-label">Operations</span>
+        <a href="finance tracker.html" class="nav-link">💰 Finance & Fees</a>
+        <a href="grade-input.html" class="nav-link">📝 Grade Entry</a>
+    </div>
+    <div style="margin-top: auto;"><a href="index.html" class="nav-link" style="color: var(--mcs-red);">🚪 Logout</a></div>
+</nav>
+
+<main class="main-content">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1 style="font-family: 'Playfair Display';">Student Database</h1>
+        <button id="menuToggle" class="menu-toggle" style="background: var(--mcs-gold); border: none; padding: 8px 12px; border-radius: 50%;"><i class="fas fa-bars"></i></button>
+    </div>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="globalSearch" placeholder="Search by name, ID, grade...">
+        </div>
+        <div class="filter-group">
+            <button class="filter-btn active" data-status="all">All</button>
+            <button class="filter-btn" data-status="Active">Active</button>
+            <button class="filter-btn" data-status="On Leave">On Leave</button>
+            <button class="filter-btn" data-status="Suspended">Suspended</button>
+        </div>
+        <div class="filter-group">
+            <button class="filter-btn" data-grade="all">All Grades</button>
+            <button class="filter-btn" data-grade="9">Grade 9</button>
+            <button class="filter-btn" data-grade="10">Grade 10</button>
+            <button class="filter-btn" data-grade="11">Grade 11</button>
+            <button class="filter-btn" data-grade="12">Grade 12</button>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <button id="exportCSVBtn" class="filter-btn"><i class="fas fa-download"></i> Export CSV</button>
+            <button id="importCSVBtn" class="filter-btn"><i class="fas fa-upload"></i> Import CSV</button>
+            <button id="addStudentBtn" class="filter-btn" style="background: var(--mcs-emerald); color: white;"><i class="fas fa-plus"></i> New Student</button>
+        </div>
+    </div>
+
+    <!-- Student Table -->
+    <div class="table-container">
+        <table class="student-table">
+            <thead>
+                <tr><th>Name</th><th>Student ID</th><th>Grade</th><th>Parent Contact</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="studentTableBody"></tbody>
+        </table>
+        <div id="pagination" class="pagination"></div>
+    </div>
+</main>
+
+<!-- Add/Edit Student Modal -->
+<div id="studentModal" class="modal">
+    <div class="modal-content">
+        <span id="closeModal" style="float: right; font-size: 1.5rem; cursor: pointer;">&times;</span>
+        <h3 id="modalTitle">Add New Student</h3>
+        <form id="studentForm">
+            <input type="hidden" id="editId">
+            <div class="form-group"><label>Full Name *</label><input type="text" id="studentName" required></div>
+            <div class="form-group"><label>Student ID</label><input type="text" id="studentId" placeholder="Auto-generated" readonly></div>
+            <div class="form-group"><label>Grade *</label><select id="studentGrade"><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+            <div class="form-group"><label>Parent Contact *</label><input type="text" id="studentContact" placeholder="Phone number" required></div>
+            <div class="form-group"><label>Status</label><select id="studentStatus"><option>Active</option><option>On Leave</option><option>Suspended</option></select></div>
+            <button type="submit" class="btn-primary">Save Student</button>
+        </form>
+    </div>
+</div>
+
+<!-- Import CSV Modal -->
+<div id="importModal" class="modal">
+    <div class="modal-content">
+        <span id="closeImportModal" style="float: right; font-size: 1.5rem; cursor: pointer;">&times;</span>
+        <h3>Import Students from CSV</h3>
+        <p>Format: Name,ID,Grade,Contact,Status</p>
+        <input type="file" id="csvFileInput" accept=".csv">
+        <button id="processCSV" class="btn-primary" style="margin-top: 1rem;">Upload & Import</button>
+        <div id="importStatus" style="margin-top: 1rem;"></div>
+    </div>
+</div>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+    <button id="darkModeToggle"><i class="fas fa-moon"></i></button>
+</div>
+
+<script>
+    // ---------- STUDENT DATA (localStorage) ----------
+    let students = JSON.parse(localStorage.getItem('mcs_students')) || [
+        { id: "MCS-001", name: "Samuel Tesfaye", grade: "12", contact: "+251911223344", status: "Active" },
+        { id: "MCS-002", name: "Lydia Bekele", grade: "12", contact: "+251922334455", status: "Active" },
+        { id: "MCS-003", name: "Dawit Isaac", grade: "11", contact: "+251933445566", status: "On Leave" },
+        { id: "MCS-004", name: "Hanna Solomon", grade: "10", contact: "+251944556677", status: "Active" },
+        { id: "MCS-005", name: "Yonas Gebre", grade: "9", contact: "+251955667788", status: "Suspended" }
+    ];
+    let currentFilterStatus = "all";
+    let currentFilterGrade = "all";
+    let searchTerm = "";
+    let currentPage = 1;
+    const rowsPerPage = 8;
+
+    function saveToLocal() { localStorage.setItem('mcs_students', JSON.stringify(students)); }
+
+    function generateStudentId() { return "MCS-" + Math.floor(Math.random() * 9000 + 1000); }
+
+    // Render table with filters & pagination
+    function renderTable() {
+        let filtered = students.filter(s => {
+            const matchStatus = currentFilterStatus === "all" || s.status === currentFilterStatus;
+            const matchGrade = currentFilterGrade === "all" || s.grade === currentFilterGrade;
+            const matchSearch = searchTerm === "" || s.name.toLowerCase().includes(searchTerm) || s.id.toLowerCase().includes(searchTerm) || s.grade.includes(searchTerm);
+            return matchStatus && matchGrade && matchSearch;
+        });
+        const totalPages = Math.ceil(filtered.length / rowsPerPage);
+        const start = (currentPage - 1) * rowsPerPage;
+        const paginated = filtered.slice(start, start + rowsPerPage);
+        const tbody = document.getElementById('studentTableBody');
+        tbody.innerHTML = paginated.map(s => `
+            <tr>
+                <td><strong>${escapeHtml(s.name)}</strong></td>
+                <td>${s.id}</td>
+                <td>Grade ${s.grade}</td>
+                <td>${escapeHtml(s.contact)}</td>
+                <td><span class="badge badge-${s.status === 'Active' ? 'active' : s.status === 'On Leave' ? 'leave' : 'suspended'}">${s.status}</span></td>
+                <td class="action-icons">
+                    <i class="fas fa-edit" onclick="openEditModal('${s.id}')" title="Edit"></i>
+                    <i class="fas fa-trash-alt" onclick="deleteStudent('${s.id}')" title="Delete"></i>
+                    <i class="fas fa-eye" onclick="viewStudent('${s.id}')" title="View Profile"></i>
+                </td>
+            </tr>
+        `).join('');
+        // Pagination controls
+        const paginationDiv = document.getElementById('pagination');
+        paginationDiv.innerHTML = '';
+        for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement('button');
+            btn.innerText = i;
+            btn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+            btn.onclick = () => { currentPage = i; renderTable(); };
+            paginationDiv.appendChild(btn);
+        }
+    }
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m) { if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+    // Add / Edit
+    function openAddModal() {
+        document.getElementById('modalTitle').innerText = "Add New Student";
+        document.getElementById('studentForm').reset();
+        document.getElementById('editId').value = '';
+        document.getElementById('studentId').value = generateStudentId();
+        document.getElementById('studentModal').style.display = 'flex';
+    }
+    window.openAddModal = openAddModal;
+
+    function openEditModal(studentId) {
+        const student = students.find(s => s.id === studentId);
+        if (student) {
+            document.getElementById('modalTitle').innerText = "Edit Student";
+            document.getElementById('editId').value = student.id;
+            document.getElementById('studentName').value = student.name;
+            document.getElementById('studentId').value = student.id;
+            document.getElementById('studentGrade').value = student.grade;
+            document.getElementById('studentContact').value = student.contact;
+            document.getElementById('studentStatus').value = student.status;
+            document.getElementById('studentModal').style.display = 'flex';
+        }
+    }
+    window.openEditModal = openEditModal;
+
+    function deleteStudent(studentId) {
+        if (confirm("Delete this student permanently?")) {
+            students = students.filter(s => s.id !== studentId);
+            saveToLocal();
+            renderTable();
+            showToast("Student deleted.");
+        }
+    }
+    window.deleteStudent = deleteStudent;
+
+    function viewStudent(studentId) {
+        const student = students.find(s => s.id === studentId);
+        alert(`📘 Student Profile\nName: ${student.name}\nID: ${student.id}\nGrade: ${student.grade}\nContact: ${student.contact}\nStatus: ${student.status}`);
+    }
+    window.viewStudent = viewStudent;
+
+    document.getElementById('studentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editId').value;
+        const newStudent = {
+            id: document.getElementById('studentId').value,
+            name: document.getElementById('studentName').value.trim(),
+            grade: document.getElementById('studentGrade').value,
+            contact: document.getElementById('studentContact').value.trim(),
+            status: document.getElementById('studentStatus').value
+        };
+        if (editId) {
+            const index = students.findIndex(s => s.id === editId);
+            if (index !== -1) students[index] = newStudent;
+        } else {
+            students.unshift(newStudent);
+        }
+        saveToLocal();
+        document.getElementById('studentModal').style.display = 'none';
+        renderTable();
+        showToast(editId ? "Student updated." : "Student added.");
+    });
+
+    // Filters
+    document.querySelectorAll('[data-status]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-status]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilterStatus = btn.getAttribute('data-status');
+            currentPage = 1;
+            renderTable();
+        });
+    });
+    document.querySelectorAll('[data-grade]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('[data-grade]').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilterGrade = btn.getAttribute('data-grade');
+            currentPage = 1;
+            renderTable();
+        });
+    });
+    document.getElementById('globalSearch').addEventListener('input', (e) => {
+        searchTerm = e.target.value.toLowerCase();
+        currentPage = 1;
+        renderTable();
+    });
+
+    // Export CSV
+    document.getElementById('exportCSVBtn').addEventListener('click', () => {
+        const headers = ["Name", "ID", "Grade", "Contact", "Status"];
+        const rows = students.map(s => [s.name, s.id, s.grade, s.contact, s.status]);
+        const csvContent = [headers, ...rows].map(row => row.join(",")).join("\n");
+        const blob = new Blob([csvContent], { type: "text/csv" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "mcs_students.csv";
+        link.click();
+        showToast("CSV exported.");
+    });
+
+    // Import CSV Modal
+    const importModal = document.getElementById('importModal');
+    document.getElementById('importCSVBtn').addEventListener('click', () => { importModal.style.display = 'flex'; });
+    document.getElementById('closeImportModal').addEventListener('click', () => { importModal.style.display = 'none'; });
+    document.getElementById('processCSV').addEventListener('click', () => {
+        const file = document.getElementById('csvFileInput').files[0];
+        if (!file) return;
+        Papa.parse(file, { header: true, complete: (results) => {
+            const imported = results.data.filter(row => row.Name && row.ID);
+            imported.forEach(row => {
+                if (!students.find(s => s.id === row.ID)) {
+                    students.push({
+                        id: row.ID,
+                        name: row.Name,
+                        grade: row.Grade || "9",
+                        contact: row.Contact || "N/A",
+                        status: row.Status || "Active"
+                    });
+                }
+            });
+            saveToLocal();
+            renderTable();
+            showToast(`Imported ${imported.length} students.`);
+            importModal.style.display = 'none';
+        } });
+    });
+
+    // Modals close logic
+    document.getElementById('addStudentBtn').addEventListener('click', openAddModal);
+    document.getElementById('closeModal').addEventListener('click', () => { document.getElementById('studentModal').style.display = 'none'; });
+    window.onclick = (e) => { if(e.target.classList.contains('modal')) e.target.style.display = 'none'; };
+
+    // Toast helper
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
+    }
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    // Mobile sidebar toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    menuToggle.addEventListener('click', () => {
+        sidebar.style.transform = sidebar.style.transform === 'translateX(-100%)' ? 'translateX(0)' : 'translateX(-100%)';
+    });
+
+    renderTable();
+</script>
+</body>
+</html>

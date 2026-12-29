@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Parent Management | MCS Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0A192F">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230A192F'/%3E%3Ctext x='50' y='68' font-size='52' font-family='serif' font-weight='900' text-anchor='middle' fill='%23F5B042'%3EM%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --navy: #0A192F; --gold: #F5B042; --emerald: #2C7A4D;
+            --bg: #F8FAFC; --white: #FFFFFF; --gray: #334155;
+            --border: rgba(0,0,0,0.08); --red: #e05a5a; --blue: #3b82f6; --green: #10b981;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --tr: all 0.2s ease;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--navy); line-height: 1.5; }
+        body.dark { --navy:#E2E8F0; --white:#0F172A; --bg:#1E293B; --gray:#CBD5E1; --border:rgba(255,255,255,0.08); background:#0F172A; color:#F1F5F9; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+        .sr-only { position: absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+        /* Admin shell */
+        .admin-shell { display: grid; grid-template-columns: 240px 1fr; gap: 1.5rem; padding: 1.5rem 20px; max-width: 1400px; margin: 0 auto; min-height: 70vh; }
+        @media (max-width: 900px) { .admin-shell { grid-template-columns: 1fr; } }
+
+        .admin-nav {
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: 20px; padding: 1rem; height: fit-content;
+            box-shadow: var(--shadow-sm); position: sticky; top: 90px;
+        }
+        .admin-nav h2 { font-family:'Playfair Display',serif; font-size: 1.05rem; padding: 0.3rem 0.6rem 0.8rem; border-bottom: 1px solid var(--border); margin-bottom: 0.6rem; }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+            border-radius: 10px; text-decoration: none; color: var(--navy);
+            font-weight: 700; font-size: 0.85rem; cursor: pointer; border: none;
+            background: none; width: 100%; text-align: left; font-family: inherit;
+            transition: var(--tr); margin-bottom: 2px;
+        }
+        .nav-item:hover { background: var(--bg); color: var(--gold); }
+        .nav-item.active { background: var(--gold); color: #0A192F; }
+        .nav-item i { width: 16px; text-align: center; font-size: 0.9rem; }
+        .nav-item .badge { margin-left: auto; background: var(--red); color: #fff; padding: 1px 7px; border-radius: 20px; font-size: 0.65rem; font-weight: 800; }
+        .nav-item.active .badge { background: rgba(10,25,47,0.2); color: #0A192F; }
+
+        .admin-main {
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: 20px; padding: 1.5rem; box-shadow: var(--shadow-sm);
+            min-height: 60vh;
+        }
+        .main-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+        .main-head h1 { font-family:'Playfair Display',serif; font-size: 1.5rem; }
+        .main-head .sub { font-size: 0.78rem; color: var(--gray); }
+
+        /* Cards */
+        .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.2rem; }
+        @media (max-width: 700px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+        .kpi {
+            background: var(--bg); border-radius: 16px; padding: 1rem 1.2rem;
+            border: 1px solid var(--border);
+        }
+        .kpi .label { font-size: 0.68rem; font-weight: 800; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .kpi .value { font-size: 1.8rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; }
+        .kpi.red .value { color: var(--red); }
+        .kpi.green .value { color: var(--green); }
+        .kpi.gold .value { color: var(--gold); }
+
+        /* Table */
+        .tbl-wrap { overflow-x: auto; }
+        .tbl { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+        .tbl thead th { text-align: left; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--gray); padding: 10px 12px; border-bottom: 2px solid var(--border); background: var(--bg); }
+        .tbl thead th:first-child { border-radius: 10px 0 0 10px; }
+        .tbl thead th:last-child { border-radius: 0 10px 10px 0; }
+        .tbl tbody td { padding: 12px; border-bottom: 1px solid var(--border); }
+        .tbl tbody tr:hover { background: var(--bg); }
+        .tbl tbody tr:last-child td { border-bottom: none; }
+
+        /* Buttons */
+        .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 40px; border: 1px solid var(--border); background: var(--white); color: var(--navy); font-family: inherit; font-weight: 700; font-size: 0.76rem; cursor: pointer; transition: var(--tr); text-decoration: none; }
+        .btn:hover { border-color: var(--gold); color: var(--gold); }
+        .btn.gold { background: var(--gold); color: #0A192F; border-color: var(--gold); }
+        .btn.gold:hover { background: #E6A017; color: #0A192F; }
+        .btn.red { background: rgba(224,90,90,0.1); color: var(--red); border-color: rgba(224,90,90,0.3); }
+        .btn.red:hover { background: var(--red); color: #fff; border-color: var(--red); }
+        .btn.green { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+        .btn.sm { padding: 5px 10px; font-size: 0.7rem; }
+
+        /* Forms */
+        .form-row { display: grid; gap: 0.8rem; margin-bottom: 0.8rem; }
+        .form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+        @media (max-width: 500px) { .form-row.cols-2 { grid-template-columns: 1fr; } }
+        .field label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--gray); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.3px; }
+        .field input, .field select, .field textarea {
+            width: 100%; padding: 10px 14px; border-radius: 12px;
+            border: 1px solid var(--border); background: var(--bg); color: var(--navy);
+            font-family: inherit; font-size: 0.86rem; transition: var(--tr);
+        }
+        .field textarea { resize: vertical; min-height: 90px; }
+        .field input:focus, .field select:focus, .field textarea:focus {
+            outline: none; border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(245,176,66,0.18);
+        }
+
+        /* Message thread */
+        .thread { background: var(--bg); border-radius: 14px; padding: 1rem; margin-bottom: 1rem; }
+        .thread-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.8rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+        .thread-title { font-weight: 800; font-size: 0.92rem; }
+        .thread-count { font-size: 0.72rem; color: var(--gray); font-weight: 700; }
+        .msg { padding: 8px 12px; border-radius: 12px; font-size: 0.82rem; margin-bottom: 6px; max-width: 85%; }
+        .msg.parent { background: var(--gold); color: #0A192F; margin-right: auto; }
+        .msg.teacher { background: var(--white); border: 1px solid var(--border); margin-left: auto; }
+        .msg .meta { font-size: 0.62rem; opacity: 0.7; margin-top: 3px; font-weight: 600; }
+        .reply-form { display: flex; gap: 6px; margin-top: 0.6rem; }
+        .reply-form input { flex: 1; padding: 8px 14px; border-radius: 40px; border: 1px solid var(--border); background: var(--white); font-family: inherit; font-size: 0.82rem; }
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px);
+            background: var(--emerald); color: #fff; padding: 12px 24px;
+            border-radius: 40px; font-weight: 700; font-size: 0.85rem;
+            box-shadow: var(--shadow-md); opacity: 0; pointer-events: none;
+            transition: all 0.3s; z-index: 3000; max-width: 90vw;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .toast.error { background: var(--red); }
+
+        /* Empty */
+        .empty { text-align: center; padding: 3rem 1rem; color: var(--gray); font-size: 0.85rem; }
+        .empty i { font-size: 2rem; opacity: 0.3; margin-bottom: 0.8rem; display: block; }
+
+        @media (max-width: 600px) {
+            .admin-nav { position: static; }
+            .admin-shell { padding: 1rem 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<header id="mcs-header"></header>
+
+<div class="container" style="padding-top: 1rem;">
+    <a href="admin-dashboard.html" class="btn" style="margin-bottom: 0.8rem;">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Dashboard
+    </a>
+</div>
+
+<main class="admin-shell">
+    <nav class="admin-nav" aria-label="Admin sections">
+        <h2>Parent Management</h2>
+        <button class="nav-item active" data-section="overview"><i class="fas fa-chart-pie"></i> Overview</button>
+        <button class="nav-item" data-section="parents"><i class="fas fa-users"></i> Parents <span class="badge" id="parentsCount">0</span></button>
+        <button class="nav-item" data-section="messages"><i class="fas fa-comments"></i> Messages <span class="badge" id="messagesCount">0</span></button>
+        <button class="nav-item" data-section="permissions"><i class="fas fa-clipboard-check"></i> Permissions</button>
+        <button class="nav-item" data-section="fees"><i class="fas fa-credit-card"></i> Fees</button>
+        <button class="nav-item" data-section="audit"><i class="fas fa-history"></i> Audit Log</button>
+    </nav>
+
+    <section class="admin-main" id="adminMain">
+        <div class="empty"><i class="fas fa-spinner fa-spin"></i>Loading…</div>
+    </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script>
+/* ============================================================
+   ADMIN — PARENT MANAGEMENT
+   Depends on: app.js
+   Reads:  mcs:parents, mcs:parent:messages, mcs:parent:permissions,
+           mcs:fees, mcs:admin:audit, mcs:students
+   Writes: same keys (via writeBoth), mcs:admin:audit
+   ============================================================ */
+(function () {
+    'use strict';
+
+    if (typeof MCS === 'undefined') {
+        document.body.innerHTML = '<div style="padding:3rem; text-align:center; font-family:sans-serif;"><h2>Configuration error</h2><p>app.js not loaded.</p></div>';
+        return;
+    }
+
+    // Guard: require admin login
+    const session = MCS.requireAuth();
+    if (!session) return;
+
+    const $ = MCS.$;
+    const $$ = MCS.$$;
+    const esc = MCS.escapeHTML;
+    const writeBoth = MCS.writeBoth;
+    const readFirst = MCS.readFirst;
+
+    const KEYS = {
+        parents: ['mcs:parents', 'mcs_parent_accounts'],
+        messages: ['mcs:parent:messages', 'mcs_parent_messages'],
+        permissions: ['mcs:parent:permissions', 'mcs_permissions'],
+        fees: ['mcs:fees', 'mcs_fee_records'],
+        audit: 'mcs:admin:audit',
+        students: ['mcs:students', 'mcs_master_students']
+    };
+
+    let section = 'overview';
+
+    /* ---------- HELPERS ---------- */
+    function toast(msg, err = false) {
+        const el = $('#toast');
+        el.textContent = msg;
+        el.classList.toggle('error', err);
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+    function fmt(ts) { return new Date(ts).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }); }
+    function fmtTime(ts) { return new Date(ts).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+    function initials(name) { return String(name||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase(); }
+    function getStudentName(id) {
+        const list = readFirst(KEYS.students, []) || [];
+        const s = list.find(x => x.id === id);
+        return s ? s.name : id;
+    }
+
+    /* ============================================================
+       SECTION RENDERERS
+       ============================================================ */
+    function renderOverview() {
+        const parents = readFirst(KEYS.parents, []) || [];
+        const messages = readFirst(KEYS.messages, {}) || {};
+        const permissions = readFirst(KEYS.permissions, {}) || {};
+        const fees = readFirst(KEYS.fees, {}) || {};
+        const audit = readFirst(KEYS.audit, []) || [];
+
+        // Count pending things
+        const msgCount = Object.values(messages).reduce((s, arr) => s + (arr?.filter(m => m.sender === 'parent').length || 0), 0);
+        const permPending = Object.values(permissions).filter(v => v === true || (v && v.approved)).length;
+        const unpaidCount = Object.values(fees).filter(f => (f.paid || 0) < (f.totalFee || 0)).length;
+
+        $('#adminMain').innerHTML = `
+            <div class="main-head">
+                <div>
+                    <h1>Overview</h1>
+                    <div class="sub">Real-time snapshot of parent portal activity</div>
+                </div>
+            </div>
+            <div class="kpi-row">
+                <div class="kpi gold"><div class="label">Parent Accounts</div><div class="value">${parents.length}</div></div>
+                <div class="kpi"><div class="label">Messages</div><div class="value">${msgCount}</div></div>
+                <div class="kpi green"><div class="label">Permissions Approved</div><div class="value">${permPending}</div></div>
+                <div class="kpi red"><div class="label">Unpaid Fees</div><div class="value">${unpaidCount}</div></div>
+            </div>
+            <h2 style="font-size: 1rem; font-weight: 800; margin-top: 1.5rem; margin-bottom: 0.8rem;">Recent Activity</h2>
+            ${audit.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>When</th><th>Action</th><th>Actor</th><th>Detail</th></tr></thead><tbody>
+                ${audit.slice(-15).reverse().map(a => `<tr>
+                    <td>${esc(fmtTime(a.at))}</td>
+                    <td><strong>${esc(a.action)}</strong></td>
+                    <td>${esc(a.by || a.actor || 'system')}</td>
+                    <td style="font-size:0.75rem; color:var(--gray);">${esc(JSON.stringify(a.detail || {}).slice(0, 80))}</td>
+                </tr>`).join('')}
+            </tbody></table></div>` : '<div class="empty"><i class="fas fa-history"></i>No activity yet</div>'}
+        `;
+    }
+
+    function renderParents() {
+        const parents = readFirst(KEYS.parents, []) || [];
+
+        $('#adminMain').innerHTML = `
+            <div class="main-head">
+                <div>
+                    <h1>Parent Accounts</h1>
+                    <div class="sub">${parents.length} account${parents.length === 1 ? '' : 's'} registered</div>
+                </div>
+                <button class="btn gold" id="exportParentsBtn"><i class="fas fa-file-csv"></i> Export CSV</button>
+            </div>
+            ${parents.length ? `<div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Linked Children</th><th>Registered</th><th></th></tr></thead>
+                <tbody>
+                    ${parents.map(p => `<tr>
+                        <td><strong>${esc(p.name || '—')}</strong></td>
+                        <td>${esc(p.email || '—')}</td>
+                        <td>${esc(p.phone || '—')}</td>
+                        <td>${(p.linkedStudents || []).map(id => esc(getStudentName(id))).join(', ') || '—'}</td>
+                        <td>${p.createdAt ? esc(fmt(p.createdAt)) : '—'}</td>
+                        <td>
+                            <button class="btn red sm" data-delete-parent="${esc(p.id)}" title="Delete account">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>`).join('')}
+                </tbody>
+            </table></div>` : '<div class="empty"><i class="fas fa-users"></i>No parent accounts yet.</div>'}
+        `;
+
+        $('#exportParentsBtn')?.addEventListener('click', () => {
+            MCS.exportCSV(KEYS.parents[0], 'parent-accounts.csv');
+        });
+
+        $$('[data-delete-parent]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!confirm('Delete this parent account? Their children will need to re-register.')) return;
+                const id = btn.dataset.deleteParent;
+                const list = (readFirst(KEYS.parents, []) || []).filter(p => p.id !== id);
+                writeBoth(KEYS.parents, list);
+                MCS.auditLog('admin:parent_deleted', { parentId: id }, session.username || 'admin');
+                toast('Parent account deleted');
+                renderParents();
+                refreshBadges();
+            });
+        });
+    }
+
+    function renderMessages() {
+        const messages = readFirst(KEYS.messages, {}) || {};
+        const chatKeys = Object.keys(messages).filter(k => (messages[k] || []).length);
+
+        $('#adminMain').innerHTML = `
+            <div class="main-head">
+                <div>
+                    <h1>Parent Messages</h1>
+                    <div class="sub">${chatKeys.length} conversation${chatKeys.length === 1 ? '' : 's'} with parents</div>
+                </div>
+            </div>
+            ${chatKeys.length ? chatKeys.map(key => {
+                const studentId = key.replace(/^chat_/, '');
+                const studentName = getStudentName(studentId);
+                const msgs = messages[key] || [];
+                return `<div class="thread" data-thread="${esc(key)}">
+                    <div class="thread-head">
+                        <div class="thread-title"><i class="fas fa-user-graduate" style="color:var(--gold);"></i> ${esc(studentName)} <span style="color:var(--gray); font-weight:600; font-size:0.78rem;">(${esc(studentId)})</span></div>
+                        <div class="thread-count">${msgs.length} message${msgs.length === 1 ? '' : 's'}</div>
+                    </div>
+                    ${msgs.map(m => `
+                        <div class="msg ${m.sender === 'parent' ? 'parent' : 'teacher'}">
+                            ${esc(m.text)}
+                            <div class="meta">${m.sender === 'parent' ? 'Parent' : 'Teacher'} · ${esc(fmtTime(m.timestamp))}</div>
+                        </div>
+                    `).join('')}
+                    <form class="reply-form" data-reply="${esc(key)}">
+                        <input type="text" placeholder="Reply as teacher…" required>
+                        <button type="submit" class="btn gold sm"><i class="fas fa-paper-plane"></i> Send</button>
+                    </form>
+                </div>`;
+            }).join('') : '<div class="empty"><i class="fas fa-comments"></i>No parent messages yet.</div>'}
+        `;
+
+        $$('[data-reply]').forEach(form => {
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                const chatKey = form.dataset.reply;
+                const input = form.querySelector('input');
+                const text = input.value.trim();
+                if (!text) return;
+
+                const msgs = readFirst(KEYS.messages, {}) || {};
+                if (!msgs[chatKey]) msgs[chatKey] = [];
+                msgs[chatKey].push({
+                    sender: 'teacher',
+                    text,
+                    timestamp: Date.now(),
+                    adminId: session.username || 'admin'
+                });
+                writeBoth(KEYS.messages, msgs);
+                MCS.auditLog('admin:message_replied', {
+                    studentId: chatKey.replace(/^chat_/, ''),
+                    preview: text.slice(0, 40)
+                }, session.username || 'admin');
+                toast('Reply sent — parent sees it in real time');
+                renderMessages();
+            });
+        });
+    }
+
+    function renderPermissions() {
+        const permissions = readFirst(KEYS.permissions, {}) || {};
+        const entries = Object.entries(permissions);
+
+        $('#adminMain').innerHTML = `
+            <div class="main-head">
+                <div>
+                    <h1>Permission Approvals</h1>
+                    <div class="sub">${entries.length} permission${entries.length === 1 ? '' : 's'} on file</div>
+                </div>
+            </div>
+            ${entries.length ? `<div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Student</th><th>Permission</th><th>Status</th><th>Approved</th><th>By</th></tr></thead>
+                <tbody>
+                    ${entries.map(([key, val]) => {
+                        const approved = val === true || (val && val.approved);
+                        const at = (val && val.approvedAt) ? fmt(val.approvedAt) : '—';
+                        const by = (val && val.approvedBy) ? val.approvedBy : '—';
+                        const match = key.match(/^perm_(.+?)_(.+)$/);
+                        const studentId = match ? match[1] : '—';
+                        const permType = match ? match[2].replace(/_/g, ' ') : key;
+                        return `<tr>
+                            <td><strong>${esc(getStudentName(studentId))}</strong><br><span style="font-size:0.7rem; color:var(--gray);">${esc(studentId)}</span></td>
+                            <td>${esc(permType)}</td>
+                            <td>${approved ? '<span style="color:var(--green); font-weight:800;"><i class="fas fa-check-circle"></i> Approved</span>' : '<span style="color:var(--gray);">Pending</span>'}</td>
+                            <td>${esc(at)}</td>
+                            <td>${esc(by)}</td>
+                        </tr>`;
+                    }).join('')}
+                </tbody>
+            </table></div>` : '<div class="empty"><i class="fas fa-clipboard-check"></i>No permission slips yet.</div>'}
+        `;
+    }
+
+    function renderFees() {
+        const fees = readFirst(KEYS.fees, {}) || {};
+        const students = readFirst(KEYS.students, []) || [];
+        const entries = Object.entries(fees);
+
+        $('#adminMain').innerHTML = `
+            <div class="main-head">
+                <div>
+                    <h1>Fee Records</h1>
+                    <div class="sub">${entries.length} student record${entries.length === 1 ? '' : 's'}</div>
+                </div>
+                <button class="btn gold" id="recordPaymentBtn"><i class="fas fa-plus"></i> Record Payment</button>
+            </div>
+            ${entries.length ? `<div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>Student</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th>Transactions</th></tr></thead>
+                <tbody>
+                    ${entries.map(([studentId, fee]) => {
+                        const total = Number(fee.totalFee) || 0;
+                        const paid = Number(fee.paid) || 0;
+                        const bal = total - paid;
+                        const status = fee.status || (bal <= 0 ? 'Paid' : paid > 0 ? 'Partial' : 'Unpaid');
+                        const statusColor = status === 'Paid' ? 'var(--green)' : status === 'Partial' ? 'var(--gold)' : 'var(--red)';
+                        return `<tr>
+                            <td><strong>${esc(getStudentName(studentId))}</strong><br><span style="font-size:0.7rem; color:var(--gray);">${esc(studentId)}</span></td>
+                            <td>${total.toLocaleString()} ETB</td>
+                            <td>${paid.toLocaleString()} ETB</td>
+                            <td>${bal.toLocaleString()} ETB</td>
+                            <td><span style="color:${statusColor}; font-weight:800;">${esc(status)}</span></td>
+                            <td>${(fee.transactions || []).length}</td>
+                        </tr>`;
+                    }).join('')}
+                </tbody>
+            </table></div>` : '<div class="empty"><i class="fas fa-credit-card"></i>No fee records yet.</div>'}
+        `;
+
+        $('#recordPaymentBtn')?.addEventListener('click', openPaymentModal);
+    }
+
+    function renderAudit() {
+        const audit = readFirst(KEYS.audit, []) || [];
+
+        $('#adminMain').innerHTML = `
+            <div class="main-head">
+                <div>
+                    <h1>Audit Log</h1>
+                    <div class="sub">${audit.length} event${audit.length === 1 ? '' : 's'} recorded</div>
+                </div>
+                <button class="btn red" id="clearAuditBtn"><i class="fas fa-trash"></i> Clear Log</button>
+            </div>
+            ${audit.length ? `<div class="tbl-wrap"><table class="tbl">
+                <thead><tr><th>When</th><th>Action</th><th>Actor</th><th>Detail</th></tr></thead>
+                <tbody>
+                    ${audit.slice(-100).reverse().map(a => `<tr>
+                        <td>${esc(fmtTime(a.at))}</td>
+                        <td><strong>${esc(a.action)}</strong></td>
+                        <td>${esc(a.by || a.actor || 'system')}</td>
+                        <td style="font-size:0.72rem; color:var(--gray); font-family:'Courier New',monospace;">${esc(JSON.stringify(a.detail || {}).slice(0, 120))}</td>
+                    </tr>`).join('')}
+                </tbody>
+            </table></div>` : '<div class="empty"><i class="fas fa-history"></i>No audit events yet.</div>'}
+        `;
+
+        $('#clearAuditBtn')?.addEventListener('click', () => {
+            if (!confirm('Clear the entire audit log? This cannot be undone.')) return;
+            localStorage.setItem(KEYS.audit, '[]');
+            MCS.auditLog('admin:audit_cleared', {}, session.username || 'admin');
+            toast('Audit log cleared');
+            renderAudit();
+        });
+    }
+
+    /* ---------- PAYMENT MODAL ---------- */
+    function openPaymentModal() {
+        const students = readFirst(KEYS.students, []) || [];
+        const existing = readFirst(KEYS.fees, {}) || {};
+
+        // Build modal
+        let modal = $('#paymentModal');
+        if (modal) modal.remove();
+        modal = document.createElement('div');
+        modal.id = 'paymentModal';
+        modal.style.cssText = 'position:fixed;inset:0;background:rgba(10,25,47,0.75);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:2000;padding:1rem;';
+        modal.innerHTML = `
+            <div style="background:var(--white);border-radius:20px;max-width:480px;width:100%;padding:1.5rem;box-shadow:var(--shadow-md);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                    <h2 style="font-family:'Playfair Display',serif;font-size:1.2rem;">Record Payment</h2>
+                    <button id="closePayModal" class="btn sm" style="width:36px;height:36px;padding:0;justify-content:center;"><i class="fas fa-times"></i></button>
+                </div>
+                <form id="paymentForm">
+                    <div class="form-row">
+                        <div class="field">
+                            <label>Student</label>
+                            <select id="payStudent" required>
+                                <option value="">Select student…</option>
+                                ${students.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.id)})</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row cols-2">
+                        <div class="field">
+                            <label>Total Fee (ETB)</label>
+                            <input type="number" id="payTotal" required min="0" placeholder="e.g., 4200">
+                        </div>
+                        <div class="field">
+                            <label>Amount Paid Now (ETB)</label>
+                            <input type="number" id="payAmount" required min="0" placeholder="e.g., 1000">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="field">
+                            <label>Method</label>
+                            <select id="payMethod">
+                                <option>Cash</option>
+                                <option>Bank Transfer</option>
+                                <option>Tele Birr</option>
+                                <option>CBE Birr</option>
+                                <option>Cheque</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn gold" style="width:100%;justify-content:center;padding:11px;">
+                        <i class="fas fa-check"></i> Record Payment
+                    </button>
+                </form>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        // Pre-fill if student already has a record
+        $('#payStudent').addEventListener('change', e => {
+            const rec = existing[e.target.value];
+            if (rec) {
+                $('#payTotal').value = rec.totalFee || '';
+                const bal = (rec.totalFee || 0) - (rec.paid || 0);
+                $('#payAmount').value = Math.max(0, bal);
+            }
+        });
+
+        $('#closePayModal').addEventListener('click', () => modal.remove());
+        modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+
+        $('#paymentForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const sid = $('#payStudent').value;
+            const total = Number($('#payTotal').value) || 0;
+            const amount = Number($('#payAmount').value) || 0;
+            const method = $('#payMethod').value;
+
+            if (!sid) { toast('Select a student', true); return; }
+            if (amount <= 0) { toast('Enter a valid amount', true); return; }
+
+            const fees = readFirst(KEYS.fees, {}) || {};
+            if (!fees[sid]) fees[sid] = { totalFee: total, paid: 0, status: 'Unpaid', transactions: [] };
+            fees[sid].totalFee = total || fees[sid].totalFee;
+            fees[sid].paid = (fees[sid].paid || 0) + amount;
+            fees[sid].transactions = fees[sid].transactions || [];
+            fees[sid].transactions.push({
+                date: new Date().toISOString(),
+                amount,
+                method,
+                by: session.username || 'admin'
+            });
+            if (fees[sid].paid >= fees[sid].totalFee) fees[sid].status = 'Paid';
+            else if (fees[sid].paid > 0) fees[sid].status = 'Partial';
+
+            writeBoth(KEYS.fees, fees);
+            MCS.auditLog('admin:payment_recorded', {
+                studentId: sid, amount, method, totalFee: fees[sid].totalFee
+            }, session.username || 'admin');
+
+            modal.remove();
+            toast(`Recorded ${amount.toLocaleString()} ETB for ${getStudentName(sid)}`);
+            renderFees();
+        });
+    }
+
+    /* ---------- BADGE COUNTS ---------- */
+    function refreshBadges() {
+        const parents = readFirst(KEYS.parents, []) || [];
+        const messages = readFirst(KEYS.messages, {}) || {};
+        const msgCount = Object.values(messages).reduce((s, arr) => s + (arr?.filter(m => m.sender === 'parent').length || 0), 0);
+        $('#parentsCount').textContent = parents.length;
+        $('#messagesCount').textContent = msgCount;
+    }
+
+    /* ---------- SECTION SWITCH ---------- */
+    function setSection(name) {
+        section = name;
+        $$('.nav-item').forEach(item => item.classList.toggle('active', item.dataset.section === name));
+        switch (name) {
+            case 'overview': renderOverview(); break;
+            case 'parents': renderParents(); break;
+            case 'messages': renderMessages(); break;
+            case 'permissions': renderPermissions(); break;
+            case 'fees': renderFees(); break;
+            case 'audit': renderAudit(); break;
+        }
+    }
+
+    /* ---------- INIT ---------- */
+    function init() {
+        MCS.bootCommon('admin-parents.html');
+        MCS.applyLang(MCS.currentLang);
+
+        $$('.nav-item').forEach(item => {
+            item.addEventListener('click', () => setSection(item.dataset.section));
+        });
+
+        refreshBadges();
+        setSection('overview');
+
+        // Real-time updates
+        window.addEventListener('storage', () => {
+            refreshBadges();
+            if (section) setSection(section);
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) { refreshBadges(); if (section) setSection(section); }
+        });
+
+        // Extend admin session on activity
+        ['click', 'keydown', 'scroll'].forEach(evt => {
+            document.addEventListener(evt, MCS.extendSession, { passive: true });
+        });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+
+})();
+</script>
+</body>
+</html>

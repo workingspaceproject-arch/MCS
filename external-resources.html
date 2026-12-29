@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS External Resources | Clubs & Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .card, body.dark .club-card, body.dark .story-card {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Navigation (consistent) */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 48px;
+            width: auto;
+            border-radius: 12px;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0A192F, #F5B042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--mcs-navy);
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: var(--mcs-gold); }
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--mcs-navy);
+        }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 75px);
+                background: var(--mcs-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: 0.3s;
+                z-index: 999;
+                gap: 1.5rem;
+            }
+            .nav-links.open { left: 0; }
+            .menu-icon { display: block; }
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            padding: 3rem 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            border-left: 5px solid var(--mcs-gold);
+            padding-left: 1rem;
+        }
+        .library-card {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+        .library-btn {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .club-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+        }
+        .club-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .club-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .club-name {
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+        .achievement-badge {
+            background: var(--mcs-gold);
+            color: #0A192F;
+            padding: 2px 8px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            display: inline-block;
+            margin-top: 8px;
+        }
+        .story-card {
+            background: var(--mcs-white);
+            border-radius: 24px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--mcs-gold);
+        }
+        .btn-apply {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: 700;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            padding: 1.5rem;
+            max-width: 500px;
+            width: 90%;
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="photo/Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">MCS EXTERNAL HUB</span>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="calendar.html">EVENTS</a>
+        <a href="resultsx.html">RESULTS</a>
+        <a href="news.html">NEWS</a>
+        <a href="consultation.html">GUIDANCE</a>
+        <a href="conduct.html">RULES</a>
+        <a href="Principal.html">PRINCIPAL</a>
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h1><i class="fas fa-external-link-alt"></i> External Resources & Clubs</h1>
+        <p>Your gateway to the public library and vibrant school clubs</p>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Public Library Direction Button -->
+    <div class="library-card">
+        <i class="fas fa-book-open" style="font-size: 3rem; color: var(--mcs-gold);"></i>
+        <h2>Public Digital Library</h2>
+        <p>Access thousands of textbooks, past exam papers, and research materials</p>
+        <button class="library-btn" onclick="window.location.href='public-library.html'"><i class="fas fa-arrow-right"></i> Enter Library</button>
+    </div>
+
+    <!-- School Clubs Section -->
+    <div class="section-title"><i class="fas fa-users"></i> Elite School Clubs</div>
+    <div class="clubs-grid" id="clubsGrid"></div>
+
+    <!-- Charity Club Focus: Moral Stories & Blog -->
+    <div class="section-title"><i class="fas fa-hand-holding-heart"></i> Ethiopian Spirit of Giving – Charity Club</div>
+    <div id="charityStories"></div>
+</div>
+
+<!-- Membership Application Modal -->
+<div id="applyModal" class="modal">
+    <div class="modal-content">
+        <span id="closeModal" style="float: right; font-size: 1.8rem; cursor: pointer;">&times;</span>
+        <h3>Join Club</h3>
+        <p id="modalClubName"></p>
+        <input type="text" id="applicantName" placeholder="Your full name" style="width:100%; margin:8px 0; padding:8px; border-radius:60px;">
+        <input type="email" id="applicantEmail" placeholder="Email" style="width:100%; margin:8px 0; padding:8px; border-radius:60px;">
+        <input type="text" id="applicantGrade" placeholder="Grade" style="width:100%; margin:8px 0; padding:8px; border-radius:60px;">
+        <textarea id="applicantReason" rows="2" placeholder="Why do you want to join?" style="width:100%; margin:8px 0; padding:8px; border-radius:20px;"></textarea>
+        <button id="submitApplication" class="btn-apply" style="width:100%;">Submit Application</button>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Meki Catholic School – External Hub | <i class="fas fa-globe-africa"></i> Explore & Engage</p>
+    </div>
+</footer>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+</div>
+
+<script>
+    // ---------- CLUB DATABASE (10+ elite clubs) ----------
+    const clubs = [
+        { id: 1, name: "🇪🇹 Charity & Generosity Club", icon: "🤝", leader: "Ms. Genet Alemu", established: "2018", achievements: "Collected 50,000 ETB for orphanages; 200+ food packs distributed; Blood donation drive (2025).", activities: "Weekly donation drives, community clean‑ups, fundraising for local schools.", foundingStory: "Inspired by the Ethiopian tradition of 'Debo' (community work), students created this club to spread kindness." },
+        { id: 2, name: "🤖 Robotics & AI Club", icon: "🤖", leader: "Dr. Tekle Berhan", established: "2020", achievements: "2nd place National Robotics Competition (2025); Built a solar‑powered water pump prototype.", activities: "Weekly coding workshops, Raspberry Pi sessions, national competition prep." },
+        { id: 3, name: "🎨 Creative Arts Club", icon: "🎨", leader: "Ms. Saron Woldemariam", established: "2016", achievements: "Annual art exhibition raised 15,000 ETB; Mural painted in the G+2 block.", activities: "Painting, sketching, digital art, and school decoration projects." },
+        { id: 4, name: "⚖️ Debate & Public Speaking", icon: "⚖️", leader: "Mr. Henok Desta", established: "2019", achievements: "Rift Valley Debate Champions 2025; 3 students qualified for national debate finals.", activities: "Weekly debates, public speaking workshops, mock UN sessions." },
+        { id: 5, name: "🌍 Environmental Club", icon: "🌿", leader: "Ms. Tigist Ayele", established: "2017", achievements: "Planted 1,000 trees; School recycling program; Won 'Green School' award.", activities: "Tree planting, recycling drives, climate awareness campaigns." },
+        { id: 6, name: "📚 Literary & Journalism Club", icon: "📝", leader: "Mr. Yosef Gere", established: "2015", achievements: "Published 12 issues of 'MCS Voice'; Interviewed alumni for school magazine.", activities: "Writing articles, interviewing, managing the school blog." },
+        { id: 7, name: "🏀 Sports & Wellness Club", icon: "⚽", leader: "Coach Biruk Tesfaye", established: "2014", achievements: "Regional football champions (2024, 2025); 85% student participation in sports day.", activities: "Training sessions, inter‑house competitions, fitness challenges." },
+        { id: 8, name: "🔬 Science & Innovation Club", icon: "🧪", leader: "Dr. Abebe Bekele", established: "2019", achievements: "National Science Fair gold medal; Developed a low‑cost water filter.", activities: "Science fairs, lab experiments, guest lectures from researchers." },
+        { id: 9, name: "🎭 Drama & Cultural Club", icon: "🎭", leader: "Ms. Martha Tadesse", established: "2018", achievements: "Performed at National Youth Festival; Revived traditional Ethiopian plays.", activities: "Theatre productions, cultural dance, storytelling events." },
+        { id: 10, name: "💻 Coding & Tech Club", icon: "💻", leader: "Mr. Tekle Berhan", established: "2021", achievements: "Developed school website; Won 'Most Innovative Project' at Ethio Coders Hackathon.", activities: "Python basics, web development, hackathon preparation." },
+        { id: 11, name: "🎵 Music & Band Club", icon: "🎵", leader: "W/ro Selam Tesfaye", established: "2016", achievements: "Performed at 2025 Graduation Ceremony; Composed school anthem.", activities: "Instrument lessons, choir practice, school event performances." }
+    ];
+
+    // Charity extra stories/blogs
+    const charityStories = [
+        { id: 1, title: "The Ethiopian Spirit of 'Debo'", content: "In Ethiopian culture, 'Debo' means working together for the common good. Our Charity Club embraces this by organizing communal food drives, helping elderly neighbours, and supporting orphans." },
+        { id: 2, title: "A Meal Shared is a Meal Multiplied", content: "Last holiday, our club raised over 30,000 ETB and provided hot meals to 400 families in Meki. The smiles reminded us that generosity feeds the soul as much as the body." },
+        { id: 3, title: "Why Giving is the Secret to Happiness", content: "Studies show that giving activates the brain's reward centre. Our club members report higher life satisfaction and lower stress – a true win-win." }
+    ];
+
+    function renderClubs() {
+        const container = document.getElementById('clubsGrid');
+        container.innerHTML = clubs.map(c => `
+            <div class="club-card">
+                <div class="club-icon">${c.icon}</div>
+                <div class="club-name">${c.name}</div>
+                <div><strong>Leader:</strong> ${c.leader}</div>
+                <div><strong>Established:</strong> ${c.established}</div>
+                <div><strong>Achievements:</strong> ${c.achievements}</div>
+                <div><strong>Activities:</strong> ${c.activities}</div>
+                <button class="btn-apply" onclick="openApplyModal(${c.id}, '${c.name.replace(/'/g, "\\'")}')">Join Club</button>
+            </div>
+        `).join('');
+    }
+
+    function renderCharityStories() {
+        const container = document.getElementById('charityStories');
+        container.innerHTML = charityStories.map(s => `
+            <div class="story-card">
+                <i class="fas fa-quote-left" style="color: var(--mcs-gold); margin-right: 8px;"></i>
+                <strong>${s.title}</strong>
+                <p style="margin-top: 6px;">${s.content}</p>
+            </div>
+        `).join('');
+    }
+
+    // Application logic (store in localStorage)
+    let applications = JSON.parse(localStorage.getItem('mcs_club_applications')) || [];
+    let currentClubId = null;
+    let currentClubName = "";
+
+    function openApplyModal(clubId, clubName) {
+        currentClubId = clubId;
+        currentClubName = clubName;
+        document.getElementById('modalClubName').innerText = `Apply for: ${clubName}`;
+        document.getElementById('applicantName').value = '';
+        document.getElementById('applicantEmail').value = '';
+        document.getElementById('applicantGrade').value = '';
+        document.getElementById('applicantReason').value = '';
+        document.getElementById('applyModal').style.display = 'flex';
+    }
+
+    document.getElementById('submitApplication').addEventListener('click', () => {
+        const name = document.getElementById('applicantName').value.trim();
+        const email = document.getElementById('applicantEmail').value.trim();
+        const grade = document.getElementById('applicantGrade').value.trim();
+        const reason = document.getElementById('applicantReason').value.trim();
+        if (!name || !email || !grade || !reason) {
+            alert("Please fill all fields.");
+            return;
+        }
+        const newApp = {
+            id: Date.now(),
+            clubId: currentClubId,
+            clubName: currentClubName,
+            name: name,
+            email: email,
+            grade: grade,
+            reason: reason,
+            date: new Date().toISOString()
+        };
+        applications.push(newApp);
+        localStorage.setItem('mcs_club_applications', JSON.stringify(applications));
+        alert("Application submitted! Club leader will contact you.");
+        document.getElementById('applyModal').style.display = 'none';
+        showToast("Application received!");
+    });
+
+    document.getElementById('closeModal').addEventListener('click', () => {
+        document.getElementById('applyModal').style.display = 'none';
+    });
+    window.onclick = (e) => { if (e.target.classList.contains('modal')) e.target.style.display = 'none'; };
+
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    renderClubs();
+    renderCharityStories();
+</script>
+</body>
+</html>

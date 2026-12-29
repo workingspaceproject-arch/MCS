@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Global Opportunities | Scholarships & Mentorship</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            transition: background 0.3s, color 0.3s;
+        }
+        body.dark {
+            --mcs-navy: #E2E8F0;
+            --mcs-white: #0F172A;
+            --mcs-light-bg: #1E293B;
+            --mcs-gray: #CBD5E1;
+            background: #0F172A;
+            color: #F1F5F9;
+        }
+        body.dark .card, body.dark .opportunity-card, body.dark .help-card, body.dark .apply-card {
+            background: #1E293B;
+            border-color: #334155;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* Navigation (same as before) */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        body.dark nav { background: rgba(15,23,42,0.95); }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 48px;
+            width: auto;
+            border-radius: 12px;
+        }
+        .logo-text {
+            font-weight: 900;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #0A192F, #F5B042);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--mcs-navy);
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: var(--mcs-gold); }
+        .dark-toggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--mcs-navy);
+        }
+        .menu-icon { display: none; font-size: 1.8rem; cursor: pointer; }
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 75px);
+                background: var(--mcs-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 2rem;
+                transition: 0.3s;
+                z-index: 999;
+                gap: 1.5rem;
+            }
+            .nav-links.open { left: 0; }
+            .menu-icon { display: block; }
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--mcs-emerald), #1B4D2E);
+            padding: 3rem 0;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem;
+            border-left: 5px solid var(--mcs-gold);
+            padding-left: 1rem;
+        }
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: var(--mcs-white);
+            padding: 1rem;
+            border-radius: 60px;
+            box-shadow: var(--shadow-sm);
+        }
+        .filter-group {
+            flex: 1;
+            min-width: 140px;
+        }
+        select, input {
+            width: 100%;
+            padding: 8px 16px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+        }
+        .btn-primary {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .opportunities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .opportunity-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+        }
+        .opportunity-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .type-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--mcs-gold);
+            color: #0A192F;
+            padding: 4px 10px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+        .deadline {
+            font-size: 0.7rem;
+            color: var(--mcs-red);
+            margin: 8px 0;
+        }
+        .action-icons {
+            margin-top: 12px;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+        .action-icons i {
+            cursor: pointer;
+            opacity: 0.7;
+            transition: 0.2s;
+        }
+        .action-icons i:hover {
+            opacity: 1;
+            color: var(--mcs-gold);
+        }
+        .help-grid, .apply-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .help-card, .apply-card {
+            background: var(--mcs-white);
+            border-radius: 28px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .apply-card form input, .apply-card form textarea {
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            padding: 1.5rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        footer {
+            background: var(--mcs-navy);
+            color: #cdd9f4;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+        @media (max-width: 700px) {
+            .filter-bar { flex-direction: column; }
+            .apply-grid, .help-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo-area">
+        <img src="photo/Logo.jpg" alt="MCS Logo" class="logo-img" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        <span class="logo-text">MCS GLOBAL OPPORTUNITIES</span>
+    </div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">HOME</a>
+        <a href="calendar.html">EVENTS</a>
+        <a href="resultsx.html">RESULTS</a>
+        <a href="news.html">NEWS</a>
+        <a href="consultation.html">GUIDANCE</a>
+        <a href="conduct.html">RULES</a>
+        <a href="Principal.html">PRINCIPAL</a>
+        <button class="dark-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h1><i class="fas fa-globe-africa"></i> Scholarships & Global Opportunities</h1>
+        <p>Your gateway to international scholarships, internships, and mentorship programs</p>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Filter Bar (unchanged) -->
+    <div class="filter-bar">
+        <div class="filter-group">
+            <label>🔍 Search</label>
+            <input type="text" id="searchInput" placeholder="Keyword...">
+        </div>
+        <div class="filter-group">
+            <label>📌 Type</label>
+            <select id="typeFilter">
+                <option value="all">All</option>
+                <option value="Scholarship">Scholarships</option>
+                <option value="Internship">Internships</option>
+                <option value="Mentorship">Mentorship</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>🌍 Region</label>
+            <select id="regionFilter">
+                <option value="all">All</option>
+                <option value="Africa">Africa</option>
+                <option value="Europe">Europe</option>
+                <option value="North America">North America</option>
+                <option value="Asia">Asia</option>
+                <option value="Global">Global</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>⏳ Deadline</label>
+            <select id="deadlineFilter">
+                <option value="all">All</option>
+                <option value="upcoming">Upcoming (within 30 days)</option>
+                <option value="rolling">Rolling</option>
+            </select>
+        </div>
+        <button id="resetFiltersBtn" class="btn-primary">Reset Filters</button>
+    </div>
+
+    <!-- Opportunities Grid (unchanged) -->
+    <div class="opportunities-grid" id="opportunitiesGrid"></div>
+
+    <!-- NEW: Apply for MCS Scholarship (Merit / Need‑Based) -->
+    <h2 class="section-title"><i class="fas fa-file-signature"></i> Apply for MCS Scholarship</h2>
+    <div class="apply-grid">
+        <div class="apply-card">
+            <h3>📝 Merit‑Based or Financial Aid Scholarship Application</h3>
+            <form id="scholarshipForm">
+                <input type="text" id="scholarshipName" placeholder="Full Name *" required>
+                <input type="email" id="scholarshipEmail" placeholder="Email Address *" required>
+                <select id="scholarshipGrade" required>
+                    <option value="">Select Grade</option>
+                    <option>9</option><option>10</option><option>11</option><option>12</option>
+                </select>
+                <input type="text" id="scholarshipGPA" placeholder="Current GPA (out of 4.0) *" required>
+                <select id="scholarshipType" required>
+                    <option value="">Select Scholarship Type</option>
+                    <option value="Merit">Merit‑Based (Academic Excellence)</option>
+                    <option value="Need">Need‑Based (Financial Aid)</option>
+                </select>
+                <textarea id="scholarshipStatement" rows="3" placeholder="Why do you deserve this scholarship? (max 300 words)" required></textarea>
+                <label style="font-size:0.7rem;">Upload supporting documents (simulated):</label>
+                <input type="file" id="scholarshipFile" accept=".pdf,.jpg">
+                <button type="submit" class="btn-primary" style="width:100%; margin-top:8px;">Submit Application</button>
+            </form>
+            <div id="scholarshipStatus" style="margin-top: 10px; font-size:0.8rem;"></div>
+        </div>
+        <div class="apply-card">
+            <h3>📋 Application Guidance</h3>
+            <p><strong>Step‑by‑step:</strong></p>
+            <ol style="margin-left: 1.2rem;">
+                <li>Check eligibility criteria for the scholarship.</li>
+                <li>Prepare your academic transcripts and recommendation letters.</li>
+                <li>Write a compelling personal statement (use our essay guide below).</li>
+                <li>Submit the form above – our scholarship committee will review within 2 weeks.</li>
+                <li>If shortlisted, you will be invited for an interview (virtual or in‑person).</li>
+            </ol>
+            <p><strong>Need help?</strong> Contact the Help Team via <a href="counseling.html" style="color:var(--mcs-gold);">Counseling Hub</a>.</p>
+        </div>
+    </div>
+
+    <!-- NEW: Common Up Platform & International Application Support -->
+    <h2 class="section-title"><i class="fas fa-globe"></i> Common Up & Global Application Platforms</h2>
+    <div class="help-grid">
+        <div class="help-card">
+            <i class="fab fa-internet-explorer" style="font-size: 2rem; color: var(--mcs-gold);"></i>
+            <h3>🌐 Common App</h3>
+            <p>Apply to over 900 universities worldwide using one application. <a href="https://www.commonapp.org/" target="_blank" style="color: var(--mcs-gold);">Start here →</a></p>
+            <p>Fee waivers available for eligible Ethiopian students.</p>
+        </div>
+        <div class="help-card">
+            <i class="fas fa-handshake" style="font-size: 2rem; color: var(--mcs-gold);"></i>
+            <h3>🤝 Common Purpose</h3>
+            <p>Leadership development programmes for young changemakers. <a href="https://commonpurpose.org/" target="_blank" style="color: var(--mcs-gold);">Explore →</a></p>
+        </div>
+        <div class="help-card">
+            <i class="fas fa-graduation-cap" style="font-size: 2rem; color: var(--mcs-gold);"></i>
+            <h3>🎓 EducationUSA (Ethiopia)</h3>
+            <p>Free advising on US university admissions and scholarships. <a href="https://educationusa.org/" target="_blank" style="color: var(--mcs-gold);">Visit →</a></p>
+        </div>
+        <div class="help-card">
+            <i class="fas fa-chalkboard-teacher" style="font-size: 2rem; color: var(--mcs-gold);"></i>
+            <h3>📘 Essay & Interview Prep</h3>
+            <p>Free resources: <a href="https://www.collegeessayguy.com/" target="_blank">College Essay Guy</a> | <a href="https://www.bigfuture.org/" target="_blank">BigFuture</a></p>
+            <p>Mock interview booking via <a href="counseling.html">Counseling Hub</a>.</p>
+        </div>
+    </div>
+
+    <!-- NEW: Resources for Under‑Resourced Students -->
+    <h2 class="section-title"><i class="fas fa-hands-helping"></i> Resources for Under‑Resourced Students</h2>
+    <div class="help-grid">
+        <div class="help-card">
+            <i class="fas fa-dollar-sign" style="font-size: 2rem; color: var(--mcs-gold);"></i>
+            <h3>💰 Financial Aid Databases</h3>
+            <p><a href="https://www.scholars4dev.com/" target="_blank">Scholars4Dev</a> | <a href="https://opportunitydesk.org/" target="_blank">Opportunity Desk</a> | <a href="https://www.afterschoolafrica.com/" target="_blank">After School Africa</a></p>
+        </div>
+        <div class="help-card">
+            <i class="fas fa-laptop-code" style="font-size: 2rem; color: var(--mcs-gold);"></i>
+            <h3>💻 Free Test Prep</h3>
+            <p><a href="https://www.khanacademy.org/" target="_blank">Khan Academy (SAT/ACT prep)</a> | <a href="https://www.ets.org/toefl" target="_blank">TOEFL sample tests</a></p>
+        </div>
+        <div class="help-card">
+            <i class="fas fa-envelope-open-text" style="font-size: 2rem; color: var(--mcs-gold);"></i>
+            <h3>📎 Fee Waiver Information</h3>
+            <p>Many universities (including US, UK, Europe) offer application fee waivers for low‑income students. Ask the counseling office for a waiver code.</p>
+        </div>
+        <div class="help-card">
+            <i class="fas fa-users" style="font-size: 2rem; color: var(--mcs-gold);"></i>
+            <h3>🤝 Mentorship Programs</h3>
+            <p><a href="https://www.ethiopiamentorship.org/" target="_blank">Ethiopian Mentorship Initiative</a> | <a href="https://www.globalmentorship.org/" target="_blank">Global Mentorship</a></p>
+        </div>
+    </div>
+
+    <!-- Original Help Team Section (preserved) -->
+    <h2 class="section-title"><i class="fas fa-hands-helping"></i> Help Team – Step‑by‑Step Guidance</h2>
+    <div class="help-grid">
+        <div class="help-card">
+            <i class="fas fa-file-alt" style="font-size: 2rem; color: var(--mcs-gold);"></i>
+            <h3>📋 How to Find Scholarships</h3>
+            <p>1. Use the filters above.<br>2. Click "Save" to bookmark.<br>3. Check deadlines weekly.<br>4. Attend our scholarship webinar (every 1st Thursday).</p>
+        </div>
+        <div class="help-card">
+            <i class="fas fa-pen-fancy" style="font-size: 2rem; color: var(--mcs-gold);"></i>
+            <h3>✍️ Essay Writing Guide</h3>
+            <p>Step 1: Understand the prompt.<br>Step 2: Outline your unique story.<br>Step 3: Write at least 3 drafts.<br>Step 4: Get feedback from counselors.</p>
+        </div>
+        <div class="help-card">
+            <i class="fas fa-envelope-open-text" style="font-size: 2rem; color: var(--mcs-gold);"></i>
+            <h3>📎 Recommendation Letters</h3>
+            <p>Request at least 3 weeks before deadline. Provide your resume and draft. Follow up politely.</p>
+        </div>
+        <div class="help-card">
+            <i class="fas fa-chalkboard-user" style="font-size: 2rem; color: var(--mcs-gold);"></i>
+            <h3>🎓 Interview Preparation</h3>
+            <p>Mock interview sessions available every Tuesday. Book via counseling page.</p>
+        </div>
+    </div>
+
+    <!-- Original External Resources (preserved) -->
+    <h2 class="section-title"><i class="fas fa-external-link-alt"></i> Official Resources & Partners</h2>
+    <div class="help-grid">
+        <div class="help-card"><h3>🇪🇹 Ministry of Education Ethiopia</h3><p><a href="https://www.moe.gov.et/" target="_blank" style="color: var(--mcs-gold);">moe.gov.et</a> – National scholarships and policy updates.</p></div>
+        <div class="help-card"><h3>💻 Ethio Coders</h3><p><a href="https://ethiocoders.com/" target="_blank" style="color: var(--mcs-gold);">ethiocoders.com</a> – Free coding training and mentorship.</p></div>
+        <div class="help-card"><h3>🌍 DAAD Scholarships</h3><p><a href="https://www.daad.et/" target="_blank" style="color: var(--mcs-gold);">daad.et</a> – German academic exchange.</p></div>
+        <div class="help-card"><h3>🎓 Chevening</h3><p><a href="https://www.chevening.org/" target="_blank" style="color: var(--mcs-gold);">chevening.org</a> – UK government scholarships (open to Ethiopians).</p></div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Meki Catholic School – Opportunities Hub | <i class="fas fa-heart"></i> Your future starts here</p>
+    </div>
+</footer>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+</div>
+
+<!-- Detail Modal -->
+<div id="detailModal" class="modal">
+    <div class="modal-content">
+        <span id="closeModal" style="float: right; font-size: 1.8rem; cursor: pointer;">&times;</span>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- OPPORTUNITIES DATABASE (same as before) ----------
+    const opportunities = [
+        { id: 1, title: "DAAD In-Country/In-Region Scholarship", type: "Scholarship", region: "Africa", deadline: "2026-05-15", amount: "Full tuition + stipend", eligibility: "African master’s students", link: "https://www.daad.et/", description: "Supports postgraduate studies in Sub-Saharan Africa.", saved: false },
+        { id: 2, title: "Chevening Scholarships", type: "Scholarship", region: "Global", deadline: "2026-11-05", amount: "Full cost (university + living)", eligibility: "Graduates with leadership potential", link: "https://www.chevening.org/", description: "UK government’s international awards.", saved: false },
+        { id: 3, title: "Mastercard Foundation Scholars Program", type: "Scholarship", region: "Africa", deadline: "2026-09-30", amount: "Comprehensive", eligibility: "Academically talented, leadership", link: "https://mastercardfdn.org/", description: "Full scholarships at partner universities.", saved: false },
+        { id: 4, title: "Ethio Coding Internship", type: "Internship", region: "Africa", deadline: "rolling", amount: "Unpaid (mentorship)", eligibility: "Ethiopian students (Grade 12+)", link: "https://ethiocoders.com/", description: "3‑month remote tech internship.", saved: false },
+        { id: 5, title: "UNICEF Internship Program", type: "Internship", region: "Global", deadline: "2026-06-10", amount: "Paid", eligibility: "Undergraduate/Graduate", link: "https://www.unicef.org/careers/internships", description: "Global internship with UN agency.", saved: false },
+        { id: 6, title: "Ethiopian Youth Mentorship (EYM)", type: "Mentorship", region: "Africa", deadline: "2026-04-30", amount: "Free", eligibility: "Ethiopian high school students", link: "https://www.eym.org.et/", description: "Career guidance from professionals.", saved: false },
+        { id: 7, title: "Mandela Washington Fellowship", type: "Mentorship", region: "Africa", deadline: "2026-10-15", amount: "Fully funded", eligibility: "Young African leaders 25-35", link: "https://mandelawashingtonfellowship.org/", description: "Leadership development in US.", saved: false },
+        { id: 8, title: "Google Africa Developer Scholarship", type: "Scholarship", region: "Africa", deadline: "2026-07-20", amount: "Free training + certification", eligibility: "African developers", link: "https://africadeveloperscholarship.withgoogle.com/", description: "Cloud & Android training.", saved: false }
+    ];
+
+    let savedOpportunities = JSON.parse(localStorage.getItem('mcs_saved_opps')) || [];
+    function updateSavedStatus() {
+        opportunities.forEach(opp => { opp.saved = savedOpportunities.includes(opp.id); });
+    }
+    updateSavedStatus();
+
+    function saveOpportunity(id) {
+        if (savedOpportunities.includes(id)) {
+            savedOpportunities = savedOpportunities.filter(i => i !== id);
+            showToast("Removed from saved.");
+        } else {
+            savedOpportunities.push(id);
+            showToast("Saved! View later.");
+        }
+        localStorage.setItem('mcs_saved_opps', JSON.stringify(savedOpportunities));
+        updateSavedStatus();
+        renderOpportunities();
+    }
+
+    function showDetails(opp) {
+        const modalBody = document.getElementById('modalBody');
+        modalBody.innerHTML = `
+            <h3>${opp.title}</h3>
+            <p><strong>Type:</strong> ${opp.type}</p>
+            <p><strong>Region:</strong> ${opp.region}</p>
+            <p><strong>Deadline:</strong> ${opp.deadline === 'rolling' ? 'Rolling' : new Date(opp.deadline).toLocaleDateString()}</p>
+            <p><strong>Value:</strong> ${opp.amount}</p>
+            <p><strong>Eligibility:</strong> ${opp.eligibility}</p>
+            <p><strong>Description:</strong> ${opp.description}</p>
+            <a href="${opp.link}" target="_blank" class="btn-primary" style="display: inline-block; margin-top: 1rem;">Apply Now →</a>
+        `;
+        document.getElementById('detailModal').style.display = 'flex';
+    }
+
+    function renderOpportunities() {
+        let filtered = [...opportunities];
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const typeVal = document.getElementById('typeFilter').value;
+        const regionVal = document.getElementById('regionFilter').value;
+        const deadlineVal = document.getElementById('deadlineFilter').value;
+
+        if (searchTerm) filtered = filtered.filter(o => o.title.toLowerCase().includes(searchTerm) || o.description.toLowerCase().includes(searchTerm));
+        if (typeVal !== 'all') filtered = filtered.filter(o => o.type === typeVal);
+        if (regionVal !== 'all') filtered = filtered.filter(o => o.region === regionVal);
+        if (deadlineVal === 'upcoming') {
+            const thirtyDaysLater = new Date();
+            thirtyDaysLater.setDate(thirtyDaysLater.getDate() + 30);
+            filtered = filtered.filter(o => o.deadline !== 'rolling' && new Date(o.deadline) <= thirtyDaysLater && new Date(o.deadline) >= new Date());
+        } else if (deadlineVal === 'rolling') {
+            filtered = filtered.filter(o => o.deadline === 'rolling');
+        }
+
+        const container = document.getElementById('opportunitiesGrid');
+        container.innerHTML = filtered.map(opp => `
+            <div class="opportunity-card">
+                <div class="type-badge">${opp.type}</div>
+                <h3>${opp.title}</h3>
+                <p style="font-size:0.85rem; margin:8px 0;">${opp.description.substring(0, 80)}...</p>
+                <div class="deadline">📅 ${opp.deadline === 'rolling' ? 'Rolling deadline' : 'Deadline: ' + new Date(opp.deadline).toLocaleDateString()}</div>
+                <div class="action-icons">
+                    <i class="fas fa-info-circle" onclick='showDetails(${JSON.stringify(opp).replace(/'/g, "\\'")})' title="Details"></i>
+                    <i class="fas ${opp.saved ? 'fa-bookmark' : 'fa-bookmark-o'}" onclick="saveOpportunity(${opp.id})" title="${opp.saved ? 'Remove from saved' : 'Save opportunity'}"></i>
+                    <a href="${opp.link}" target="_blank" style="color: inherit;"><i class="fas fa-external-link-alt" title="Apply"></i></a>
+                </div>
+            </div>
+        `).join('');
+        if (filtered.length === 0) container.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:3rem;">No opportunities match your filters. Try adjusting.</div>';
+    }
+
+    function resetFilters() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('typeFilter').value = 'all';
+        document.getElementById('regionFilter').value = 'all';
+        document.getElementById('deadlineFilter').value = 'all';
+        renderOpportunities();
+    }
+
+    // Scholarship application handler
+    document.getElementById('scholarshipForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('scholarshipName').value;
+        const email = document.getElementById('scholarshipEmail').value;
+        const grade = document.getElementById('scholarshipGrade').value;
+        const gpa = document.getElementById('scholarshipGPA').value;
+        const type = document.getElementById('scholarshipType').value;
+        const statement = document.getElementById('scholarshipStatement').value;
+        const fileInput = document.getElementById('scholarshipFile');
+        const fileName = fileInput.files[0] ? fileInput.files[0].name : "Not uploaded";
+
+        if (!name || !email || !grade || !gpa || !type || !statement) {
+            alert("Please fill all required fields.");
+            return;
+        }
+        const application = {
+            id: Date.now(),
+            name, email, grade, gpa, type, statement, fileName,
+            submittedAt: new Date().toISOString(),
+            status: "Pending Review"
+        };
+        let applications = JSON.parse(localStorage.getItem('mcs_scholarship_apps')) || [];
+        applications.push(application);
+        localStorage.setItem('mcs_scholarship_apps', JSON.stringify(applications));
+        document.getElementById('scholarshipStatus').innerHTML = '<span style="color: var(--mcs-emerald);">✅ Application submitted! The scholarship committee will contact you within 2 weeks.</span>';
+        document.getElementById('scholarshipForm').reset();
+        setTimeout(() => { document.getElementById('scholarshipStatus').innerHTML = ''; }, 5000);
+        showToast("Scholarship application received!");
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', resetFilters);
+    document.getElementById('searchInput').addEventListener('input', renderOpportunities);
+    document.getElementById('typeFilter').addEventListener('change', renderOpportunities);
+    document.getElementById('regionFilter').addEventListener('change', renderOpportunities);
+    document.getElementById('deadlineFilter').addEventListener('change', renderOpportunities);
+    document.getElementById('closeModal').addEventListener('click', () => document.getElementById('detailModal').style.display = 'none');
+    window.onclick = (e) => { if (e.target === document.getElementById('detailModal')) document.getElementById('detailModal').style.display = 'none'; };
+
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    renderOpportunities();
+</script>
+</body>
+</html>

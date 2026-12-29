@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MCS Library Access | Secure Gateway</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --mcs-gray: #334155;
+            --mcs-red: #e05a5a;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9eef3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            transition: background 0.3s;
+        }
+        body.dark {
+            background: #0A192F;
+        }
+        body.dark .card, body.dark .modal-content {
+            background: #1E293B;
+            color: #F1F5F9;
+        }
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+        .card {
+            background: var(--mcs-white);
+            border-radius: 48px;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: background 0.3s;
+            text-align: center;
+        }
+        .logo {
+            margin-bottom: 1rem;
+        }
+        .logo img {
+            height: 60px;
+            border-radius: 16px;
+        }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.5rem;
+        }
+        .sub {
+            color: var(--mcs-gray);
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        .security-badge {
+            display: inline-block;
+            background: rgba(245,176,66,0.1);
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--mcs-gold);
+            margin-bottom: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+        label {
+            font-weight: 700;
+            font-size: 0.75rem;
+            display: block;
+            margin-bottom: 4px;
+            color: var(--mcs-gray);
+        }
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 60px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--mcs-light-bg);
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        input:focus {
+            border-color: var(--mcs-gold);
+            outline: none;
+        }
+        .error-text {
+            color: var(--mcs-red);
+            font-size: 0.7rem;
+            margin-top: 4px;
+        }
+        .btn-primary {
+            width: 100%;
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: #1e5a3a;
+        }
+        .forgot-pw {
+            display: block;
+            text-align: right;
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+            color: var(--mcs-gray);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .library-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.7rem;
+            color: var(--mcs-gray);
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: var(--mcs-white);
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+        @media (max-width: 550px) {
+            .card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <div class="logo">
+            <img src="photo/Logo.jpg" alt="MCS Logo" onerror="this.src='https://placehold.co/200x200/0A192F/F5B042?text=MCS'">
+        </div>
+        <div class="security-badge">
+            <i class="fas fa-shield-alt"></i> SECURE LIBRARY GATEWAY
+        </div>
+        <h2>Digital Library Access</h2>
+        <div class="sub">Enter your credentials to unlock thousands of resources</div>
+
+        <form id="libraryLoginForm">
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Username or Email</label>
+                <input type="text" id="loginUsername" placeholder="Your registered username or email" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" required>
+                <div id="loginError" class="error-text"></div>
+            </div>
+            <div class="forgot-pw" onclick="showForgotHint()">
+                <i class="fas fa-question-circle"></i> Forgot password?
+            </div>
+            <button type="submit" class="btn-primary" id="loginBtn">
+                <i class="fas fa-key"></i> Unlock Library
+            </button>
+        </form>
+
+        <div class="library-stats">
+            <span><i class="fas fa-book-open"></i> 5,000+ eBooks</span>
+            <span><i class="fas fa-users"></i> 1,200 active readers</span>
+            <span><i class="fas fa-clock"></i> 24/7 access</span>
+        </div>
+    </div>
+</div>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont"><i class="fas fa-text-height"></i> A+</button>
+    <button id="decreaseFont"><i class="fas fa-text-height"></i> A-</button>
+    <button id="highContrast"><i class="fas fa-adjust"></i> Contrast</button>
+    <button id="darkModeToggle"><i class="fas fa-moon"></i></button>
+</div>
+
+<script>
+    // ---------- LOAD REGISTERED USERS (from registration system) ----------
+    const REGISTRATION_KEY = 'mcs_registered_users';
+    let registeredUsers = JSON.parse(localStorage.getItem(REGISTRATION_KEY)) || [];
+
+    // Also allow demo admin account for testing
+    const demoUsers = [
+        { username: "student", email: "student@mcsmeki.edu", password: "student123", fullName: "Demo Student" }
+    ];
+    // Merge demo users (avoid duplicates)
+    demoUsers.forEach(demo => {
+        if (!registeredUsers.some(u => u.username === demo.username)) {
+            registeredUsers.push(demo);
+        }
+    });
+    localStorage.setItem(REGISTRATION_KEY, JSON.stringify(registeredUsers));
+
+    function validateCredentials(usernameOrEmail, password) {
+        return registeredUsers.find(user => 
+            (user.username === usernameOrEmail || user.email === usernameOrEmail) && 
+            user.password === password
+        );
+    }
+
+    // Login form handler
+    document.getElementById('libraryLoginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const usernameOrEmail = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const errorDiv = document.getElementById('loginError');
+
+        if (!usernameOrEmail || !password) {
+            errorDiv.innerText = "Please enter both username/email and password.";
+            return;
+        }
+
+        const user = validateCredentials(usernameOrEmail, password);
+        if (user) {
+            // Success: set session flag and redirect to library page (library-dashboard.html)
+            localStorage.setItem('mcs_library_session', 'active');
+            localStorage.setItem('mcs_library_user', user.username);
+            showToast("✅ Access granted. Redirecting to Digital Library...");
+            setTimeout(() => {
+                window.location.href = "library-dashboard.html";
+            }, 1200);
+        } else {
+            errorDiv.innerText = "Invalid credentials. Access denied.";
+            // Shake effect
+            const card = document.querySelector('.card');
+            card.style.animation = "shake 0.4s";
+            setTimeout(() => card.style.animation = "", 400);
+        }
+    });
+
+    function showForgotHint() {
+        alert("📧 If you forgot your password, please contact the library administrator or use the 'Forgot Password' link on the registration page. Registered users can reset via email.");
+    }
+
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    // Dark mode & accessibility
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    // Add shake animation
+    const styleSheet = document.createElement("style");
+    styleSheet.textContent = `
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+            100% { transform: translateX(0); }
+        }
+    `;
+    document.head.appendChild(styleSheet);
+</script>
+</body>
+</html>

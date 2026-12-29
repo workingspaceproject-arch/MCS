@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Librarian Panel | MCS Library Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --mcs-navy: #0A192F;
+            --mcs-gold: #F5B042;
+            --mcs-emerald: #2C7A4D;
+            --mcs-light-bg: #F8FAFC;
+            --mcs-white: #FFFFFF;
+            --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05);
+            --shadow-md: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--mcs-light-bg);
+            color: var(--mcs-navy);
+            padding: 2rem;
+        }
+        body.dark {
+            background: #0A192F;
+            color: #F1F5F9;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: var(--mcs-white);
+            border-radius: 48px;
+            padding: 2rem;
+            text-align: center;
+        }
+        .card {
+            background: var(--mcs-white);
+            border-radius: 32px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .btn-primary {
+            background: var(--mcs-emerald);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .book-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .book-form input, .book-form select {
+            padding: 8px;
+            border-radius: 60px;
+            border: 1px solid #ccc;
+        }
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .book-item {
+            background: var(--mcs-light-bg);
+            border-radius: 24px;
+            padding: 1rem;
+        }
+        .chat-thread {
+            background: var(--mcs-light-bg);
+            border-radius: 24px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+        .chat-messages {
+            max-height: 200px;
+            overflow-y: auto;
+            margin: 1rem 0;
+        }
+        .accessibility-toolbar {
+            position: fixed;
+            left: 20px;
+            bottom: 20px;
+            background: white;
+            border-radius: 50px;
+            padding: 8px 16px;
+            display: flex;
+            gap: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 1001;
+        }
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--mcs-emerald);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            z-index: 1100;
+        }
+    </style>
+</head>
+<body>
+<div id="loginSection" class="login-container">
+    <h2>Librarian Login</h2>
+    <input type="text" id="adminUser" placeholder="Username" style="width:100%; padding:8px; margin:10px 0;">
+    <input type="password" id="adminPass" placeholder="Password" style="width:100%; padding:8px; margin:10px 0;">
+    <button id="loginBtn" class="btn-primary">Login</button>
+    <p style="margin-top:1rem;">Demo: librarian / lib123</p>
+</div>
+
+<div id="dashboard" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h1><i class="fas fa-book"></i> Librarian Dashboard</h1>
+        <button id="logoutBtn" class="btn-primary">Logout</button>
+    </div>
+
+    <!-- Manage Books -->
+    <div class="card">
+        <h3><i class="fas fa-plus"></i> Add / Edit Book</h3>
+        <div class="book-form">
+            <input type="text" id="bookTitle" placeholder="Title">
+            <input type="text" id="bookAuthor" placeholder="Author">
+            <select id="bookCategory"><option>Fiction</option><option>Non-Fiction</option><option>Science</option><option>History</option><option>Literature</option></select>
+            <input type="number" id="bookTotal" placeholder="Total Copies" min="1">
+            <input type="text" id="bookCover" placeholder="Image URL">
+            <button id="addBookBtn" class="btn-primary">Add Book</button>
+        </div>
+        <div id="booksList" class="books-grid" style="margin-top:1rem;"></div>
+    </div>
+
+    <!-- View Reservations -->
+    <div class="card">
+        <h3><i class="fas fa-ticket-alt"></i> All Reservations</h3>
+        <div id="reservationsList"></div>
+    </div>
+
+    <!-- Student Chats -->
+    <div class="card">
+        <h3><i class="fas fa-comments"></i> Student Chats</h3>
+        <div id="chatsList"></div>
+    </div>
+</div>
+
+<div class="accessibility-toolbar">
+    <button id="increaseFont">A+</button>
+    <button id="decreaseFont">A-</button>
+    <button id="highContrast">Contrast</button>
+    <button id="darkModeToggle"><i class="fas fa-moon"></i></button>
+</div>
+
+<script>
+    const BOOKS_KEY = 'mcs_physical_books';
+    const RESERVATIONS_KEY = 'mcs_reservations';
+    const MESSAGES_KEY = 'mcs_library_messages';
+
+    let books = [], reservations = [], messages = [];
+
+    function loadData() {
+        books = JSON.parse(localStorage.getItem(BOOKS_KEY)) || [];
+        reservations = JSON.parse(localStorage.getItem(RESERVATIONS_KEY)) || [];
+        messages = JSON.parse(localStorage.getItem(MESSAGES_KEY)) || [];
+        renderBooks();
+        renderReservations();
+        renderChatThreads();
+    }
+    function saveAll() {
+        localStorage.setItem(BOOKS_KEY, JSON.stringify(books));
+        localStorage.setItem(RESERVATIONS_KEY, JSON.stringify(reservations));
+        localStorage.setItem(MESSAGES_KEY, JSON.stringify(messages));
+        window.dispatchEvent(new Event('storage'));
+    }
+
+    function renderBooks() {
+        const container = document.getElementById('booksList');
+        if (!container) return;
+        container.innerHTML = books.map(book => `
+            <div class="book-item">
+                <strong>${escapeHtml(book.title)}</strong><br>
+                ${book.author} (${book.category})<br>
+                📚 ${book.available}/${book.totalCopies}<br>
+                <button class="btn-primary" onclick="editBook(${book.id})">Edit</button>
+                <button class="btn-primary" style="background:#e05a5a;" onclick="deleteBook(${book.id})">Delete</button>
+            </div>
+        `).join('');
+    }
+
+    function addBook() {
+        const title = document.getElementById('bookTitle').value.trim();
+        const author = document.getElementById('bookAuthor').value.trim();
+        const category = document.getElementById('bookCategory').value;
+        const total = parseInt(document.getElementById('bookTotal').value);
+        const cover = document.getElementById('bookCover').value.trim();
+        if (!title || !author || !total) { alert("Fill required fields"); return; }
+        const newId = Date.now();
+        books.push({ id: newId, title, author, category, cover: cover || "https://placehold.co/300x200/0A192F/F5B042?text=Book", totalCopies: total, available: total });
+        saveAll();
+        renderBooks();
+        clearBookForm();
+        showToast("Book added");
+    }
+    function editBook(id) {
+        const book = books.find(b => b.id === id);
+        if (!book) return;
+        document.getElementById('bookTitle').value = book.title;
+        document.getElementById('bookAuthor').value = book.author;
+        document.getElementById('bookCategory').value = book.category;
+        document.getElementById('bookTotal').value = book.totalCopies;
+        document.getElementById('bookCover').value = book.cover;
+        document.getElementById('addBookBtn').innerText = "Update Book";
+        document.getElementById('addBookBtn').onclick = () => updateBook(id);
+    }
+    function updateBook(id) {
+        const index = books.findIndex(b => b.id === id);
+        if (index === -1) return;
+        books[index].title = document.getElementById('bookTitle').value.trim();
+        books[index].author = document.getElementById('bookAuthor').value.trim();
+        books[index].category = document.getElementById('bookCategory').value;
+        const newTotal = parseInt(document.getElementById('bookTotal').value);
+        const oldTotal = books[index].totalCopies;
+        books[index].totalCopies = newTotal;
+        books[index].available += (newTotal - oldTotal);
+        books[index].cover = document.getElementById('bookCover').value.trim() || books[index].cover;
+        saveAll();
+        renderBooks();
+        clearBookForm();
+        document.getElementById('addBookBtn').innerHTML = "Add Book";
+        document.getElementById('addBookBtn').onclick = addBook;
+        showToast("Book updated");
+    }
+    function deleteBook(id) {
+        if (confirm("Delete this book? All reservations will be removed.")) {
+            books = books.filter(b => b.id !== id);
+            reservations = reservations.filter(r => r.bookId !== id);
+            saveAll();
+            renderBooks();
+            renderReservations();
+            showToast("Book deleted");
+        }
+    }
+    function clearBookForm() {
+        document.getElementById('bookTitle').value = '';
+        document.getElementById('bookAuthor').value = '';
+        document.getElementById('bookCategory').value = 'Fiction';
+        document.getElementById('bookTotal').value = '';
+        document.getElementById('bookCover').value = '';
+    }
+
+    function renderReservations() {
+        const container = document.getElementById('reservationsList');
+        if (!container) return;
+        if (reservations.length === 0) {
+            container.innerHTML = '<div>No reservations</div>';
+            return;
+        }
+        container.innerHTML = reservations.map(r => `
+            <div style="background: var(--mcs-light-bg); border-radius: 20px; padding: 8px; margin-bottom: 8px;">
+                <strong>${escapeHtml(r.bookTitle)}</strong><br>
+                Student: ${r.studentId}<br>
+                Code: ${r.code} | Status: ${r.status}<br>
+                Expires: ${new Date(r.expiresAt).toLocaleDateString()}<br>
+                ${r.status === 'pending' ? `<button class="btn-primary" onclick="markCompleted(${r.id})">Mark as Completed</button>` : ''}
+            </div>
+        `).join('');
+    }
+    function markCompleted(id) {
+        const reservation = reservations.find(r => r.id === id);
+        if (reservation && reservation.status === 'pending') {
+            reservation.status = 'completed';
+            saveAll();
+            renderReservations();
+            showToast("Reservation marked completed.");
+        }
+    }
+
+    function renderChatThreads() {
+        const container = document.getElementById('chatsList');
+        if (!container) return;
+        const studentIds = [...new Set(messages.map(m => m.studentId))];
+        if (studentIds.length === 0) { container.innerHTML = '<div>No messages yet.</div>'; return; }
+        container.innerHTML = studentIds.map(sid => {
+            const studentMessages = messages.filter(m => m.studentId === sid).sort((a,b) => a.timestamp - b.timestamp);
+            const lastMsg = studentMessages[studentMessages.length-1];
+            return `
+                <div class="chat-thread" onclick="openChat('${sid}')">
+                    <strong>Student: ${sid}</strong><br>
+                    Last message: ${escapeHtml(lastMsg?.text || '')}<br>
+                    <small>${new Date(lastMsg?.timestamp).toLocaleString()}</small>
+                </div>
+            `;
+        }).join('');
+    }
+
+    let activeStudent = null;
+    function openChat(studentId) {
+        activeStudent = studentId;
+        const studentMessages = messages.filter(m => m.studentId === studentId).sort((a,b) => a.timestamp - b.timestamp);
+        const modalHtml = `
+            <div id="chatModal" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); display:flex; justify-content:center; align-items:center; z-index:2000;">
+                <div style="background: var(--mcs-white); border-radius: 32px; width: 500px; max-width: 90%; padding: 1rem;">
+                    <h3>Chat with ${studentId}</h3>
+                    <div id="chatMessagesBox" style="height: 300px; overflow-y: auto; background: var(--mcs-light-bg); border-radius: 20px; padding: 1rem; margin: 1rem 0;"></div>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="librarianReply" style="flex:1; padding:8px; border-radius:60px;">
+                        <button class="btn-primary" onclick="sendLibrarianMessage('${studentId}')">Send</button>
+                    </div>
+                    <button class="btn-primary" style="margin-top:1rem;" onclick="closeChatModal()">Close</button>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        renderLibrarianChat(studentId);
+    }
+    function renderLibrarianChat(studentId) {
+        const studentMessages = messages.filter(m => m.studentId === studentId).sort((a,b) => a.timestamp - b.timestamp);
+        const box = document.getElementById('chatMessagesBox');
+        if (box) {
+            box.innerHTML = studentMessages.map(m => `
+                <div style="margin: 8px 0; text-align: ${m.sender === 'student' ? 'right' : 'left'}">
+                    <div style="display:inline-block; background: ${m.sender === 'student' ? 'var(--mcs-gold)' : 'var(--mcs-white)'}; padding: 6px 12px; border-radius: 20px;">
+                        <strong>${m.sender === 'student' ? 'Student' : 'Librarian'}:</strong> ${escapeHtml(m.text)}<br>
+                        <small>${new Date(m.timestamp).toLocaleTimeString()}</small>
+                    </div>
+                </div>
+            `).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+    }
+    function sendLibrarianMessage(studentId) {
+        const input = document.getElementById('librarianReply');
+        const text = input.value.trim();
+        if (!text) return;
+        messages.push({
+            id: Date.now(),
+            studentId: studentId,
+            sender: 'librarian',
+            text: text,
+            timestamp: Date.now()
+        });
+        saveAll();
+        input.value = '';
+        renderLibrarianChat(studentId);
+        renderChatThreads();
+        showToast("Message sent");
+    }
+    function closeChatModal() {
+        const modal = document.getElementById('chatModal');
+        if (modal) modal.remove();
+    }
+
+    function escapeHtml(str) { return str.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;'); }
+    function showToast(msg) {
+        let toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerText = msg;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
+
+    // Login logic
+    document.getElementById('loginBtn').addEventListener('click', () => {
+        const user = document.getElementById('adminUser').value;
+        const pass = document.getElementById('adminPass').value;
+        if (user === 'librarian' && pass === 'lib123') {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            loadData();
+            window.onstorage = () => {
+                loadData();
+            };
+        } else {
+            alert("Invalid credentials");
+        }
+    });
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+        document.getElementById('loginSection').style.display = 'block';
+        document.getElementById('dashboard').style.display = 'none';
+    });
+
+    // Dark mode & accessibility (same as before)
+    const darkToggle = document.getElementById('darkModeToggle');
+    darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('mcs-dark', document.body.classList.contains('dark'));
+    });
+    if (localStorage.getItem('mcs-dark') === 'true') document.body.classList.add('dark');
+    let currentFont = 100;
+    document.getElementById('increaseFont').onclick = () => { if(currentFont < 130) { currentFont += 10; document.body.style.fontSize = currentFont + '%'; } };
+    document.getElementById('decreaseFont').onclick = () => { if(currentFont > 80) { currentFont -= 10; document.body.style.fontSize = currentFont + '%'; } };
+    let highContrast = false;
+    document.getElementById('highContrast').onclick = () => {
+        highContrast = !highContrast;
+        document.body.style.filter = highContrast ? 'contrast(1.4) brightness(1.05)' : 'none';
+    };
+
+    window.addBook = addBook;
+    window.editBook = editBook;
+    window.deleteBook = deleteBook;
+    window.markCompleted = markCompleted;
+    window.openChat = openChat;
+    window.closeChatModal = closeChatModal;
+    window.sendLibrarianMessage = sendLibrarianMessage;
+    document.getElementById('addBookBtn').onclick = addBook;
+</script>
+</body>
+</html>
